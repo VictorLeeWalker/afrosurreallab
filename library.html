@@ -333,8 +333,8 @@
     <p class="muted">
       Book covers represent available editions and may
       differ from the original publication.
-      Cover images are retrieved from Open Library
-      and Google Books when available.
+      Cover images come from publishers, book distributors,
+      Open Library and Google Books when available.
     </p>
 
   </section>
@@ -1022,7 +1022,22 @@
     });
   }
 
+  const verifiedCoverURLs = {
+    "9781032082370": "https://images.routledge.com/common/jackets/crclarge/978103208/9781032082370.jpg",
+    "9780292725812": "https://texas-press-us.imgix.net/covers/9780292725812.jpg?auto=format&w=298",
+    "9780819500663": "https://wesleyan-university-us.imgix.net/covers/9780819500663.jpg?auto=format&w=298",
+    "0872867692": "https://citylights.com/wp-content/uploads/2026/11/QHIg0Zih1H5sefKKpKnAFbmPGTfdzZcsize640.jpg",
+    "9781643622323": "https://ingramacademic.com/cdn/shop/files/CoreSourceHub_7bf895f4-0973-4b68-942e-057e92012b01.jpg?v=1788804046&width=416",
+    "9781636811284": "https://shop.themodern.org/cdn/shop/files/image-2023-12-28T134810.972_15.jpg?v=1705684627&width=416"
+  };
+
   async function findBookCover(book) {
+
+    const verifiedCover = verifiedCoverURLs[book.isbn];
+
+    if (verifiedCover && await testImage(verifiedCover)) {
+      return verifiedCover;
+    }
 
     // First source: Open Library ISBN.
 
