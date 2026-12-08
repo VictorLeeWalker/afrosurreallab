@@ -43,22 +43,32 @@
       height: auto;
     }
 
-    h1 {
-      margin: 0;
-      font: inherit;
-    }
-
+    h1 { margin: 0; font: inherit; }
     .title-line { display: block; }
     .title-line + .title-line { white-space: nowrap; }
-    .gold { color: #f3bd49; }
+
+    .entry {
+      display: grid;
+      justify-items: center;
+      gap: .65rem;
+      animation: fade-in .8s ease-out 1.3s both;
+    }
+
+    .entry::before {
+      content: "";
+      width: 3.25rem;
+      height: 1px;
+      background: #f3bd49;
+    }
 
     .enter {
-      display: inline-block;
+      display: inline-grid;
+      place-items: center;
+      min-height: 44px;
       padding: .2em .35em;
-      color: inherit;
+      color: #f3bd49;
       font: inherit;
       text-decoration: none;
-      animation: fade-in .8s ease-out 1.3s both;
     }
 
     .enter:hover, .enter:focus-visible {
@@ -67,8 +77,9 @@
       text-underline-offset: .18em;
     }
 
+    .entry:focus-within { animation: none; }
+
     .enter:focus-visible {
-      animation: none;
       outline: 1px solid currentColor;
       outline-offset: 4px;
     }
@@ -79,7 +90,7 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .welcome, .enter { animation: none; }
+      .welcome, .entry { animation: none; }
     }
   </style>
 </head>
@@ -89,10 +100,12 @@
       <img class="monogram" src="monogram.png" alt="" width="887" height="887">
       <h1>
         <span class="title-line">Welcome</span>
-        <span class="title-line">to the Afrosurreal <span class="gold">Lab</span></span>
+        <span class="title-line">to the Afrosurreal Lab</span>
       </h1>
     </div>
-    <a class="enter" href="index.html?entered=1">Enter</a>
+    <div class="entry">
+      <a class="enter" href="index.html?entered=1">Enter</a>
+    </div>
   </main>
 </body>
 </html>
