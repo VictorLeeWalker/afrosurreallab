@@ -10,31 +10,35 @@
 
     body {
       margin: 0;
-      background: #0a0e0f;
-      color: #fbebd0;
+      background: #000;
+      color: #fff1cc;
     }
 
     main {
       box-sizing: border-box;
       min-height: 100vh;
       min-height: 100svh;
-      padding: 2rem 1.5rem;
+      padding: 2rem 1rem;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       gap: 2rem;
       text-align: center;
-      font: 400 clamp(1.9rem, 5.8vw, 3.75rem)/1.15 Georgia, serif;
+      font: 500 clamp(0.82rem, 5vw, 3.45rem)/1.16 Baskerville, Georgia, serif;
+      letter-spacing: .045em;
+      text-transform: uppercase;
     }
 
     h1 {
       margin: 0;
-      max-width: 27ch;
       font: inherit;
-      text-wrap: balance;
       animation: fade-in 1.2s ease-out both;
     }
+
+    .title-line { display: block; }
+    .title-line + .title-line { white-space: nowrap; }
+    .gold { color: #f3bd49; }
 
     .enter {
       display: inline-block;
@@ -69,7 +73,10 @@
 </head>
 <body>
   <main>
-    <h1>Welcome to the Afrosurreal Lab</h1>
+    <h1>
+      <span class="title-line">Welcome</span>
+      <span class="title-line">to the Afrosurreal <span class="gold">Lab</span></span>
+    </h1>
     <a class="enter" href="index.html?entered=1">Enter</a>
   </main>
 </body>
