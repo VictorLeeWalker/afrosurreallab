@@ -7,6 +7,31 @@
   <title>The Afrosurreal Lab</title>
   <link rel="icon" href="monogram.png">
   <link rel="stylesheet" href="style.css">
+  <script>
+    // Show the opening once per tab. The homepage works without JavaScript, too.
+    (() => {
+      const key = 'afrosurrealLab.entered';
+      const page = new URL(window.location.href);
+      if (page.searchParams.get('entered') === '1') {
+        try {
+          sessionStorage.setItem(key, '1');
+        } catch {
+          // Keep the query parameter so entering also works without storage.
+          return;
+        }
+        page.searchParams.delete('entered');
+        window.history.replaceState(null, '', page);
+        return;
+      }
+      if (page.search || page.hash) return;
+      try {
+        if (sessionStorage.getItem(key) === '1') return;
+      } catch {
+        return;
+      }
+      window.location.replace(new URL('landing.html', page));
+    })();
+  </script>
 </head>
 
 <body>
