@@ -1,337 +1,659 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="The Afrosurreal Lab is an independent space dedicated to the study, exploration and practice of Afrosurrealism.">
-  <title>The Afrosurreal Lab</title>
-  <link rel="icon" href="monogram.png">
-  <link rel="stylesheet" href="style.css">
-</head>
-
-<body>
-
-  <a class="skip" href="#main">Skip to content</a>
-
-  <header>
-    <nav aria-label="Main navigation">
-
-      <a class="brand" href="index.html">
-        <img src="monogram.png" alt="">
-        <span>The Afrosurreal Lab</span>
-      </a>
-
-      <div class="navlinks">
-        <a href="index.html" aria-current="page">Home</a>
-        <a href="about.html">About</a>
-        <a href="foundations.html">Foundations</a>
-        <a href="gallery.html">Gallery</a>
-        <a href="library.html">Library</a>
-        <a href="notebook.html">Notebook</a>
-      </div>
-
-    </nav>
-  </header>
-
-  <main id="main">
-
-    <section class="hero">
-
-      <div>
-
-        <p class="eyebrow">
-          An independent educational &amp; creative resource
-        </p>
-
-        <h1>The Afrosurreal Lab</h1>
-
-        <p class="tagline">
-          Reshaping the future-past through collective imagination.
-        </p>
-
-        <p class="lead">
-          A space to learn, encounter, question and share
-          Afrosurrealism — grounded in its history,
-          open to discovery.
-        </p>
-
-        <div class="buttons">
-
-          <a class="btn" href="foundations.html">
-            Start with the Foundations
-          </a>
-
-          <a class="btn secondary" href="about.html">
-            About the Lab
-          </a>
-
-        </div>
-
-      </div>
-
-      <img
-        src="logo.png"
-        alt="Three generations: a Black woman, a Black man and a child representing the past, present and future."
-      >
-
-    </section>
-
-    <section class="section">
-
-      <div class="section-head">
-        <h2>Welcome to the Lab</h2>
-      </div>
-
-      <p class="lead">
-        The Afrosurreal Lab is an independent space dedicated
-        to the study, exploration and practice of Afrosurrealism,
-        grounded in the interconnected concepts of Black lived
-        experience, imagination, artistic expression and liberation.
-      </p>
-
-      <p>
-        While Black artistic and intellectual movements often
-        emerge from shared historical and cultural realities,
-        each possesses its own philosophical concerns,
-        aesthetic practices and creative intentions.
-        By exploring these intersections and distinctions,
-        the Lab seeks to better understand the historical roots,
-        intellectual development and contemporary expressions
-        of Afrosurrealism.
-      </p>
-
-      <p>
-        Afrosurrealism did not emerge in isolation.
-        Its development reflects a rich and interconnected
-        history of artistic, cultural, political and intellectual
-        traditions, including the Harlem Renaissance, Négritude,
-        Caribbean Surrealism, the Umbra movement, the Black Arts
-        Movement and Amiri Baraka's articulation of Afro-Surreal
-        Expressionism. The Lab also examines the intersections
-        between these traditions and European Surrealism.
-      </p>
-
-      <p>
-        Central to this inquiry are D. Scot Miller's 2009
-        <em>Afrosurreal Manifesto</em>, which established the
-        Afrosurreal Arts Movement, and his subsequent critiques
-        of the movement's evolution. His writings serve as the
-        intellectual cornerstone of the Lab's ongoing exploration.
-      </p>
-
-      <blockquote class="quote">
-        I am not creating this space because I possess the
-        answers; I am creating it because I have questions.
-      </blockquote>
-
-      <a href="about.html">
-        Discover the story behind the Lab
-      </a>
-
-    </section>
-
-    <section class="section">
-
-      <p class="eyebrow">The intellectual cornerstone</p>
-
-      <h2>Begin with D. Scot Miller</h2>
-
-      <p>
-        Understanding Afrosurrealism requires an engagement
-        with its intellectual foundations, cultural significance
-        and political intentions. D. Scot Miller's writings
-        serve as the primary point of reference for the Lab's
-        ongoing exploration of the Afrosurreal Arts Movement.
-      </p>
-
-      <div class="grid">
-
-        <article class="card gold">
-
-          <h3>The 2009 Manifesto</h3>
-
-          <p>
-            The foundational text of the Afrosurreal Arts
-            Movement and the starting point for understanding
-            its original vision, philosophy and artistic
-            intentions.
-          </p>
-
-          <a href="https://www.foundsf.org/Afrosurreal_Manifesto"
-             target="_blank"
-             rel="noopener noreferrer">
-            Read the manifesto
-          </a>
-
-        </article>
-
-        <article class="card rust">
-
-          <h3>The 2024 Critique</h3>
-
-          <p>
-            Miller's critical reflections on the movement's
-            subsequent development, institutional reception
-            and appropriation are essential to the Lab's
-            commitment to historical awareness, intellectual
-            integrity and cultural accountability.
-          </p>
-
-          <a href="https://brooklynrail.org/2024/10/criticspage/afrosurrealism-is-dead-and-it-s-about-damn-time/"
-             target="_blank"
-             rel="noopener noreferrer">
-            Read Miller's critique
-          </a>
-
-        </article>
-
-      </div>
-
-    </section>
-
-    <section class="section">
-
-      <div class="section-head">
-
-        <div>
-
-          <p class="eyebrow">Four ways to explore</p>
-
-          <h2>Enter the Lab</h2>
-
-        </div>
-
-        <p>
-          Learn at your own pace.
-          Return whenever curiosity calls.
-        </p>
-
-      </div>
-
-      <div class="grid">
-
-        <article class="card gold">
-
-          <p class="eyebrow">Learn</p>
-
-          <h3>
-            <a href="foundations.html">Foundations</a>
-          </h3>
-
-          <p>
-            Explore the historical roots, artistic movements,
-            intellectual traditions and foundational texts
-            that shaped the emergence of Afrosurrealism.
-          </p>
-
-          <a href="foundations.html">
-            Explore Foundations
-          </a>
-
-        </article>
-
-        <article class="card rust">
-
-          <p class="eyebrow">Experience</p>
-
-          <h3>
-            <a href="gallery.html">Gallery</a>
-          </h3>
-
-          <p>
-            Encounter film, video, poetry, literature,
-            visual art and other forms of creative expression
-            through an Afrosurreal lens.
-          </p>
-
-          <a href="gallery.html">
-            Explore Gallery
-          </a>
-
-        </article>
-
-        <article class="card teal">
-
-          <p class="eyebrow">Explore</p>
-
-          <h3>
-            <a href="library.html">Library</a>
-          </h3>
-
-          <p>
-            Discover books, essays, interviews, films,
-            websites and other resources that illuminate
-            the history, theory and practice of Afrosurrealism.
-          </p>
-
-          <a href="library.html">
-            Explore Library
-          </a>
-
-        </article>
-
-        <article class="card ivory">
-
-          <p class="eyebrow">Reflect</p>
-
-          <h3>
-            <a href="notebook.html">Notebook</a>
-          </h3>
-
-          <p>
-            Follow a poet's questions, research,
-            discoveries, reflections and creative
-            experiments as the Lab continues to evolve.
-          </p>
-
-          <a href="notebook.html">
-            Explore Notebook
-          </a>
-
-        </article>
-
-      </div>
-
-    </section>
-
-  </main>
-
-  <footer>
-    <div class="inner">
-
-      <p>
-        <img src="monogram.png" alt="">
-        Founded and curated by poet and scholar Victor Lee Walker
-      </p>
-
-      <p>
-        <a href="mailto:afrosurreallab@gmail.com">
-          afrosurreallab@gmail.com
-        </a>
-        <br>
-        © 2026 The Afrosurreal Lab · Independent project
-      </p>
-
-    </div>
-  </footer>
-
-  <script>
-
-    const oldPageLinks = {
-      "#about": "about.html",
-      "#foundations": "foundations.html",
-      "#gallery": "gallery.html",
-      "#library": "library.html",
-      "#notebook": "notebook.html"
-    };
-
-    if (oldPageLinks[window.location.hash]) {
-      window.location.replace(
-        oldPageLinks[window.location.hash]
-      );
-    }
-
-  </script>
-
-</body>
-</html>
+:root {
+  --ink: #000000;
+  --background: #000000;
+  --panel: #171717;
+  --paper: #ffffff;
+  --muted: #ffffff;
+  --gold: #e4b96f;
+  --rust: #cc754f;
+  --teal: #73a49f;
+  --line: #514638;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #000000;
+  color: #ffffff;
+  font: 17px/1.75 Georgia, serif;
+}
+
+a {
+  color: #ffffff;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+a:hover {
+  color: #ffffff;
+  text-decoration-thickness: 2px;
+}
+
+button, input {
+  font: inherit;
+}
+
+button, a, input {
+  outline-offset: 4px;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid #ffffff;
+}
+
+button {
+  cursor: pointer;
+}
+
+header {
+  background: #000000;
+  border-bottom: 1px solid var(--gold);
+}
+
+nav {
+  max-width: 1240px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 13px 28px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--gold);
+  font-size: 20px;
+  line-height: 1.1;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.brand img {
+  width: 58px;
+  height: 58px;
+  object-fit: contain;
+}
+
+.brand:hover {
+  color: var(--gold);
+}
+
+.navlinks {
+  display: flex;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+.navlinks a {
+  font: 600 13px/1.5 system-ui, sans-serif;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: #ffffff;
+  padding: 8px 0;
+}
+
+.navlinks a:hover {
+  text-decoration: underline;
+}
+
+.navlinks a[aria-current="page"] {
+  color: #ffffff;
+  font-weight: 700;
+  border-bottom: 3px solid var(--gold);
+}
+
+main {
+  max-width: 1240px;
+  margin: auto;
+  padding: 46px 28px 72px;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 400;
+  line-height: 1.15;
+  margin: 0 0 16px;
+  color: #e4b96f !important;
+}
+
+h1 {
+  font-size: clamp(42px, 5.5vw, 80px);
+  letter-spacing: -.035em;
+}
+
+h2 {
+  font-size: clamp(30px, 3vw, 44px);
+}
+
+h3 {
+  font-size: 26px;
+}
+
+h4 {
+  font-size: 22px;
+}
+
+h1 a, h2 a, h3 a,
+h4 a, h5 a, h6 a {
+  color: #e4b96f !important;
+}
+
+p {
+  margin: 0 0 18px;
+  color: #ffffff;
+}
+
+.eyebrow, .meta, .label {
+  font: 600 13px/1.4 system-ui, sans-serif;
+  letter-spacing: .10em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.eyebrow {
+  margin-bottom: 18px;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1.13fr;
+  align-items: center;
+  gap: 45px;
+  padding: 30px 0 52px;
+  border-bottom: 1px solid var(--line);
+}
+
+.hero img {
+  width: 100%;
+  display: block;
+  box-shadow: 0 16px 50px #00000066;
+}
+
+.tagline {
+  font-size: clamp(24px, 3vw, 35px);
+  font-style: italic;
+  line-height: 1.35;
+  margin: 18px 0;
+  color: #ffffff;
+}
+
+.lead {
+  font-size: 20px;
+  color: #ffffff;
+  max-width: 850px;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.btn {
+  display: inline-block;
+  background: var(--gold);
+  color: #000000;
+  text-decoration: none;
+  padding: 12px 18px;
+  border: 1px solid var(--gold);
+  font: 600 14px/1.4 system-ui, sans-serif;
+}
+
+.btn:hover {
+  background: #f6d99d;
+  color: #000000;
+}
+
+.btn.secondary {
+  background: transparent;
+  color: #ffffff;
+  border: 1px solid var(--gold);
+}
+
+.section {
+  padding: 48px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.section:last-child {
+  border-bottom: 0;
+}
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.section-head h2 {
+  color: #e4b96f !important;
+}
+
+.section-head p {
+  max-width: 520px;
+  color: #ffffff;
+  margin: 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 28px;
+  min-width: 0;
+}
+
+.card p {
+  color: #ffffff;
+}
+
+.card.gold {
+  border-top: 4px solid var(--gold);
+}
+
+.card.rust {
+  border-top: 4px solid var(--rust);
+}
+
+.card.teal {
+  border-top: 4px solid var(--teal);
+}
+
+.card.ivory {
+  border-top: 4px solid #f5eddf;
+}
+
+.card h3,
+.card h3 a {
+  color: #e4b96f !important;
+}
+
+.card h3 a {
+  text-decoration: underline;
+}
+
+.intro {
+  max-width: 850px;
+  margin-bottom: 38px;
+}
+
+.prose {
+  max-width: 790px;
+  margin: auto;
+}
+
+.prose p {
+  font-size: 19px;
+  color: #ffffff;
+}
+
+.prose section {
+  padding: 32px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.quote {
+  border-left: 4px solid var(--gold);
+  padding: 12px 24px;
+  font-size: 26px;
+  font-style: italic;
+  color: #ffffff;
+  margin: 24px 0;
+}
+
+.callout {
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--gold);
+  padding: 25px;
+  background: #171717;
+  margin: 24px 0;
+  color: #ffffff;
+}
+
+.muted {
+  color: #ffffff;
+}
+
+.resource {
+  border-top: 1px solid var(--line);
+  padding: 21px 0;
+}
+
+.resource h3 {
+  margin: 8px 0;
+  color: #e4b96f !important;
+}
+
+.resource p {
+  max-width: 870px;
+  color: #ffffff;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 22px 0;
+}
+
+.filters button {
+  background: #171717;
+  color: #ffffff;
+  border: 1px solid #9b8a72;
+  padding: 9px 15px;
+  font: 600 14px system-ui, sans-serif;
+}
+
+.filters button[aria-pressed="true"] {
+  background: var(--gold);
+  color: #000000;
+  border-color: var(--gold);
+  font-weight: 700;
+}
+
+.search {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid #9b8a72;
+  background: #171717;
+  color: #ffffff;
+}
+
+.search::placeholder {
+  color: #ffffff;
+  opacity: 1;
+}
+
+.books {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.book {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.book button {
+  background: transparent;
+  border: 0;
+  color: #ffffff;
+  padding: 0;
+  text-align: left;
+}
+
+.book button:hover {
+  text-decoration: underline;
+}
+
+.bookcover {
+  aspect-ratio: 2/3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #242424;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  margin-bottom: 6px;
+}
+
+.bookcover img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  position: absolute;
+  inset: 0;
+  background: #171717;
+}
+
+.bookcover .fallback {
+  font-size: 24px;
+  color: #ffffff;
+  line-height: 1.2;
+  text-align: center;
+  padding: 15px;
+}
+
+.booktitle {
+  font-size: 20px;
+  line-height: 1.3;
+  color: #e4b96f;
+}
+
+.book .muted {
+  font-size: 15px;
+}
+
+.media-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.media-card .image {
+  min-height: 160px;
+  background: linear-gradient(
+    120deg,
+    #30251c,
+    #171717,
+    #182b2a
+  );
+  padding: 25px;
+  display: flex;
+  align-items: end;
+}
+
+.media-card .image h3 {
+  font-size: 34px;
+  color: #e4b96f !important;
+  margin: 0;
+}
+
+.media-card .content {
+  padding: 25px;
+}
+
+.media-card p {
+  color: #ffffff;
+}
+
+dialog {
+  background: #171717;
+  color: #ffffff;
+  border: 2px solid var(--gold);
+  width: min(680px, calc(100% - 32px));
+  max-height: 88vh;
+  overflow: auto;
+  padding: 28px;
+}
+
+dialog::backdrop {
+  background: #000000bb;
+}
+
+.close {
+  float: right;
+  background: #242424;
+  color: #ffffff;
+  border: 1px solid var(--gold);
+  padding: 6px 12px;
+}
+
+.detail {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 22px;
+  margin: 25px 0;
+}
+
+.detail .bookcover {
+  align-self: start;
+}
+
+footer {
+  border-top: 1px solid var(--gold);
+  background: #000000;
+  padding: 35px 28px;
+  color: #ffffff;
+  font-size: 14px;
+}
+
+footer .inner {
+  max-width: 1184px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+footer img {
+  width: 48px;
+  vertical-align: middle;
+  margin-right: 10px;
+}
+
+footer p {
+  margin: 0;
+}
+
+.skip {
+  position: absolute;
+  left: 10px;
+  top: -100px;
+  background: #242424;
+  color: #ffffff;
+  border: 1px solid var(--gold);
+  padding: 8px;
+  z-index: 10;
+}
+
+.skip:focus {
+  top: 10px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 1000px) {
+  nav {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .navlinks {
+    gap: 16px;
+  }
+}
+
+@media (max-width: 850px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding-top: 10px;
+  }
+
+  .hero img {
+    max-width: 700px;
+  }
+
+  .books {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .section-head {
+    display: block;
+  }
+
+  .section-head p {
+    margin-top: 10px;
+  }
+}
+
+@media (max-width: 520px) {
+  main {
+    padding: 30px 18px 44px;
+  }
+
+  nav {
+    padding: 12px 18px;
+  }
+
+  .brand {
+    font-size: clamp(16px, 5vw, 20px);
+    gap: 8px;
+  }
+
+  .brand img {
+    width: 44px;
+    height: 44px;
+  }
+
+  .navlinks {
+    gap: 10px 15px;
+  }
+
+  .navlinks a {
+    font-size: 12px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    padding: 22px;
+  }
+
+  .books {
+    gap: 10px;
+  }
+
+  .book {
+    padding: 10px;
+  }
+
+  .detail {
+    grid-template-columns: 1fr;
+  }
+
+  .detail .bookcover {
+    width: 130px;
+  }
+
+  .section {
+    padding: 34px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto;
+  }
+}
