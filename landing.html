@@ -2,167 +2,75 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="The opening film for The Afrosurreal Lab.">
-  <title>Opening | The Afrosurreal Lab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Welcome to the Afrosurreal Lab</title>
   <link rel="icon" href="monogram.png">
   <style>
-    :root {
-      color-scheme: dark;
-      --gold: #f0bf6c;
-      --paper: #fbebd0;
-      --ink: #0a0e0f;
+    html { color-scheme: dark; }
+
+    body {
+      margin: 0;
+      background: #0a0e0f;
+      color: #fbebd0;
     }
-    * { box-sizing: border-box; }
-    body { margin: 0; background: var(--ink); color: var(--paper); }
-    [hidden] { display: none !important; }
-    .opening {
-      position: relative;
+
+    main {
+      box-sizing: border-box;
       min-height: 100vh;
       min-height: 100svh;
-      display: grid;
-      justify-items: center;
-      align-items: end;
-      isolation: isolate;
-    }
-    .film, .title-card {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-    }
-    .film { object-fit: contain; }
-    .title-card {
-      display: grid;
-      place-content: center;
-      justify-items: center;
-      gap: 1rem;
-      padding: 1.5rem 1.5rem 6.5rem;
+      padding: 2rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
       text-align: center;
-      background: radial-gradient(ellipse at 50% 40%, #202920, var(--ink) 76%);
+      font: 400 clamp(1.9rem, 5.8vw, 3.75rem)/1.15 Georgia, serif;
     }
-    .title-card h1 {
+
+    h1 {
       margin: 0;
-      font: 400 clamp(1.9rem, 6vw, 3.25rem)/1.2 Georgia, serif;
-    }
-    .mark {
-      display: grid;
-      place-items: center;
-      width: 4.25rem;
-      aspect-ratio: 1;
-      border: 1px solid var(--gold);
-      border-radius: 50%;
-      color: var(--gold);
-      font: 1.5rem Georgia, serif;
-    }
-    .controls {
-      z-index: 1;
-      display: grid;
-      justify-items: center;
-      gap: .5rem;
-      padding: 0 1rem calc(.75rem + env(safe-area-inset-bottom, 0px));
-      font: 600 .875rem system-ui, sans-serif;
-    }
-    .playback { display: flex; gap: .45rem; }
-    .playback button, .enter {
-      min-height: 44px;
-      min-width: 44px;
-      padding: .5rem .8rem;
-      border-radius: 4px;
-      display: inline-grid;
-      place-items: center;
+      max-width: 27ch;
       font: inherit;
-      cursor: pointer;
+      text-wrap: balance;
+      animation: fade-in 1.2s ease-out both;
     }
-    .playback button {
-      border: 1px solid #a8997c;
-      background: var(--ink);
-      color: var(--paper);
-    }
+
     .enter {
-      min-width: 5.5rem;
-      background: var(--gold);
-      color: var(--ink);
+      display: inline-block;
+      padding: .2em .35em;
+      color: inherit;
+      font: inherit;
       text-decoration: none;
+      animation: fade-in .8s ease-out 1.3s both;
     }
-    :focus-visible { outline: 2px solid white; outline-offset: 3px; }
+
+    .enter:hover, .enter:focus-visible {
+      text-decoration: underline;
+      text-decoration-thickness: .045em;
+      text-underline-offset: .18em;
+    }
+
+    .enter:focus-visible {
+      animation: none;
+      outline: 1px solid currentColor;
+      outline-offset: 4px;
+    }
+
+    @keyframes fade-in {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      h1, .enter { animation: none; }
+    }
   </style>
 </head>
 <body>
-  <main class="opening" aria-label="The Afrosurreal Lab opening">
-    <div class="title-card" id="title-card">
-      <span class="mark" aria-hidden="true">AL</span>
-      <h1>The Afrosurreal Lab</h1>
-    </div>
-
-    <video class="film" id="film" playsinline muted preload="none"
-      aria-label="The Afrosurreal Lab opening film" hidden></video>
-
-    <div class="controls">
-      <div class="playback" id="playback" hidden>
-        <button type="button" id="play">Play</button>
-        <button type="button" id="sound">Sound off</button>
-      </div>
-      <a class="enter" id="enter" href="index.html?entered=1">Enter</a>
-    </div>
+  <main>
+    <h1>Welcome to the Afrosurreal Lab</h1>
+    <a class="enter" href="index.html?entered=1">Enter</a>
   </main>
-  <script>
-    (() => {
-      const film = document.getElementById('film');
-      const title = document.getElementById('title-card');
-      const playback = document.getElementById('playback');
-      const play = document.getElementById('play');
-      const sound = document.getElementById('sound');
-      const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const sessionKey = 'afrosurrealLab.entered';
-
-      document.getElementById('enter').addEventListener('click', () => {
-        film.pause();
-        try { sessionStorage.setItem(sessionKey, '1'); } catch {}
-      });
-
-      function updateControls() {
-        play.textContent = film.ended ? 'Replay' : film.paused ? 'Play' : 'Pause';
-        sound.textContent = film.muted ? 'Sound off' : 'Sound on';
-        sound.setAttribute('aria-label', film.muted ? 'Turn sound on' : 'Mute sound');
-      }
-
-      function begin() {
-        if (!film.getAttribute('src')) film.src = 'afrosurreal-opening.mp4';
-        film.play().catch(updateControls);
-      }
-
-      film.addEventListener('playing', () => {
-        title.hidden = true;
-        film.hidden = false;
-        updateControls();
-      });
-      for (const event of ['pause', 'ended', 'volumechange']) {
-        film.addEventListener(event, updateControls);
-      }
-      film.addEventListener('error', () => {
-        film.hidden = true;
-        title.hidden = false;
-        playback.hidden = true;
-      });
-      play.addEventListener('click', () => {
-        if (film.ended) film.currentTime = 0;
-        if (film.paused) begin();
-        else film.pause();
-      });
-      sound.addEventListener('click', () => {
-        film.muted = !film.muted;
-        if (!film.muted && film.paused && !film.ended) begin();
-        updateControls();
-      });
-      window.addEventListener('pagehide', () => film.pause());
-
-      film.muted = true;
-      playback.hidden = false;
-      updateControls();
-      if (!reduceMotion) begin();
-    })();
-  </script>
 </body>
 </html>
-
