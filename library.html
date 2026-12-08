@@ -4,10 +4,70 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A curated collection of books, essays, films, interviews and educational resources exploring Afrosurrealism.">
+  <meta name="description" content="A curated collection of books, essays, films, interviews, educational resources and Black-owned bookstores exploring Afrosurrealism.">
   <title>Library | The Afrosurreal Lab</title>
   <link rel="icon" href="monogram.png">
   <link rel="stylesheet" href="style.css">
+
+  <style>
+    .bookstore-controls {
+      margin: 24px 0;
+    }
+
+    .bookstore-controls select {
+      width: 100%;
+      max-width: 350px;
+      padding: 12px;
+      margin: 8px 0 16px;
+      background: #171717;
+      color: #ffffff;
+      border: 1px solid #e4b96f;
+      border-radius: 4px;
+      font: inherit;
+    }
+
+    .bookstore-card[hidden] {
+      display: none !important;
+    }
+
+    .bookstore-card .meta {
+      margin-bottom: 8px;
+    }
+
+    .library-navigation {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 24px 0;
+    }
+
+    .library-navigation a {
+      display: inline-block;
+      padding: 12px 16px;
+      border: 1px solid #e4b96f;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+
+    .library-navigation a:hover,
+    .library-navigation a:focus-visible {
+      background: #e4b96f;
+      color: #000000;
+    }
+
+    .library-navigation a:focus-visible {
+      outline: 2px solid #ffffff;
+      outline-offset: 4px;
+    }
+
+    #booksection,
+    #entrysection,
+    #bookstoresection {
+      scroll-margin-top: 120px;
+    }
+  </style>
+
 </head>
 
 <body>
@@ -85,6 +145,21 @@
 
     </div>
 
+    <nav class="library-navigation"
+         aria-label="Library sections">
+
+      <a href="#booksection">The Bookshelf</a>
+
+      <a href="#entrysection">
+        Reading, Viewing &amp; Listening
+      </a>
+
+      <a href="#bookstoresection">
+        Black-Owned Bookstore Directory
+      </a>
+
+    </nav>
+
     <section class="section">
 
       <h2>Explore the Collection</h2>
@@ -153,11 +228,15 @@
 
     </section>
 
-    <section class="section">
+    <section id="bookstoresection" class="section">
 
-      <p class="eyebrow">Supporting Black literary communities</p>
+      <p class="eyebrow">
+        Supporting Black literary communities
+      </p>
 
-      <h2>Support Black-Owned Booksellers</h2>
+      <h2>Black-Owned Bookstore Directory</h2>
+
+      <h3>Support Black-Owned Booksellers</h3>
 
       <p>
         The Afrosurreal Lab prioritizes Black-owned
@@ -171,15 +250,151 @@
         intellectual traditions and creative expression.
       </p>
 
-      <div class="grid">
+      <p>
+        Black-owned bookstores are more than places
+        to purchase books. They are important spaces
+        for intellectual discovery, cultural preservation,
+        community building and the circulation of
+        Black thought and imagination.
+      </p>
 
-        <article class="card gold">
+      <p>
+        This growing directory connects readers with
+        independent Black-owned booksellers across
+        the United States and, as the collection expands,
+        throughout the African diaspora.
+      </p>
+
+      <div class="bookstore-controls">
+
+        <label for="bookstore-search" class="label">
+          Search bookstores by name, city or state
+        </label>
+
+        <input
+          class="search"
+          id="bookstore-search"
+          type="search"
+          placeholder="Search bookstores..."
+          autocomplete="off"
+        >
+
+        <label for="bookstore-state" class="label">
+          Filter by state
+        </label>
+
+        <select id="bookstore-state">
+
+          <option value="all">All states</option>
+          <option value="California">California</option>
+          <option value="Michigan">Michigan</option>
+          <option value="Texas">Texas</option>
+
+        </select>
+
+        <p
+          id="bookstore-count"
+          class="muted"
+          aria-live="polite">
+        </p>
+
+      </div>
+
+      <div class="grid" id="bookstore-grid">
+
+        <!-- CALIFORNIA -->
+
+        <article
+          class="card teal bookstore-card"
+          data-state="California">
+
+          <p class="meta">
+            Oakland, California
+          </p>
+
+          <h3>Marcus Books</h3>
+
+          <p>
+            A historic Black-owned bookstore
+            in Oakland, California.
+          </p>
+
+          <p>
+            Dedicated to Black literature, history,
+            culture and intellectual traditions,
+            Marcus Books has played an important
+            role in the preservation and circulation
+            of African American literature.
+          </p>
+
+          <a href="https://marcusbooks.com/"
+             target="_blank"
+             rel="noopener noreferrer">
+            Visit Marcus Books
+          </a>
+
+        </article>
+
+        <!-- MICHIGAN -->
+
+        <article
+          class="card gold bookstore-card"
+          data-state="Michigan">
+
+          <p class="meta">
+            Detroit, Michigan
+          </p>
+
+          <h3>Source Booksellers</h3>
+
+          <p>
+            An independent Black-owned bookstore
+            specializing in nonfiction and serving
+            Detroit's literary and intellectual
+            communities.
+          </p>
+
+          <p>
+            Its collection includes books exploring
+            history, culture, health, spirituality,
+            social issues and the experiences of
+            people of African descent.
+          </p>
+
+          <p class="meta">
+            Physical bookstore and online shopping
+          </p>
+
+          <a href="https://www.sourcebooksellers.com/"
+             target="_blank"
+             rel="noopener noreferrer">
+            Visit Source Booksellers
+          </a>
+
+        </article>
+
+        <!-- TEXAS -->
+
+        <article
+          class="card gold bookstore-card"
+          data-state="Texas">
+
+          <p class="meta">
+            Houston, Texas
+          </p>
 
           <h3>Kindred Stories</h3>
 
           <p>
             A Black-owned independent bookstore
             in Houston, Texas.
+          </p>
+
+          <p>
+            Kindred Stories celebrates Black
+            literature and storytelling through
+            books, literary programming and
+            community engagement.
           </p>
 
           <a href="https://kindredstorieshtx.com/"
@@ -190,22 +405,46 @@
 
         </article>
 
-        <article class="card teal">
+      </div>
 
-          <h3>Marcus Books</h3>
+      <p
+        id="bookstore-empty"
+        class="muted"
+        hidden>
+        No bookstores match your search.
+        Try another name, city or state.
+      </p>
 
-          <p>
-            A historic Black-owned bookstore
-            in Oakland, California.
-          </p>
+      <div class="callout">
 
-          <a href="https://marcusbooks.com/"
-             target="_blank"
-             rel="noopener noreferrer">
-            Visit Marcus Books
+        <h3>A Growing Directory</h3>
+
+        <p>
+          The Afrosurreal Lab is committed to
+          maintaining a reliable directory of
+          independent Black-owned bookstores.
+          Additional booksellers will be included
+          as their operating status and official
+          websites are confirmed.
+        </p>
+
+        <p>
+          Readers are encouraged to consult each
+          bookstore's official website for current
+          business hours, purchasing options and
+          other information before visiting.
+        </p>
+
+        <p>
+          Suggestions for additional Black-owned
+          bookstores are welcome.
+        </p>
+
+        <p>
+          <a href="mailto:afrosurreallab@gmail.com">
+            Recommend a bookstore
           </a>
-
-        </article>
+        </p>
 
       </div>
 
@@ -254,6 +493,84 @@
 
   <script src="library-data.js"></script>
   <script src="script.js"></script>
+
+  <script>
+
+    (() => {
+
+      const bookstoreSearch =
+        document.getElementById("bookstore-search");
+
+      const bookstoreState =
+        document.getElementById("bookstore-state");
+
+      const bookstoreCards =
+        document.querySelectorAll(".bookstore-card");
+
+      const bookstoreCount =
+        document.getElementById("bookstore-count");
+
+      const bookstoreEmpty =
+        document.getElementById("bookstore-empty");
+
+      function filterBookstores() {
+
+        const searchTerm =
+          bookstoreSearch.value.toLowerCase().trim();
+
+        const selectedState =
+          bookstoreState.value;
+
+        let visibleCount = 0;
+
+        bookstoreCards.forEach(card => {
+
+          const cardText =
+            card.textContent.toLowerCase();
+
+          const matchesSearch =
+            cardText.includes(searchTerm);
+
+          const matchesState =
+            selectedState === "all" ||
+            card.dataset.state === selectedState;
+
+          const isVisible =
+            matchesSearch && matchesState;
+
+          card.hidden = !isVisible;
+
+          if (isVisible) {
+            visibleCount++;
+          }
+
+        });
+
+        bookstoreCount.textContent =
+          "Showing " + visibleCount +
+          " of " + bookstoreCards.length +
+          " bookstores";
+
+        bookstoreEmpty.hidden =
+          visibleCount !== 0;
+
+      }
+
+      bookstoreSearch.addEventListener(
+        "input",
+        filterBookstores
+      );
+
+      bookstoreState.addEventListener(
+        "change",
+        filterBookstores
+      );
+
+      filterBookstores();
+
+    })();
+
+  </script>
 
 </body>
 </html>
