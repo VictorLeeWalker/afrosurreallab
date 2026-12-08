@@ -2,575 +2,1422 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A curated collection of books, essays, films, interviews, educational resources and Black-owned bookstores exploring Afrosurrealism.">
-  <title>Library | The Afrosurreal Lab</title>
-  <link rel="icon" href="monogram.png">
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="The Afrosurreal Lab Library: books, essays, interviews and Black-owned bookstores.">
+<title>Library | The Afrosurreal Lab</title>
+<link rel="icon" href="monogram.png">
+<link rel="stylesheet" href="style.css">
 
-  <style>
-    .bookstore-controls {
-      margin: 24px 0;
-    }
+<style>
+.library-navigation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 28px 0;
+}
 
-    .bookstore-controls select {
-      width: 100%;
-      max-width: 350px;
-      padding: 12px;
-      margin: 8px 0 16px;
-      background: #171717;
-      color: #ffffff;
-      border: 1px solid #e4b96f;
-      border-radius: 4px;
-      font: inherit;
-    }
+.library-navigation a {
+  padding: 12px 16px;
+  border: 1px solid #e4b96f;
+  color: inherit;
+  text-decoration: none;
+}
 
-    .bookstore-card[hidden] {
-      display: none !important;
-    }
+.library-navigation a:hover {
+  background: #e4b96f;
+  color: #111;
+}
 
-    .bookstore-card .meta {
-      margin-bottom: 8px;
-    }
+.library-section {
+  scroll-margin-top: 120px;
+}
 
-    .library-navigation {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin: 24px 0;
-    }
+.library-controls {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 16px;
+  margin: 20px 0;
+}
 
-    .library-navigation a {
-      display: inline-block;
-      padding: 12px 16px;
-      border: 1px solid #e4b96f;
-      color: #ffffff;
-      text-decoration: none;
-      font-size: 0.95rem;
-    }
+.library-controls label {
+  display: block;
+  margin-bottom: 8px;
+}
 
-    .library-navigation a:hover,
-    .library-navigation a:focus-visible {
-      background: #e4b96f;
-      color: #000000;
-    }
+.library-controls select {
+  width: 100%;
+  padding: 12px;
+  background: #171717;
+  color: #fff;
+  border: 1px solid #e4b96f;
+  font: inherit;
+}
 
-    .library-navigation a:focus-visible {
-      outline: 2px solid #ffffff;
-      outline-offset: 4px;
-    }
+#books {
+  display: grid;
+  grid-template-columns: repeat(auto-fill,minmax(150px,1fr));
+  gap: 28px;
+  margin: 25px 0;
+}
 
-    #booksection,
-    #entrysection,
-    #bookstoresection {
-      scroll-margin-top: 120px;
-    }
-  </style>
+.library-book {
+  min-width: 0;
+}
 
+.book-button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.book-cover {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 2 / 3;
+  width: 100%;
+  overflow: hidden;
+  background: #25211b;
+  border: 1px solid #e4b96f;
+  box-sizing: border-box;
+}
+
+.book-cover img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #25211b;
+}
+
+.cover-fallback {
+  color: #e4b96f;
+  padding: 15px;
+  text-align: center;
+  font-family: Georgia, serif;
+  font-size: 1rem;
+}
+
+.book-button:hover .book-cover {
+  box-shadow: 0 0 12px rgba(228,185,111,.35);
+}
+
+.library-book h3 {
+  font-size: 1rem;
+  line-height: 1.4;
+  margin: 12px 0 5px;
+}
+
+.library-book p {
+  font-size: .9rem;
+  margin: 5px 0;
+}
+
+.book-button:focus-visible,
+.library-navigation a:focus-visible,
+.library-controls select:focus-visible {
+  outline: 3px solid #e4b96f;
+  outline-offset: 4px;
+}
+
+#details {
+  width: min(750px,92%);
+  max-height: 85vh;
+  overflow-y: auto;
+  padding: 26px;
+  background: #171717;
+  color: #fff;
+  border: 1px solid #e4b96f;
+  box-sizing: border-box;
+}
+
+#details::backdrop {
+  background: rgba(0,0,0,.85);
+}
+
+#details a {
+  color: #e4b96f;
+}
+
+.detail-layout {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 24px;
+  margin-top: 24px;
+}
+
+.detail-layout h2 {
+  margin-top: 0;
+}
+
+#bookstore-grid,
+#entries {
+  margin-top: 24px;
+}
+
+#close {
+  cursor: pointer;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media(max-width:600px) {
+  .library-controls {
+    grid-template-columns: 1fr;
+  }
+
+  #books {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 18px;
+  }
+
+  .detail-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .detail-layout .book-cover {
+    max-width: 180px;
+  }
+}
+</style>
 </head>
 
 <body>
 
-  <a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main">Skip to content</a>
 
-  <header>
-    <nav aria-label="Main navigation">
+<header>
+  <nav aria-label="Main navigation">
 
-      <a class="brand" href="index.html">
-        <img src="monogram.png" alt="">
-        <span>The Afrosurreal Lab</span>
-      </a>
+    <a class="brand" href="index.html">
+      <img src="monogram.png" alt="">
+      <span>The Afrosurreal Lab</span>
+    </a>
 
-      <div class="navlinks">
-        <a href="index.html">Home</a>
-        <a href="about.html">About</a>
-        <a href="foundations.html">Foundations</a>
-        <a href="gallery.html">Gallery</a>
-        <a href="library.html" aria-current="page">Library</a>
-        <a href="atlas.html">Atlas</a>
+    <div class="navlinks">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="foundations.html">Foundations</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="library.html" aria-current="page">Library</a>
+      <a href="atlas.html">Atlas</a>
+    </div>
+
+  </nav>
+</header>
+
+<main id="main">
+
+  <div class="intro">
+
+    <p class="eyebrow">Explore</p>
+
+    <h1>The Library</h1>
+
+    <p class="lead">
+      An evolving collection of resources for readers,
+      artists, scholars, students and curious minds
+      seeking to deepen their understanding of
+      Afrosurrealism.
+    </p>
+
+    <p>
+      The Library brings together books, articles,
+      essays, interviews, films, videos and other
+      materials that illuminate the historical,
+      intellectual and creative traditions surrounding
+      Afrosurrealism.
+    </p>
+
+    <p>
+      This collection is not intended to be exhaustive.
+      It will grow alongside the Lab's ongoing process
+      of reading, research and discovery.
+    </p>
+
+  </div>
+
+  <div class="callout">
+
+    <h3>A Living Collection</h3>
+
+    <p>
+      Resources are selected in relation to Black lived
+      experience, imagination, artistic expression
+      and liberation.
+    </p>
+
+    <p>
+      Their inclusion does not necessarily indicate
+      that their creators identify as Afrosurrealists.
+      Some resources provide historical context,
+      while others offer theoretical perspectives,
+      creative examples or opportunities for further inquiry.
+    </p>
+
+  </div>
+
+  <nav class="library-navigation"
+       aria-label="Library sections">
+
+    <a href="#booksection">The Bookshelf</a>
+
+    <a href="#entrysection">
+      Reading, Viewing &amp; Listening
+    </a>
+
+    <a href="#bookstoresection">
+      Black-Owned Bookstore Directory
+    </a>
+
+  </nav>
+
+  <section class="section">
+
+    <h2>Explore the Collection</h2>
+
+    <label for="search" class="label">
+      Search titles, authors, creators and topics
+    </label>
+
+    <input class="search"
+           id="search"
+           type="search"
+           placeholder="Search the Library..."
+           autocomplete="off">
+
+    <div class="library-controls">
+
+      <div>
+        <label for="category">Resource category</label>
+
+        <select id="category">
+          <option value="All">All categories</option>
+        </select>
       </div>
 
-    </nav>
-  </header>
-
-  <main id="main">
-
-    <div class="intro">
-
-      <p class="eyebrow">Explore</p>
-
-      <h1>The Library</h1>
-
-      <p class="lead">
-        An evolving collection of resources for readers,
-        artists, scholars, students and curious minds
-        seeking to deepen their understanding of
-        Afrosurrealism.
-      </p>
-
-      <p>
-        The Library brings together books, articles,
-        essays, interviews, films, videos and other
-        materials that illuminate the historical,
-        intellectual and creative traditions surrounding
-        Afrosurrealism.
-      </p>
-
-      <p>
-        This collection is not intended to be exhaustive.
-        It will grow alongside the Lab's ongoing process
-        of reading, research and discovery.
-      </p>
-
     </div>
+
+    <p id="count"
+       class="muted"
+       aria-live="polite">
+    </p>
+
+  </section>
+
+  <section id="booksection"
+           class="section library-section">
+
+    <p class="eyebrow">Literary resources</p>
+
+    <h2>The Bookshelf</h2>
+
+    <p class="muted">
+      Select a book cover or title to read its synopsis,
+      discover its relevance to the Lab's inquiry
+      and explore where to obtain a copy.
+    </p>
+
+    <div class="books" id="books"></div>
+
+    <p class="muted">
+      Book covers represent available editions and may
+      differ from the original publication.
+    </p>
+
+  </section>
+
+  <section id="entrysection"
+           class="section library-section">
+
+    <p class="eyebrow">Beyond the bookshelf</p>
+
+    <h2>Reading, Viewing &amp; Listening</h2>
+
+    <p class="muted">
+      Explore essays, articles, interviews, websites,
+      videos and other educational resources.
+    </p>
+
+    <div class="grid" id="entries"></div>
+
+  </section>
+
+  <section id="bookstoresection"
+           class="section library-section">
+
+    <p class="eyebrow">
+      Supporting Black literary communities
+    </p>
+
+    <h2>Black-Owned Bookstore Directory</h2>
+
+    <h3>Support Black-Owned Booksellers</h3>
+
+    <p>
+      The Afrosurreal Lab prioritizes Black-owned
+      independent booksellers when providing
+      book purchasing information.
+    </p>
+
+    <p>
+      Supporting these businesses contributes to the
+      preservation and circulation of Black literature,
+      intellectual traditions and creative expression.
+    </p>
+
+    <p>
+      Black-owned bookstores are more than places to
+      purchase books. They are spaces for intellectual
+      discovery, cultural preservation, community
+      building and collective imagination.
+    </p>
 
     <div class="callout">
 
-      <h3>A Living Collection</h3>
+      <h3>A Growing Directory</h3>
 
       <p>
-        Resources are selected in relation to Black lived
-        experience, imagination, artistic expression
-        and liberation.
+        This directory brings together physical
+        bookstores, mobile booksellers and online
+        businesses throughout the United States.
       </p>
 
       <p>
-        Their inclusion does not necessarily indicate that
-        their creators identify as Afrosurrealists.
-        Some resources provide historical context,
-        while others offer theoretical perspectives,
-        creative examples or opportunities for further inquiry.
+        Please consult each bookstore directly for
+        current locations, operating status, business
+        hours and purchasing information.
       </p>
 
     </div>
 
-    <nav class="library-navigation"
-         aria-label="Library sections">
+    <label for="store-search" class="label">
+      Search bookstores
+    </label>
 
-      <a href="#booksection">The Bookshelf</a>
+    <input class="search"
+           id="store-search"
+           type="search"
+           placeholder="Search by bookstore, city or state..."
+           autocomplete="off">
 
-      <a href="#entrysection">
-        Reading, Viewing &amp; Listening
-      </a>
+    <div class="library-controls">
 
-      <a href="#bookstoresection">
-        Black-Owned Bookstore Directory
-      </a>
+      <div>
+        <label for="store-state">State</label>
 
-    </nav>
-
-    <section class="section">
-
-      <h2>Explore the Collection</h2>
-
-      <label for="search" class="label">
-        Search titles, authors, creators and topics
-      </label>
-
-      <input
-        class="search"
-        id="search"
-        type="search"
-        placeholder="Search the Library..."
-        autocomplete="off"
-      >
-
-      <div
-        id="filters"
-        class="filters"
-        aria-label="Resource categories">
-      </div>
-
-      <p
-        id="count"
-        class="muted"
-        aria-live="polite">
-      </p>
-
-      <noscript>
-        <p>
-          Please enable JavaScript to browse and search
-          the Library's interactive collection.
-        </p>
-      </noscript>
-
-    </section>
-
-    <section id="booksection" class="section">
-
-      <p class="eyebrow">Literary resources</p>
-
-      <h2>The Bookshelf</h2>
-
-      <p class="muted">
-        Select a book cover or title to read its synopsis,
-        discover its relevance to the Lab's inquiry
-        and explore where to obtain a copy.
-      </p>
-
-      <div class="books" id="books"></div>
-
-    </section>
-
-    <section id="entrysection" class="section">
-
-      <p class="eyebrow">Beyond the bookshelf</p>
-
-      <h2>Reading, Viewing &amp; Listening</h2>
-
-      <p class="muted">
-        Explore essays, articles, interviews, websites,
-        videos and other educational resources.
-      </p>
-
-      <div id="entries"></div>
-
-    </section>
-
-    <section id="bookstoresection" class="section">
-
-      <p class="eyebrow">
-        Supporting Black literary communities
-      </p>
-
-      <h2>Black-Owned Bookstore Directory</h2>
-
-      <h3>Support Black-Owned Booksellers</h3>
-
-      <p>
-        The Afrosurreal Lab prioritizes Black-owned
-        independent booksellers when providing
-        book purchasing information.
-      </p>
-
-      <p>
-        Supporting these businesses contributes to the
-        preservation and circulation of Black literature,
-        intellectual traditions and creative expression.
-      </p>
-
-      <p>
-        Black-owned bookstores are more than places
-        to purchase books. They are important spaces
-        for intellectual discovery, cultural preservation,
-        community building and the circulation of
-        Black thought and imagination.
-      </p>
-
-      <p>
-        This growing directory connects readers with
-        independent Black-owned booksellers across
-        the United States and, as the collection expands,
-        throughout the African diaspora.
-      </p>
-
-      <div class="bookstore-controls">
-
-        <label for="bookstore-search" class="label">
-          Search bookstores by name, city or state
-        </label>
-
-        <input
-          class="search"
-          id="bookstore-search"
-          type="search"
-          placeholder="Search bookstores..."
-          autocomplete="off"
-        >
-
-        <label for="bookstore-state" class="label">
-          Filter by state
-        </label>
-
-        <select id="bookstore-state">
-
-          <option value="all">All states</option>
-          <option value="California">California</option>
-          <option value="Michigan">Michigan</option>
-          <option value="Texas">Texas</option>
-
+        <select id="store-state">
+          <option value="All">All states</option>
         </select>
-
-        <p
-          id="bookstore-count"
-          class="muted"
-          aria-live="polite">
-        </p>
-
       </div>
 
-      <div class="grid" id="bookstore-grid">
+      <div>
+        <label for="store-type">Bookstore type</label>
 
-        <!-- CALIFORNIA -->
-
-        <article
-          class="card teal bookstore-card"
-          data-state="California">
-
-          <p class="meta">
-            Oakland, California
-          </p>
-
-          <h3>Marcus Books</h3>
-
-          <p>
-            A historic Black-owned bookstore
-            in Oakland, California.
-          </p>
-
-          <p>
-            Dedicated to Black literature, history,
-            culture and intellectual traditions,
-            Marcus Books has played an important
-            role in the preservation and circulation
-            of African American literature.
-          </p>
-
-          <a href="https://marcusbooks.com/"
-             target="_blank"
-             rel="noopener noreferrer">
-            Visit Marcus Books
-          </a>
-
-        </article>
-
-        <!-- MICHIGAN -->
-
-        <article
-          class="card gold bookstore-card"
-          data-state="Michigan">
-
-          <p class="meta">
-            Detroit, Michigan
-          </p>
-
-          <h3>Source Booksellers</h3>
-
-          <p>
-            An independent Black-owned bookstore
-            specializing in nonfiction and serving
-            Detroit's literary and intellectual
-            communities.
-          </p>
-
-          <p>
-            Its collection includes books exploring
-            history, culture, health, spirituality,
-            social issues and the experiences of
-            people of African descent.
-          </p>
-
-          <p class="meta">
-            Physical bookstore and online shopping
-          </p>
-
-          <a href="https://www.sourcebooksellers.com/"
-             target="_blank"
-             rel="noopener noreferrer">
-            Visit Source Booksellers
-          </a>
-
-        </article>
-
-        <!-- TEXAS -->
-
-        <article
-          class="card gold bookstore-card"
-          data-state="Texas">
-
-          <p class="meta">
-            Houston, Texas
-          </p>
-
-          <h3>Kindred Stories</h3>
-
-          <p>
-            A Black-owned independent bookstore
-            in Houston, Texas.
-          </p>
-
-          <p>
-            Kindred Stories celebrates Black
-            literature and storytelling through
-            books, literary programming and
-            community engagement.
-          </p>
-
-          <a href="https://kindredstorieshtx.com/"
-             target="_blank"
-             rel="noopener noreferrer">
-            Visit Kindred Stories
-          </a>
-
-        </article>
-
+        <select id="store-type">
+          <option value="All">All bookstores</option>
+          <option value="Physical">Physical bookstores</option>
+          <option value="Mobile">Online and mobile</option>
+        </select>
       </div>
-
-      <p
-        id="bookstore-empty"
-        class="muted"
-        hidden>
-        No bookstores match your search.
-        Try another name, city or state.
-      </p>
-
-      <div class="callout">
-
-        <h3>A Growing Directory</h3>
-
-        <p>
-          The Afrosurreal Lab is committed to
-          maintaining a reliable directory of
-          independent Black-owned bookstores.
-          Additional booksellers will be included
-          as their operating status and official
-          websites are confirmed.
-        </p>
-
-        <p>
-          Readers are encouraged to consult each
-          bookstore's official website for current
-          business hours, purchasing options and
-          other information before visiting.
-        </p>
-
-        <p>
-          Suggestions for additional Black-owned
-          bookstores are welcome.
-        </p>
-
-        <p>
-          <a href="mailto:afrosurreallab@gmail.com">
-            Recommend a bookstore
-          </a>
-        </p>
-
-      </div>
-
-      <p class="muted">
-        Book availability may change. When a purchasing
-        link is unavailable, readers are encouraged
-        to contact an independent bookseller or consult
-        their local library.
-      </p>
-
-    </section>
-
-    <dialog id="details" aria-labelledby="detailtitle">
-
-      <button
-        class="close"
-        type="button"
-        id="close">
-        Close
-      </button>
-
-      <div id="detailbody"></div>
-
-    </dialog>
-
-  </main>
-
-  <footer>
-    <div class="inner">
-
-      <p>
-        <img src="monogram.png" alt="">
-        Founded and curated by Victor Lee Walker
-      </p>
-
-      <p>
-        <a href="mailto:afrosurreallab@gmail.com">
-          afrosurreallab@gmail.com
-        </a>
-        <br>
-        © 2026 The Afrosurreal Lab · Independent project
-      </p>
 
     </div>
-  </footer>
 
-  <script src="library-data.js"></script>
-  <script src="script.js"></script>
+    <button type="button"
+            class="btn secondary"
+            id="store-reset">
+      Clear filters
+    </button>
 
-  <script>
+    <p id="store-count"
+       class="muted"
+       aria-live="polite">
+    </p>
 
-    (() => {
+    <div class="grid" id="bookstore-grid"></div>
 
-      const bookstoreSearch =
-        document.getElementById("bookstore-search");
+    <p class="muted">
+      Book availability may change. Readers are
+      encouraged to contact an independent bookseller
+      or consult their local library.
+    </p>
 
-      const bookstoreState =
-        document.getElementById("bookstore-state");
+  </section>
 
-      const bookstoreCards =
-        document.querySelectorAll(".bookstore-card");
+  <section class="section">
 
-      const bookstoreCount =
-        document.getElementById("bookstore-count");
+    <h2>Discover More Black-Owned Bookstores</h2>
 
-      const bookstoreEmpty =
-        document.getElementById("bookstore-empty");
+    <div class="grid">
 
-      function filterBookstores() {
+      <article class="card gold">
 
-        const searchTerm =
-          bookstoreSearch.value.toLowerCase().trim();
+        <h3>National Association of Black Bookstores</h3>
 
-        const selectedState =
-          bookstoreState.value;
+        <p>
+          Supporting independent Black bookstores
+          and the communities they serve.
+        </p>
 
-        let visibleCount = 0;
+        <a href="https://www.nab2.org/"
+           target="_blank"
+           rel="noopener noreferrer">
+          Explore the organization
+        </a>
 
-        bookstoreCards.forEach(card => {
+      </article>
 
-          const cardText =
-            card.textContent.toLowerCase();
+      <article class="card rust">
 
-          const matchesSearch =
-            cardText.includes(searchTerm);
+        <h3>African American Literature Book Club</h3>
 
-          const matchesState =
-            selectedState === "all" ||
-            card.dataset.state === selectedState;
+        <p>
+          A resource celebrating Black authors,
+          literature and independent booksellers.
+        </p>
 
-          const isVisible =
-            matchesSearch && matchesState;
+        <a href="https://aalbc.com/bookstores/"
+           target="_blank"
+           rel="noopener noreferrer">
+          Explore the bookstore directory
+        </a>
 
-          card.hidden = !isVisible;
+      </article>
 
-          if (isVisible) {
-            visibleCount++;
-          }
+      <article class="card teal">
 
-        });
+        <h3>Black Bookstore Coalition</h3>
 
-        bookstoreCount.textContent =
-          "Showing " + visibleCount +
-          " of " + bookstoreCards.length +
-          " bookstores";
+        <p>
+          Supporting Black-owned bookstores
+          and independent literary communities.
+        </p>
 
-        bookstoreEmpty.hidden =
-          visibleCount !== 0;
+        <a href="https://www.blackbookstorecoalition.com/"
+           target="_blank"
+           rel="noopener noreferrer">
+          Explore the coalition
+        </a>
 
+      </article>
+
+    </div>
+
+    <p>
+      Suggestions for additional books, educational
+      resources and Black-owned bookstores are welcome.
+    </p>
+
+    <p>
+      <a href="mailto:afrosurreallab@gmail.com">
+        Contact The Afrosurreal Lab
+      </a>
+    </p>
+
+    <div class="buttons">
+
+      <a class="btn" href="atlas.html">
+        Explore the Atlas
+      </a>
+
+      <a class="btn secondary" href="#main">
+        Return to the Top
+      </a>
+
+    </div>
+
+  </section>
+
+  <dialog id="details" aria-labelledby="detailtitle">
+
+    <button class="btn secondary"
+            type="button"
+            id="close">
+      Close
+    </button>
+
+    <div id="detailbody"></div>
+
+  </dialog>
+
+  <noscript>
+    <p>
+      Please enable JavaScript to explore the Bookshelf,
+      resource collection and bookstore directory.
+    </p>
+  </noscript>
+
+</main>
+
+<footer>
+
+  <div class="inner">
+
+    <p>
+      <img src="monogram.png" alt="">
+      Founded and curated by Victor Lee Walker
+    </p>
+
+    <p>
+      <a href="mailto:afrosurreallab@gmail.com">
+        afrosurreallab@gmail.com
+      </a>
+      <br>
+      © 2026 The Afrosurreal Lab · Independent project
+    </p>
+
+  </div>
+
+</footer>
+
+<script>
+
+(() => {
+
+  // ==========================================
+  // BOOKSHELF
+  // ==========================================
+
+  const books = [
+
+    {
+      title: "AfroSurrealism: The African Diaspora's Surrealist Fiction",
+      author: "Rochelle Spencer",
+      year: "2020",
+      category: "Theory & Criticism",
+      relationship: "Direct scholarly study",
+      isbn: "9781032082370",
+      synopsis: "A scholarly examination of surrealist fiction by writers of the African diaspora, exploring myth, history, science, technology and imagination.",
+      relevance: "Provides a book-length critical framework for studying AfroSurreal fiction alongside D. Scot Miller's artistic manifesto."
+    },
+
+    {
+      title: "Black, Brown, & Beige: Surrealist Writings from Africa and the Diaspora",
+      author: "Franklin Rosemont and Robin D. G. Kelley, editors",
+      year: "2009",
+      category: "Theory & Criticism",
+      relationship: "Historical and intellectual context",
+      isbn: "9780292725812",
+      synopsis: "An anthology of surrealist poetry, essays, manifestos and other writings by artists and intellectuals from Africa and the African diaspora.",
+      relevance: "Challenges Eurocentric accounts of Surrealism and provides historical context for Black imagination, artistic experimentation and liberation."
+    },
+
+    {
+      title: "The Great Camouflage: Writings of Dissent",
+      author: "Suzanne Césaire",
+      year: "2012 collection",
+      category: "Theory & Criticism",
+      relationship: "Caribbean surrealist antecedent",
+      isbn: "9780819572752",
+      synopsis: "Essays originally published in the Martinican journal Tropiques between 1941 and 1945, examining colonialism, cultural identity, imagination and Surrealism.",
+      relevance: "Offers an essential Caribbean perspective on surrealist thought as a means of confronting colonial realities and pursuing freedom."
+    },
+
+    {
+      title: "Notebook of a Return to the Native Land",
+      author: "Aimé Césaire",
+      year: "1939",
+      category: "Poetry",
+      relationship: "Historical antecedent",
+      isbn: "9780819500663",
+      synopsis: "An extended poem confronting colonial violence, racial identity, displacement and the reclamation of Black consciousness.",
+      relevance: "Demonstrates how unexpected images, linguistic experimentation and poetic imagination can expose and challenge imposed realities."
+    },
+
+    {
+      title: "Discourse on Colonialism",
+      author: "Aimé Césaire",
+      year: "1950",
+      category: "Theory & Criticism",
+      relationship: "Intellectual and political context",
+      isbn: "9781583670255",
+      synopsis: "A critique of European colonialism and the relationship between imperial violence, racial domination and claims of civilization.",
+      relevance: "Provides political and philosophical context for understanding liberation, colonial power and Black artistic traditions."
+    },
+
+    {
+      title: "Manifestoes of Surrealism",
+      author: "André Breton",
+      year: "1969 English edition",
+      category: "Theory & Criticism",
+      relationship: "Comparative historical context",
+      isbn: "9780472061822",
+      synopsis: "A collection of Breton's foundational writings on Surrealism, including his manifestos of 1924 and 1930.",
+      relevance: "Provides a comparative framework for distinguishing European Surrealism from Black and Caribbean surrealist traditions and the later Afrosurreal Arts Movement."
+    },
+
+    {
+      title: "Echo Tree: The Collected Short Fiction of Henry Dumas",
+      author: "Henry Dumas",
+      year: "2003 collection",
+      category: "Fiction",
+      relationship: "Historical antecedent",
+      isbn: "9781566891493",
+      synopsis: "Short fiction bringing together African diasporic spirituality, ancestral memory, myth, racial violence and extraordinary experiences within everyday life.",
+      relevance: "Dumas's writing is central to Amiri Baraka's formulation of Afro-Surreal Expressionism and an important historical reference for Afrosurrealism."
+    },
+
+    {
+      title: "Invisible Man",
+      author: "Ralph Ellison",
+      year: "1952",
+      category: "Fiction",
+      relationship: "Discussed in Miller's manifesto",
+      isbn: "9780679732761",
+      synopsis: "A novel following an unnamed Black narrator whose experiences expose contradictions of racial identity, ideology and American society.",
+      relevance: "Miller engages Ellison's reflections on the surreal dimensions of literary creation and the unstable relationship between social identity and lived reality."
+    },
+
+    {
+      title: "Mumbo Jumbo",
+      author: "Ishmael Reed",
+      year: "1972",
+      category: "Fiction",
+      relationship: "Interpretive connection",
+      isbn: "9780684824772",
+      synopsis: "An experimental satirical novel combining mythology, African diasporic spirituality, conspiracy, history and the cultural energies of the Harlem Renaissance.",
+      relevance: "Offers opportunities to examine nonlinear time, mythmaking, fragmented narrative and resistance to dominant historical accounts."
+    },
+
+    {
+      title: "Beloved",
+      author: "Toni Morrison",
+      year: "1987",
+      category: "Fiction",
+      relationship: "Interpretive connection",
+      isbn: "9781400033416",
+      synopsis: "A novel exploring enslavement, motherhood, trauma and historical memory through the haunting experiences of a formerly enslaved woman.",
+      relevance: "Invites inquiry into ancestral memory, historical violence and the ways the past continues to inhabit the present."
+    },
+
+    {
+      title: "Black Pow-Wow",
+      author: "Ted Joans",
+      year: "1969",
+      category: "Poetry",
+      relationship: "Black surrealist poetry",
+      isbn: "9780809000937",
+      synopsis: "Poetry bringing together improvisation, Black identity, jazz and surrealist experimentation.",
+      relevance: "Provides a significant example of the intersections between jazz, Black poetic expression, political consciousness and Surrealism."
+    },
+
+    {
+      title: "Collected Poems of Bob Kaufman",
+      author: "Bob Kaufman",
+      year: "2019 collection",
+      category: "Poetry",
+      relationship: "Black surrealist poetry",
+      isbn: "0872867692",
+      synopsis: "Poetry exploring jazz, dreams, perception, racial injustice and experimental language.",
+      relevance: "Kaufman's improvisational poetics and extraordinary associations offer important material for studying Black poetic imagination and Surrealism."
+    },
+
+    {
+      title: "Firespitter: The Collected Poems of Jayne Cortez",
+      author: "Jayne Cortez",
+      year: "2025 collection",
+      category: "Poetry",
+      relationship: "Surrealism and Black poetic traditions",
+      isbn: "9781643622323",
+      synopsis: "Poetry connecting jazz, performance, political resistance, feminism and experimental imagery.",
+      relevance: "Cortez's interdisciplinary artistic practice demonstrates the creative possibilities of bringing poetic imagination, music and liberation into conversation."
+    },
+
+    {
+      title: "Too Much Midnight",
+      author: "Krista Franklin",
+      year: "2020",
+      category: "Poetry",
+      relationship: "Contemporary creative connection",
+      isbn: "1642591300",
+      synopsis: "Poetry engaging Black cultural memory, popular culture and the histories of the African diaspora.",
+      relevance: "Offers a contemporary example of poetic experimentation, visual imagination and the creative reconfiguration of cultural materials."
+    },
+
+    {
+      title: "Surrealism and Us: Caribbean and African Diasporic Artists since 1940",
+      author: "María Elena Ortiz, editor",
+      year: "2024",
+      category: "Visual Art",
+      relationship: "Art historical context",
+      isbn: "9781636811284",
+      synopsis: "An exhibition catalogue examining how Caribbean and African diasporic artists have transformed Surrealism through their cultural and historical experiences.",
+      relevance: "Expands the Lab's inquiry beyond literature and poetry into visual art, curatorial practices and international histories of Black imaginative expression."
+    }
+
+  ];
+
+  // ==========================================
+  // READING, VIEWING AND LISTENING
+  // ==========================================
+
+  const entries = [
+
+    {
+      title: "Afrosurreal Manifesto",
+      author: "D. Scot Miller",
+      year: "2009",
+      category: "Manifestos",
+      description: "The foundational manifesto of the Afrosurreal Arts Movement and a central intellectual reference for the Lab's inquiry.",
+      url: "https://www.foundsf.org/Afrosurreal_Manifesto"
+    },
+
+    {
+      title: "The Afrosurreal Manifesto: A Living Document",
+      author: "D. Scot Miller",
+      year: "2016",
+      category: "Essays",
+      description: "A later engagement with the manifesto and its evolving artistic and intellectual significance.",
+      url: "https://openspace.sfmoma.org/2016/11/the-afrosurreal-manifesto-a-living-document/"
+    },
+
+    {
+      title: "Afrosurrealism Is Dead (And it's about damn time)",
+      author: "D. Scot Miller",
+      year: "2024",
+      category: "Essays",
+      description: "Miller's critical reflections on appropriation, commercialization and the political intentions of the movement.",
+      url: "https://brooklynrail.org/2024/10/criticspage/afrosurrealism-is-dead-and-it-s-about-damn-time/"
+    },
+
+    {
+      title: "Silent Interview with a Scholar in France",
+      author: "D. Scot Miller",
+      year: "2024",
+      category: "Interviews",
+      description: "An exploration of the movement's historical roots, intellectual commitments and relationship to activism.",
+      url: "https://dscotmiller.substack.com/p/silent-interview-with-a-scholar-in"
+    },
+
+    {
+      title: "Henry Dumas: Afro-Surreal Expressionist",
+      author: "Amiri Baraka",
+      year: "",
+      category: "Essays",
+      description: "Baraka's examination of Henry Dumas and the concept of Afro-Surreal Expressionism.",
+      url: "https://www.jstor.org/action/doBasicSearch?Query=Henry+Dumas+Afro+Surreal+Expressionist"
+    },
+
+    {
+      title: "Poetry Is Not a Luxury",
+      author: "Audre Lorde",
+      year: "1977",
+      category: "Essays",
+      description: "A foundational reflection on poetry, feeling, imagination, knowledge and liberation.",
+      url: "https://www.worldcat.org/search?q=Audre+Lorde+Sister+Outsider"
+    },
+
+    {
+      title: "The Art of Fiction No. 78",
+      author: "James Baldwin",
+      year: "1984",
+      category: "Interviews",
+      description: "Baldwin's reflections on writing, artistic practice and intellectual discovery.",
+      url: "https://www.theparisreview.org/interviews/2994/the-art-of-fiction-no-78-james-baldwin"
+    },
+
+    {
+      title: "Surrealism and Us",
+      author: "Modern Art Museum of Fort Worth",
+      year: "2024",
+      category: "Exhibition Archives",
+      description: "An archived exhibition investigating Caribbean and African diasporic surrealist artistic practices.",
+      url: "https://www.themodern.org/exhibition/surrealism-and-us-caribbean-and-african-diasporic-artists-1940"
+    }
+
+  ];
+
+  // ==========================================
+  // BLACK-OWNED BOOKSTORE DIRECTORY
+  // ==========================================
+
+  const bookstores = [
+
+    ["Marcus Books","Oakland","California","Physical","https://marcusbooks.com/","Black literature, history and culture."],
+
+    ["Malik Books","Los Angeles","California","Physical","https://malikbooks.com/","African American literature and educational books."],
+
+    ["Reparations Club","Los Angeles","California","Physical","https://rep.club/","Black literature, queer voices and creative culture."],
+
+    ["Shop at MATTER","Denver","Colorado","Physical","https://www.shopatmatter.com/","Design, critical thought and social justice."],
+
+    ["Sankofa Video, Books & Café","Washington","District of Columbia","Physical","https://www.sankofa.com/","African diasporic literature, cinema and history."],
+
+    ["44th & 3rd Bookseller","Atlanta","Georgia","Physical","https://bookshop.org/shop/44thand3rdbookseller","Black literature, culture and history."],
+
+    ["For Keeps Books","Atlanta","Georgia","Physical","https://www.forkeepsbooks.com/","Rare and classic Black literature."],
+
+    ["Darkly Rooted Books","Atlanta","Georgia","Physical","https://www.darklyrooted.com/","Speculative fiction by global majority authors."],
+
+    ["Brave + Kind Bookshop","Decatur","Georgia","Physical","https://www.braveandkindbooks.com/","Inclusive children's literature."],
+
+    ["AfriWare Books","Oak Park","Illinois","Mobile","https://www.afriwarebooks.com/","African history, literature and cultural education."],
+
+    ["Loudmouth Books","Indianapolis","Indiana","Physical","https://loudmouthindy.com/","Marginalized authors and challenged literature."],
+
+    ["Baldwin & Co.","New Orleans","Louisiana","Physical","https://baldwinandcobooks.com/","Literature and community events."],
+
+    ["Community Book Center","New Orleans","Louisiana","Physical","https://www.cbcreads.com/","African-centered books and cultural resources."],
+
+    ["Urban Reads Bookstore","Baltimore","Maryland","Physical","https://www.urbanreadsbookstore.com/","Black authors, social justice and prison literacy."],
+
+    ["MahoganyBooks","Oxon Hill and Glenarden","Maryland","Physical","https://www.mahoganybooks.com/","Literature by and about people of African descent."],
+
+    ["Frugal Bookstore","Boston (Roxbury)","Massachusetts","Physical","https://frugalbookstore.net/","Multicultural literature and community literacy."],
+
+    ["Source Booksellers","Detroit","Michigan","Physical","https://www.sourcebooksellers.com/","Nonfiction, history, spirituality, culture and books by and about women."],
+
+    ["Detroit Book City","Metro Detroit","Michigan","Mobile","https://detroitbookcity.store/","African American literature, independent authors and family literacy."],
+
+    ["Black Stone Bookstore & Cultural Center","Ypsilanti","Michigan","Physical","https://blackstonebookstore.com/","Black literature, poetry and cultural education."],
+
+    ["Black Garnet Books","Saint Paul","Minnesota","Physical","https://www.blackgarnetbooks.com/","Literature by authors of color and community engagement."],
+
+    ["Source of Knowledge","Newark","New Jersey","Physical","https://sourceofknowledgebookstore.com/","African and Caribbean literature, art and history."],
+
+    ["The Lit. Bar","Bronx","New York","Physical","https://www.thelitbar.com/","Diverse literature and Bronx literary culture."],
+
+    ["Sister's Uptown Bookstore","Manhattan (Washington Heights)","New York","Physical","https://www.sistersuptownbookstore.com/","African-centered literature, poetry and cultural education."],
+
+    ["Adanne Bookshop","Brooklyn","New York","Physical","https://adanne.co/","African diasporic literature and cultural expression."],
+
+    ["Café con Libros","Brooklyn","New York","Physical","https://www.cafeconlibrosbk.com/","Intersectional feminist literature."],
+
+    ["BEM | books & more","Brooklyn","New York","Physical","https://www.bembrooklyn.com/","Black foodways, culinary literature and storytelling."],
+
+    ["Loc'd & Lit","Brooklyn","New York","Physical","https://locdandlit.com/","Diverse literature and community reading."],
+
+    ["Red Rice Books","Charlotte","North Carolina","Mobile","https://redricebooks.com/","African diasporic foodways and Southern culture."],
+
+    ["Liberation Station","Raleigh","North Carolina","Physical","https://liberationstationbookstore.com/","Black children's literature."],
+
+    ["ThirdSpace Reading Room","Cleveland","Ohio","Physical","https://bookshop.org/shop/thirdspacereadingroom","Black literature, education and racial equity."],
+
+    ["Third Eye Books","Portland","Oregon","Physical","https://thirdeyebag.com/","African-centered literature and cultural resources."],
+
+    ["Black and Nobel","Philadelphia","Pennsylvania","Physical","https://www.blackandnobel.com/","Black literature and cultural education."],
+
+    ["Hakim's Bookstore","Philadelphia","Pennsylvania","Physical","https://www.hakimsbookstore.com/","African American history and literature."],
+
+    ["Harriett's Bookshop","Philadelphia","Pennsylvania","Physical","https://www.oursisterbookshops.com/","Women authors, artists and activists."],
+
+    ["Uncle Bobbie's Coffee & Books","Philadelphia","Pennsylvania","Physical","https://www.unclebobbies.com/","Black literature and critical thought."],
+
+    ["The Tiny Bookstore","Pittsburgh","Pennsylvania","Physical","https://tinybookspgh.com/","General literature and local authors."],
+
+    ["Alkebu-Lan Images","Nashville","Tennessee","Physical","https://alkebulanimages.com/","African-centered literature, history and culture."],
+
+    ["Pan-African Connection","Dallas","Texas","Physical","https://panafricanconnection.com/","African literature, history, art and liberation."],
+
+    ["The Dock Bookshop","Fort Worth","Texas","Physical","https://bookshop.org/shop/the_dock_bookshop","Black literature, poetry and cultural programming."],
+
+    ["Kindred Stories","Houston","Texas","Physical","https://kindredstorieshtx.com/","Black authors and marginalized voices."],
+
+    ["CLASS Bookstore","Houston","Texas","Physical","https://www.classbookstore.com/","Black literature and cultural expression."],
+
+    ["Resist Booksellers","Petersburg","Virginia","Physical","https://resistbooksellers.com/","Diverse literature, activism and community."]
+
+  ];
+
+  // ==========================================
+  // ELEMENT HELPERS
+  // ==========================================
+
+  function element(tag, content, className) {
+
+    const node = document.createElement(tag);
+
+    if (content) {
+      node.textContent = content;
+    }
+
+    if (className) {
+      node.className = className;
+    }
+
+    return node;
+
+  }
+
+  function externalLink(label, url) {
+
+    const link = element("a", label);
+
+    link.href = url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+
+    return link;
+
+  }
+
+  // ==========================================
+  // BOOK COVER DISPLAY
+  // ==========================================
+
+  function makeCover(book) {
+
+    const cover = element("div", "", "book-cover");
+
+    const fallback = element(
+      "div",
+      book.title + " — " + book.author,
+      "cover-fallback"
+    );
+
+    const image = document.createElement("img");
+
+    image.alt = "Cover of " + book.title;
+    image.loading = "lazy";
+
+    image.addEventListener("error", () => {
+      image.remove();
+    });
+
+    image.addEventListener("load", () => {
+
+      if (image.naturalWidth <= 2) {
+        image.remove();
       }
 
-      bookstoreSearch.addEventListener(
-        "input",
-        filterBookstores
+    });
+
+    cover.append(fallback, image);
+
+    image.src =
+      "https://covers.openlibrary.org/b/isbn/" +
+      book.isbn +
+      "-L.jpg?default=false";
+
+    return cover;
+
+  }
+
+  // ==========================================
+  // BOOK DETAILS
+  // ==========================================
+
+  const dialog = document.getElementById("details");
+  const detailBody = document.getElementById("detailbody");
+  const closeButton = document.getElementById("close");
+
+  function showBook(book) {
+
+    detailBody.replaceChildren();
+
+    const layout = element("div", "", "detail-layout");
+    const content = element("div");
+
+    const heading = element("h2", book.title);
+    heading.id = "detailtitle";
+
+    content.append(
+      heading,
+      element("p", book.author + " · " + book.year),
+      element("p", book.category, "muted"),
+      element("p", book.relationship, "meta"),
+      element("h3", "Synopsis"),
+      element("p", book.synopsis),
+      element("h3", "Relevance to Afrosurrealism"),
+      element("p", book.relevance),
+      element("h3", "Find this book")
+    );
+
+    const query = encodeURIComponent(
+      book.title + " " + book.author
+    );
+
+    const purchase = element("p");
+
+    purchase.append(
+      externalLink(
+        "Search independent booksellers",
+        "https://bookshop.org/search?keywords=" + query
+      )
+    );
+
+    const library = element("p");
+
+    library.append(
+      externalLink(
+        "Find in a library through WorldCat",
+        "https://search.worldcat.org/search?q=" + query
+      )
+    );
+
+    const openLibrary = element("p");
+
+    openLibrary.append(
+      externalLink(
+        "Explore available editions",
+        "https://openlibrary.org/search?q=" + query
+      )
+    );
+
+    const directory = element(
+      "a",
+      "Explore our Black-owned bookstore directory"
+    );
+
+    directory.href = "#bookstoresection";
+
+    directory.addEventListener("click", () => {
+      dialog.close();
+    });
+
+    const directoryParagraph = element("p");
+    directoryParagraph.append(directory);
+
+    content.append(
+      purchase,
+      library,
+      openLibrary,
+      directoryParagraph
+    );
+
+    layout.append(
+      makeCover(book),
+      content
+    );
+
+    detailBody.append(layout);
+
+    dialog.showModal();
+
+  }
+
+  closeButton.addEventListener("click", () => {
+    dialog.close();
+  });
+
+  dialog.addEventListener("click", event => {
+
+    if (event.target !== dialog) return;
+
+    const bounds = dialog.getBoundingClientRect();
+
+    const outside =
+      event.clientX < bounds.left ||
+      event.clientX > bounds.right ||
+      event.clientY < bounds.top ||
+      event.clientY > bounds.bottom;
+
+    if (outside) {
+      dialog.close();
+    }
+
+  });
+
+  // ==========================================
+  // LIBRARY SEARCH AND FILTERS
+  // ==========================================
+
+  const search = document.getElementById("search");
+  const category = document.getElementById("category");
+  const bookGrid = document.getElementById("books");
+  const entryGrid = document.getElementById("entries");
+  const count = document.getElementById("count");
+
+  const categories = [...new Set(
+    [...books, ...entries].map(item => item.category)
+  )].sort();
+
+  categories.forEach(name => {
+
+    const option = element("option", name);
+    option.value = name;
+    category.append(option);
+
+  });
+
+  function matchesResource(item, term, selected) {
+
+    const searchable = Object.values(item)
+      .join(" ")
+      .toLowerCase();
+
+    return searchable.includes(term) &&
+      (selected === "All" ||
+       item.category === selected);
+
+  }
+
+  function renderBooks(filteredBooks) {
+
+    bookGrid.replaceChildren();
+
+    if (!filteredBooks.length) {
+
+      bookGrid.append(
+        element("p", "No books match your search.", "muted")
       );
 
-      bookstoreState.addEventListener(
-        "change",
-        filterBookstores
+      return;
+
+    }
+
+    filteredBooks.forEach(book => {
+
+      const article = element(
+        "article",
+        "",
+        "library-book"
       );
 
-      filterBookstores();
+      const button = element(
+        "button",
+        "",
+        "book-button"
+      );
 
-    })();
+      button.type = "button";
 
-  </script>
+      button.setAttribute(
+        "aria-label",
+        "Read about " + book.title
+      );
+
+      button.append(
+        makeCover(book),
+        element("h3", book.title),
+        element("p", book.author),
+        element("p", book.year, "muted")
+      );
+
+      button.addEventListener("click", () => {
+        showBook(book);
+      });
+
+      article.append(button);
+      bookGrid.append(article);
+
+    });
+
+  }
+
+  function renderEntries(filteredEntries) {
+
+    entryGrid.replaceChildren();
+
+    if (!filteredEntries.length) {
+
+      entryGrid.append(
+        element(
+          "p",
+          "No additional resources match your search.",
+          "muted"
+        )
+      );
+
+      return;
+
+    }
+
+    const colors = ["gold", "rust", "teal"];
+
+    filteredEntries.forEach((entry, index) => {
+
+      const card = element(
+        "article",
+        "",
+        "card " + colors[index % colors.length]
+      );
+
+      const metadata = [
+        entry.author,
+        entry.year,
+        entry.category
+      ].filter(Boolean).join(" · ");
+
+      card.append(
+        element("p", metadata, "meta"),
+        element("h3", entry.title),
+        element("p", entry.description),
+        externalLink("Explore resource", entry.url)
+      );
+
+      entryGrid.append(card);
+
+    });
+
+  }
+
+  function renderLibrary() {
+
+    const term = search.value.toLowerCase().trim();
+    const selected = category.value;
+
+    const filteredBooks = books.filter(book =>
+      matchesResource(book, term, selected)
+    );
+
+    const filteredEntries = entries.filter(entry =>
+      matchesResource(entry, term, selected)
+    );
+
+    renderBooks(filteredBooks);
+    renderEntries(filteredEntries);
+
+    count.textContent =
+      "Showing " + filteredBooks.length +
+      " of " + books.length + " books and " +
+      filteredEntries.length + " of " +
+      entries.length + " additional resources.";
+
+  }
+
+  search.addEventListener("input", renderLibrary);
+  category.addEventListener("change", renderLibrary);
+
+  // ==========================================
+  // BOOKSTORE SEARCH AND FILTERS
+  // ==========================================
+
+  const storeSearch = document.getElementById("store-search");
+  const storeState = document.getElementById("store-state");
+  const storeType = document.getElementById("store-type");
+  const storeReset = document.getElementById("store-reset");
+  const storeGrid = document.getElementById("bookstore-grid");
+  const storeCount = document.getElementById("store-count");
+
+  const states = [...new Set(
+    bookstores.map(store => store[2])
+  )].sort();
+
+  states.forEach(state => {
+
+    const option = element("option", state);
+
+    option.value = state;
+    storeState.append(option);
+
+  });
+
+  function renderBookstores() {
+
+    const term = storeSearch.value.toLowerCase().trim();
+    const state = storeState.value;
+    const type = storeType.value;
+
+    const filtered = bookstores.filter(store => {
+
+      const searchable = store.join(" ").toLowerCase();
+
+      return searchable.includes(term) &&
+        (state === "All" || store[2] === state) &&
+        (type === "All" || store[3] === type);
+
+    }).sort((a, b) => {
+
+      return a[2].localeCompare(b[2]) ||
+             a[1].localeCompare(b[1]) ||
+             a[0].localeCompare(b[0]);
+
+    });
+
+    storeGrid.replaceChildren();
+
+    storeCount.textContent =
+      "Showing " + filtered.length +
+      " of " + bookstores.length + " bookstores.";
+
+    if (!filtered.length) {
+
+      storeGrid.append(
+        element(
+          "p",
+          "No bookstores match your search. Try another name, city or state.",
+          "muted"
+        )
+      );
+
+      return;
+
+    }
+
+    const colors = ["gold", "rust", "teal"];
+
+    filtered.forEach((store, index) => {
+
+      const [
+        name,
+        city,
+        state,
+        type,
+        website,
+        description
+      ] = store;
+
+      const card = element(
+        "article",
+        "",
+        "card " + colors[index % colors.length]
+      );
+
+      const typeLabel = type === "Physical"
+        ? "Physical bookstore"
+        : "Online or mobile bookseller";
+
+      card.append(
+        element("p", city + ", " + state, "meta"),
+        element("h3", name),
+        element("p", description),
+        element("p", typeLabel, "muted"),
+        externalLink("Visit bookstore", website)
+      );
+
+      storeGrid.append(card);
+
+    });
+
+  }
+
+  storeSearch.addEventListener(
+    "input",
+    renderBookstores
+  );
+
+  storeState.addEventListener(
+    "change",
+    renderBookstores
+  );
+
+  storeType.addEventListener(
+    "change",
+    renderBookstores
+  );
+
+  storeReset.addEventListener("click", () => {
+
+    storeSearch.value = "";
+    storeState.value = "All";
+    storeType.value = "All";
+
+    renderBookstores();
+
+  });
+
+  // ==========================================
+  // INITIALIZE THE LIBRARY
+  // ==========================================
+
+  renderLibrary();
+  renderBookstores();
+
+})();
+
+</script>
 
 </body>
 </html>
