@@ -30,10 +30,22 @@
       text-transform: uppercase;
     }
 
+    .welcome {
+      display: grid;
+      justify-items: center;
+      gap: clamp(1rem, 3vw, 1.6rem);
+      animation: fade-in 1.2s ease-out both;
+    }
+
+    .monogram {
+      display: block;
+      width: clamp(5.5rem, 19vmin, 9rem);
+      height: auto;
+    }
+
     h1 {
       margin: 0;
       font: inherit;
-      animation: fade-in 1.2s ease-out both;
     }
 
     .title-line { display: block; }
@@ -67,16 +79,19 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      h1, .enter { animation: none; }
+      .welcome, .enter { animation: none; }
     }
   </style>
 </head>
 <body>
   <main>
-    <h1>
-      <span class="title-line">Welcome</span>
-      <span class="title-line">to the Afrosurreal <span class="gold">Lab</span></span>
-    </h1>
+    <div class="welcome">
+      <img class="monogram" src="monogram.png" alt="" width="887" height="887">
+      <h1>
+        <span class="title-line">Welcome</span>
+        <span class="title-line">to the Afrosurreal <span class="gold">Lab</span></span>
+      </h1>
+    </div>
     <a class="enter" href="index.html?entered=1">Enter</a>
   </main>
 </body>
