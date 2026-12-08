@@ -4,12 +4,45 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="A curated directory of museums, cultural institutions, exhibitions, research libraries and archives for exploring Black history, culture and artistic expression.">
+    <meta name="description" content="A curated directory of museums, cultural institutions, exhibitions, research libraries and digital archives exploring Black history, culture and artistic expression.">
 
     <title>The Atlas | The Afrosurreal Lab</title>
 
     <link rel="icon" href="monogram.png">
     <link rel="stylesheet" href="style.css">
+
+    <style>
+        .atlas-navigation {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 30px 0;
+        }
+
+        .atlas-navigation a {
+            display: inline-block;
+            padding: 12px 16px;
+            border: 1px solid #e4b96f;
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 0.95rem;
+        }
+
+        .atlas-navigation a:hover,
+        .atlas-navigation a:focus-visible {
+            background: #e4b96f;
+            color: #000000;
+        }
+
+        .atlas-navigation a:focus-visible {
+            outline: 2px solid #ffffff;
+            outline-offset: 4px;
+        }
+
+        .atlas-section {
+            scroll-margin-top: 120px;
+        }
+    </style>
 </head>
 
 <body>
@@ -50,9 +83,9 @@
 
         <p class="lead" style="max-width:100%;">
             The Atlas is a growing directory of museums, cultural institutions,
-            research libraries, archives and digital exhibitions that provide
-            opportunities for continued learning, exploration and intellectual
-            discovery.
+            research libraries, independent archives and digital exhibitions
+            that provide opportunities for continued learning, exploration
+            and intellectual discovery.
         </p>
 
         <p>
@@ -65,16 +98,46 @@
         <p>
             The Atlas prioritizes permanent collections, archived exhibitions,
             digital resources and opportunities for independent research.
+            It recognizes the importance of both established institutions
+            and independent initiatives dedicated to preserving Black
+            cultural and intellectual histories.
         </p>
+
+    </div>
+
+
+    <!-- CATEGORY NAVIGATION -->
+
+    <div class="atlas-navigation" role="navigation" aria-label="Atlas categories">
+
+        <a href="#afrosurrealism">
+            Afrosurrealism &amp; Archived Exhibitions
+        </a>
+
+        <a href="#museums">
+            Museums &amp; Cultural Institutions
+        </a>
+
+        <a href="#civil-rights">
+            Civil Rights &amp; Historical Sites
+        </a>
+
+        <a href="#research">
+            Research Libraries &amp; Archives
+        </a>
+
+        <a href="#digital">
+            Independent &amp; Digital Archives
+        </a>
 
     </div>
 
 
     <!-- SECTION ONE -->
 
-    <section class="section">
+    <section class="section atlas-section" id="afrosurrealism">
 
-        <h2>Afrosurrealism &amp; Digital Exhibitions</h2>
+        <h2>Afrosurrealism &amp; Archived Exhibitions</h2>
 
         <p>
             Institutional resources, archived exhibitions and curatorial
@@ -85,6 +148,7 @@
         <div class="grid">
 
             <article class="card gold">
+
                 <p class="meta">Digital Archive · San Francisco, CA</p>
 
                 <h3>SFMOMA Open Space</h3>
@@ -98,10 +162,12 @@
                 <a href="https://openspace.sfmoma.org/author/dscotmiller/">
                     Explore Miller's writings
                 </a>
+
             </article>
 
 
             <article class="card rust">
+
                 <p class="meta">Archived Exhibition · Fort Worth, TX</p>
 
                 <h3>Surrealism and Us</h3>
@@ -115,10 +181,12 @@
                 <a href="https://www.themodern.org/exhibition/surrealism-and-us-caribbean-and-african-diasporic-artists-1940">
                     Explore the exhibition archive
                 </a>
+
             </article>
 
 
             <article class="card teal">
+
                 <p class="meta">Exhibition Research Guide · Chicago, IL</p>
 
                 <h3>Krista Franklin: Solo(s)</h3>
@@ -132,6 +200,7 @@
                 <a href="https://libguides.depaul.edu/DPAM35">
                     Explore the research guide
                 </a>
+
             </article>
 
         </div>
@@ -141,7 +210,7 @@
 
     <!-- SECTION TWO -->
 
-    <section class="section">
+    <section class="section atlas-section" id="museums">
 
         <h2>Museums &amp; Cultural Institutions</h2>
 
@@ -153,6 +222,7 @@
         <div class="grid">
 
             <article class="card gold">
+
                 <p class="meta">Washington, D.C.</p>
 
                 <h3>National Museum of African American History and Culture</h3>
@@ -164,16 +234,20 @@
                 </p>
 
                 <p>
-                    <a href="https://nmaahc.si.edu/">Visit the museum</a>
+                    <a href="https://nmaahc.si.edu/">
+                        Visit the museum
+                    </a>
                 </p>
 
                 <a href="https://nmaahc.si.edu/explore/collection">
                     Explore the digital collections
                 </a>
+
             </article>
 
 
             <article class="card rust">
+
                 <p class="meta">New York, NY</p>
 
                 <h3>Studio Museum in Harlem</h3>
@@ -187,10 +261,12 @@
                 <a href="https://www.studiomuseum.org/collection">
                     Explore the permanent collection
                 </a>
+
             </article>
 
 
             <article class="card teal">
+
                 <p class="meta">Charlotte, NC</p>
 
                 <h3>Harvey B. Gantt Center for African-American Arts + Culture</h3>
@@ -209,10 +285,12 @@
                 <a href="https://artsandculture.google.com/partner/the-harvey-b-gantt-center-for-african-american-arts-culture">
                     Explore digital exhibitions and artwork
                 </a>
+
             </article>
 
 
             <article class="card ivory">
+
                 <p class="meta">Chicago, IL</p>
 
                 <h3>DuSable Black History Museum and Education Center</h3>
@@ -226,10 +304,12 @@
                 <a href="https://dusablemuseum.org/">
                     Visit the museum
                 </a>
+
             </article>
 
 
             <article class="card gold">
+
                 <p class="meta">Detroit, MI</p>
 
                 <h3>Charles H. Wright Museum of African American History</h3>
@@ -249,10 +329,12 @@
                 <a href="https://www.thewright.org/research">
                     Explore research resources
                 </a>
+
             </article>
 
 
             <article class="card rust">
+
                 <p class="meta">Chicago, IL</p>
 
                 <h3>Obama Presidential Center Museum</h3>
@@ -266,10 +348,12 @@
                 <a href="https://www.obama.org/presidential-center/museum-collection/">
                     Explore the museum
                 </a>
+
             </article>
 
 
             <article class="card teal">
+
                 <p class="meta">Washington, D.C.</p>
 
                 <h3>Smithsonian American Art Museum</h3>
@@ -284,6 +368,7 @@
                 <a href="https://americanart.si.edu/art/highlights/african-american">
                     Explore African American art
                 </a>
+
             </article>
 
         </div>
@@ -293,7 +378,7 @@
 
     <!-- SECTION THREE -->
 
-    <section class="section">
+    <section class="section atlas-section" id="civil-rights">
 
         <h2>Civil Rights &amp; Historical Sites</h2>
 
@@ -306,6 +391,7 @@
         <div class="grid">
 
             <article class="card gold">
+
                 <p class="meta">Harlem · New York, NY</p>
 
                 <h3>Urban Civil Rights Museum in Harlem</h3>
@@ -320,10 +406,12 @@
                 <a href="https://urbancivilrightsmuseum.org/">
                     Visit the museum
                 </a>
+
             </article>
 
 
             <article class="card rust">
+
                 <p class="meta">Montgomery, AL</p>
 
                 <h3>The Legacy Sites</h3>
@@ -345,10 +433,12 @@
                 <a href="https://legacysites.eji.org/visit/">
                     Explore the Legacy Sites
                 </a>
+
             </article>
 
 
             <article class="card teal">
+
                 <p class="meta">Montgomery, AL</p>
 
                 <h3>Rosa Parks Museum</h3>
@@ -362,10 +452,12 @@
                 <a href="https://www.troy.edu/student-life-resources/arts-culture/rosa-parks-museum/">
                     Visit the museum
                 </a>
+
             </article>
 
 
             <article class="card ivory">
+
                 <p class="meta">Montgomery, AL</p>
 
                 <h3>Freedom Rides Museum</h3>
@@ -380,10 +472,12 @@
                 <a href="https://ahc.alabama.gov/properties/freedomrides/freedomrides.aspx">
                     Visit the museum
                 </a>
+
             </article>
 
 
             <article class="card gold">
+
                 <p class="meta">Memphis, TN</p>
 
                 <h3>National Civil Rights Museum</h3>
@@ -398,10 +492,12 @@
                 <a href="https://civilrightsmuseum.org/exhibitions/permanent-galleries/">
                     Explore the permanent galleries
                 </a>
+
             </article>
 
 
             <article class="card rust">
+
                 <p class="meta">Birmingham, AL</p>
 
                 <h3>Birmingham Civil Rights Institute</h3>
@@ -421,6 +517,7 @@
                 <a href="https://www.bcri.org/archives/">
                     Explore the archives
                 </a>
+
             </article>
 
         </div>
@@ -430,7 +527,7 @@
 
     <!-- SECTION FOUR -->
 
-    <section class="section">
+    <section class="section atlas-section" id="research">
 
         <h2>Research Libraries &amp; Archives</h2>
 
@@ -443,6 +540,7 @@
         <div class="grid">
 
             <article class="card gold">
+
                 <p class="meta">Harlem · New York, NY</p>
 
                 <h3>Schomburg Center for Research in Black Culture</h3>
@@ -463,10 +561,12 @@
                 <a href="https://digitalcollections.nypl.org/">
                     Explore NYPL digital collections
                 </a>
+
             </article>
 
 
             <article class="card rust">
+
                 <p class="meta">Washington, D.C.</p>
 
                 <h3>Moorland-Spingarn Research Center</h3>
@@ -487,10 +587,12 @@
                 <a href="https://dh.howard.edu/">
                     Explore Digital Howard
                 </a>
+
             </article>
 
 
             <article class="card teal">
+
                 <p class="meta">Atlanta, GA</p>
 
                 <h3>Auburn Avenue Research Library on African American Culture and History</h3>
@@ -510,10 +612,12 @@
                 <a href="https://www.fulcolibrary.org/aarl/aarl-archives/">
                     Explore archival resources
                 </a>
+
             </article>
 
 
             <article class="card ivory">
+
                 <p class="meta">New Orleans, LA</p>
 
                 <h3>Amistad Research Center</h3>
@@ -533,10 +637,12 @@
                 <a href="https://amistadresearchcenter.org/digital-project">
                     Explore the digital archives
                 </a>
+
             </article>
 
 
             <article class="card gold">
+
                 <p class="meta">Fort Lauderdale, FL</p>
 
                 <h3>African American Research Library and Cultural Center</h3>
@@ -551,10 +657,12 @@
                 <a href="https://www.broward.org/library/Research/SpecialCollections/AARLCC-sc">
                     Explore the special collections
                 </a>
+
             </article>
 
 
             <article class="card rust">
+
                 <p class="meta">National Archives · Digital Resource</p>
 
                 <h3>Barack Obama Presidential Library</h3>
@@ -569,6 +677,292 @@
                 <a href="https://www.obamalibrary.gov/">
                     Explore the presidential library
                 </a>
+
+            </article>
+
+
+            <article class="card teal">
+
+                <p class="meta">Minneapolis, MN</p>
+
+                <h3>Givens Collection of African American Literature</h3>
+
+                <p>
+                    A University of Minnesota collection of African
+                    American literary materials with particular
+                    strengths in the Harlem Renaissance and the
+                    Black Arts Movement.
+                </p>
+
+                <a href="https://www.lib.umn.edu/collections/special/givens">
+                    Explore the collection
+                </a>
+
+            </article>
+
+
+            <article class="card ivory">
+
+                <p class="meta">Bloomington, IN</p>
+
+                <h3>Black Film Center &amp; Archive</h3>
+
+                <p>
+                    An Indiana University research archive
+                    dedicated to preserving Black cinema
+                    and supporting scholarship on Black
+                    cinematic history and aesthetics.
+                </p>
+
+                <a href="https://www.bfca.iu.edu/">
+                    Explore the research archive
+                </a>
+
+            </article>
+
+
+            <article class="card gold">
+
+                <p class="meta">Harrisonburg, VA</p>
+
+                <h3>Furious Flower Poetry Center</h3>
+
+                <p>
+                    A James Madison University resource for the
+                    study of Black poetry and poetics, including
+                    manuscripts, recorded readings, conferences
+                    and literary discussions.
+                </p>
+
+                <a href="https://www.jmu.edu/furiousflower/resources/archives.shtml">
+                    Explore the poetry archives
+                </a>
+
+            </article>
+
+
+            <article class="card rust">
+
+                <p class="meta">London, United Kingdom</p>
+
+                <h3>Black Cultural Archives</h3>
+
+                <p>
+                    An institution preserving and documenting
+                    the histories and cultural experiences
+                    of people of African and Caribbean
+                    descent in Britain.
+                </p>
+
+                <a href="https://blackculturalarchives.org/collections">
+                    Explore the collections
+                </a>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- SECTION FIVE -->
+
+    <section class="section atlas-section" id="digital">
+
+        <h2>Independent &amp; Digital Archives</h2>
+
+        <p>
+            Independent, artist-led, community-centered and digital
+            initiatives dedicated to preserving and sharing Black
+            literature, artistic expression, cultural memory and
+            intellectual traditions across the African diaspora.
+        </p>
+
+        <p>
+            These resources recognize the importance of cultural
+            preservation beyond traditional institutional spaces,
+            while expanding opportunities for public access,
+            independent scholarship and creative discovery.
+        </p>
+
+        <div class="grid">
+
+            <article class="card gold">
+
+                <p class="meta">Independent Lending Library</p>
+
+                <h3>Saint Heron Digital Archive Library</h3>
+
+                <p>
+                    Established through Solange Knowles's Saint Heron
+                    platform, this library preserves rare, out-of-print
+                    and first-edition books by Black and Brown writers,
+                    artists and thinkers.
+                </p>
+
+                <p>
+                    Readers in the United States can request physical
+                    books online through its free lending program,
+                    subject to availability and borrowing requirements.
+                </p>
+
+                <a href="https://library.saintheron.com/">
+                    Explore the library
+                </a>
+
+            </article>
+
+
+            <article class="card rust">
+
+                <p class="meta">Independent Art Library · Detroit, MI</p>
+
+                <h3>Black Art Library</h3>
+
+                <p>
+                    Founded by Asmaa Walton, this independent physical
+                    collection preserves Black visual art history
+                    through artist monographs, exhibition catalogs,
+                    biographies and other publications.
+                </p>
+
+                <a href="https://drawingcenter.org/exhibitions/blackartlibrary">
+                    Discover the collection
+                </a>
+
+            </article>
+
+
+            <article class="card teal">
+
+                <p class="meta">Community Archive · Detroit, MI</p>
+
+                <h3>Black Artists Archive</h3>
+
+                <p>
+                    An initiative documenting and preserving the
+                    artistic and cultural contributions of Black
+                    artists in Detroit and the Midwest through
+                    archival collections and educational resources.
+                </p>
+
+                <p>
+                    <a href="https://blackartistsarchive.org/">
+                        Explore the archive
+                    </a>
+                </p>
+
+                <a href="https://blackartistsarchive.org/library-research/">
+                    Explore library and research resources
+                </a>
+
+            </article>
+
+
+            <article class="card ivory">
+
+                <p class="meta">Digital Cinema Resource</p>
+
+                <h3>Black Film Archive</h3>
+
+                <p>
+                    Created by Maya S. Cade, this digital resource
+                    provides historical and cultural context for
+                    Black cinema and connects audiences with films
+                    available through streaming platforms.
+                </p>
+
+                <a href="https://blackfilmarchive.com/">
+                    Explore Black cinema
+                </a>
+
+            </article>
+
+
+            <article class="card gold">
+
+                <p class="meta">Community Archive · Detroit, MI</p>
+
+                <h3>Black Bottom Archives</h3>
+
+                <p>
+                    A community-driven digital archive preserving
+                    the histories, voices, experiences and cultural
+                    memory of Black Detroiters, including the
+                    communities of Black Bottom and Paradise Valley.
+                </p>
+
+                <a href="https://www.blackbottomarchives.com/the-archives">
+                    Explore the collections
+                </a>
+
+            </article>
+
+
+            <article class="card rust">
+
+                <p class="meta">Digital Literary Research</p>
+
+                <h3>Black Women Writers Project</h3>
+
+                <p>
+                    A research initiative increasing access to
+                    information about Black women writers and
+                    helping researchers locate manuscripts,
+                    personal papers and archival collections.
+                </p>
+
+                <p>
+                    <a href="https://www.blackwomenwritersproject.com/">
+                        Explore the project
+                    </a>
+                </p>
+
+                <a href="https://www.blackwomenwritersproject.com/archivefinder">
+                    Explore the archive finder
+                </a>
+
+            </article>
+
+
+            <article class="card teal">
+
+                <p class="meta">International Digital Library</p>
+
+                <h3>Digital Library of the Caribbean</h3>
+
+                <p>
+                    A collaborative digital library providing
+                    access to Caribbean historical, cultural
+                    and literary materials relevant to the
+                    study of the African diaspora and the
+                    historical context of Caribbean Surrealism.
+                </p>
+
+                <a href="https://dloc.patron.uflib.ufl.edu/">
+                    Explore the digital library
+                </a>
+
+            </article>
+
+
+            <article class="card ivory">
+
+                <p class="meta">Digital Poetry Collection</p>
+
+                <h3>African American Poetry: A Digital Anthology</h3>
+
+                <p>
+                    An accessible collection of African American
+                    poetry published primarily between 1870
+                    and 1928, with historical and literary
+                    context for independent study.
+                </p>
+
+                <a href="https://scalar.lehigh.edu/african-american-poetry-a-digital-anthology/index">
+                    Explore the anthology
+                </a>
+
             </article>
 
         </div>
@@ -620,11 +1014,12 @@
         </p>
 
         <p>
-            Inclusion does not suggest that every institution
-            identifies with Afrosurrealism. Rather, these resources
-            offer opportunities to explore the histories, ideas,
-            artistic traditions and cultural experiences that inform
-            our understanding of Black creative expression.
+            Inclusion does not suggest that every institution or
+            independent initiative identifies with Afrosurrealism.
+            Rather, these resources offer opportunities to explore
+            the histories, ideas, artistic traditions and cultural
+            experiences that inform our understanding of Black
+            creative expression.
         </p>
 
         <p>
@@ -635,7 +1030,8 @@
 
         <p>
             Suggestions for additional museums, research institutions,
-            archives and permanent digital exhibitions are welcome.
+            independent libraries, archives and archived digital
+            exhibitions are welcome.
         </p>
 
         <p>
@@ -645,6 +1041,7 @@
         </p>
 
         <div class="buttons">
+
             <a class="btn" href="library.html">
                 Explore the Library
             </a>
@@ -652,6 +1049,11 @@
             <a class="btn secondary" href="foundations.html">
                 Explore the Foundations
             </a>
+
+            <a class="btn secondary" href="#main">
+                Return to the Top
+            </a>
+
         </div>
 
     </section>
