@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -504,17 +503,6 @@
 
     </div>
 
-    <p>
-      Suggestions for additional books, educational
-      resources and Black-owned bookstores are welcome.
-    </p>
-
-    <p>
-      <a href="mailto:afrosurreallab@gmail.com">
-        Contact The Afrosurreal Lab
-      </a>
-    </p>
-
     <div class="buttons">
 
       <a class="btn" href="atlas.html">
@@ -663,7 +651,6 @@
       author: "Ralph Ellison",
       year: "1952",
       category: "Fiction",
-      relationship: "Discussed in Miller's manifesto",
       isbn: "9780679732761",
       synopsis: "A novel following an unnamed Black narrator whose experiences expose contradictions of racial identity, ideology and American society.",
       relevance: "Miller engages Ellison's reflections on the surreal dimensions of literary creation and the unstable relationship between social identity and lived reality."
@@ -1242,7 +1229,7 @@
       heading,
       element("p", book.author + " · " + book.year),
       element("p", book.category, "muted"),
-      element("p", book.relationship, "meta"),
+      ...(book.relationship ? [element("p", book.relationship, "meta")] : []),
       element("h3", "Synopsis"),
       element("p", book.synopsis),
       element("h3", "Relevance to Afrosurrealism"),
