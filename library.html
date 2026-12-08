@@ -1,1 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A curated collection of books, essays, films, interviews and educational resources exploring Afrosurrealism.">
+  <title>Library | The Afrosurreal Lab</title>
+  <link rel="icon" href="monogram.png">
+  <link rel="stylesheet" href="style.css">
+</head>
 
+<body>
+
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header>
+    <nav aria-label="Main navigation">
+
+      <a class="brand" href="index.html">
+        <img src="monogram.png" alt="">
+        <span>The Afrosurreal Lab</span>
+      </a>
+
+      <div class="navlinks">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="foundations.html">Foundations</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="library.html" aria-current="page">Library</a>
+        <a href="notebook.html">Notebook</a>
+      </div>
+
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <div class="intro">
+
+      <p class="eyebrow">Explore</p>
+
+      <h1>The Library</h1>
+
+      <p class="lead">
+        An evolving collection of resources for readers,
+        artists, scholars, students and curious minds
+        seeking to deepen their understanding of
+        Afrosurrealism.
+      </p>
+
+      <p>
+        The Library brings together books, articles,
+        essays, interviews, films, videos and other
+        materials that illuminate the historical,
+        intellectual and creative traditions surrounding
+        Afrosurrealism.
+      </p>
+
+      <p>
+        This collection is not intended to be exhaustive.
+        It will grow alongside the Lab's ongoing process
+        of reading, research and discovery.
+      </p>
+
+    </div>
+
+    <div class="callout">
+
+      <h3>A Living Collection</h3>
+
+      <p>
+        Resources are selected in relation to Black lived
+        experience, imagination, artistic expression
+        and liberation.
+      </p>
+
+      <p>
+        Their inclusion does not necessarily indicate that
+        their creators identify as Afrosurrealists.
+        Some resources provide historical context,
+        while others offer theoretical perspectives,
+        creative examples or opportunities for further inquiry.
+      </p>
+
+    </div>
+
+    <section class="section">
+
+      <h2>Explore the Collection</h2>
+
+      <label for="search" class="label">
+        Search titles, authors, creators and topics
+      </label>
+
+      <input
+        class="search"
+        id="search"
+        type="search"
+        placeholder="Search the Library..."
+        autocomplete="off"
+      >
+
+      <div
+        id="filters"
+        class="filters"
+        aria-label="Resource categories">
+      </div>
+
+      <p
+        id="count"
+        class="muted"
+        aria-live="polite">
+      </p>
+
+      <noscript>
+        <p>
+          Please enable JavaScript to browse and search
+          the Library's interactive collection.
+        </p>
+      </noscript>
+
+    </section>
+
+    <section id="booksection" class="section">
+
+      <p class="eyebrow">Literary resources</p>
+
+      <h2>The Bookshelf</h2>
+
+      <p class="muted">
+        Select a book cover or title to read its synopsis,
+        discover its relevance to the Lab's inquiry
+        and explore where to obtain a copy.
+      </p>
+
+      <div class="books" id="books"></div>
+
+    </section>
+
+    <section id="entrysection" class="section">
+
+      <p class="eyebrow">Beyond the bookshelf</p>
+
+      <h2>Reading, Viewing &amp; Listening</h2>
+
+      <p class="muted">
+        Explore essays, articles, interviews, websites,
+        videos and other educational resources.
+      </p>
+
+      <div id="entries"></div>
+
+    </section>
+
+    <section class="section">
+
+      <p class="eyebrow">Supporting Black literary communities</p>
+
+      <h2>Support Black-Owned Booksellers</h2>
+
+      <p>
+        The Afrosurreal Lab prioritizes Black-owned
+        independent booksellers when providing
+        book purchasing information.
+      </p>
+
+      <p>
+        Supporting these businesses contributes to the
+        preservation and circulation of Black literature,
+        intellectual traditions and creative expression.
+      </p>
+
+      <div class="grid">
+
+        <article class="card gold">
+
+          <h3>Kindred Stories</h3>
+
+          <p>
+            A Black-owned independent bookstore
+            in Houston, Texas.
+          </p>
+
+          <a href="https://kindredstorieshtx.com/"
+             target="_blank"
+             rel="noopener noreferrer">
+            Visit Kindred Stories
+          </a>
+
+        </article>
+
+        <article class="card teal">
+
+          <h3>Marcus Books</h3>
+
+          <p>
+            A historic Black-owned bookstore
+            in Oakland, California.
+          </p>
+
+          <a href="https://marcusbooks.com/"
+             target="_blank"
+             rel="noopener noreferrer">
+            Visit Marcus Books
+          </a>
+
+        </article>
+
+      </div>
+
+      <p class="muted">
+        Book availability may change. When a purchasing
+        link is unavailable, readers are encouraged
+        to contact an independent bookseller or consult
+        their local library.
+      </p>
+
+    </section>
+
+    <dialog id="details" aria-labelledby="detailtitle">
+
+      <button
+        class="close"
+        type="button"
+        id="close">
+        Close
+      </button>
+
+      <div id="detailbody"></div>
+
+    </dialog>
+
+  </main>
+
+  <footer>
+    <div class="inner">
+
+      <p>
+        <img src="monogram.png" alt="">
+        Founded and curated by Victor Lee Walker
+      </p>
+
+      <p>
+        <a href="mailto:afrosurreallab@gmail.com">
+          afrosurreallab@gmail.com
+        </a>
+        <br>
+        © 2026 The Afrosurreal Lab · Independent project
+      </p>
+
+    </div>
+  </footer>
+
+  <script src="library-data.js"></script>
+  <script src="script.js"></script>
+
+</body>
+</html>
