@@ -259,8 +259,8 @@
     </p>
 
     <p>
-      Their inclusion does not necessarily indicate
-      that their creators identify as Afrosurrealists.
+      Their inclusion does not necessarily indicate that
+      their creators identify as Afrosurrealists.
       Some resources provide historical context,
       while others offer theoretical perspectives,
       creative examples or opportunities for further inquiry.
@@ -334,6 +334,8 @@
     <p class="muted">
       Book covers represent available editions and may
       differ from the original publication.
+      Cover images are retrieved from Open Library
+      and Google Books when available.
     </p>
 
   </section>
@@ -462,54 +464,42 @@
     <div class="grid">
 
       <article class="card gold">
-
         <h3>National Association of Black Bookstores</h3>
-
         <p>
           Supporting independent Black bookstores
           and the communities they serve.
         </p>
-
         <a href="https://www.nab2.org/"
            target="_blank"
            rel="noopener noreferrer">
           Explore the organization
         </a>
-
       </article>
 
       <article class="card rust">
-
         <h3>African American Literature Book Club</h3>
-
         <p>
           A resource celebrating Black authors,
           literature and independent booksellers.
         </p>
-
         <a href="https://aalbc.com/bookstores/"
            target="_blank"
            rel="noopener noreferrer">
           Explore the bookstore directory
         </a>
-
       </article>
 
       <article class="card teal">
-
         <h3>Black Bookstore Coalition</h3>
-
         <p>
           Supporting Black-owned bookstores
           and independent literary communities.
         </p>
-
         <a href="https://www.blackbookstorecoalition.com/"
            target="_blank"
            rel="noopener noreferrer">
           Explore the coalition
         </a>
-
       </article>
 
     </div>
@@ -586,7 +576,7 @@
 (() => {
 
   // ==========================================
-  // BOOKSHELF
+  // BOOKSHELF COLLECTION
   // ==========================================
 
   const books = [
@@ -935,23 +925,15 @@
   // ==========================================
 
   function element(tag, content, className) {
-
     const node = document.createElement(tag);
 
-    if (content) {
-      node.textContent = content;
-    }
-
-    if (className) {
-      node.className = className;
-    }
+    if (content) node.textContent = content;
+    if (className) node.className = className;
 
     return node;
-
   }
 
   function externalLink(label, url) {
-
     const link = element("a", label);
 
     link.href = url;
@@ -959,12 +941,240 @@
     link.rel = "noopener noreferrer";
 
     return link;
-
   }
 
   // ==========================================
-  // BOOK COVER DISPLAY
+  // MULTIPLE-SOURCE BOOK COVER SYSTEM
   // ==========================================
+
+  const coverCache = new Map();
+
+  function normalize(value) {
+    return String(value || "")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, " ")
+      .trim();
+  }
+
+  function matchesBook(book, title, authors) {
+    const expectedTitle = normalize(book.title.split(":")[0]);
+    const actualTitle = normalize(title);
+    const expectedAuthor = normalize(
+      book.author.split(",")[0].split(" and ")[0]
+    );
+    const actualAuthors = normalize(
+      Array.isArray(authors) ? authors.join(" ") : authors
+    );
+
+    const titleMatches =
+      actualTitle.includes(expectedTitle) ||
+      (actualTitle.length > 5 &&
+       expectedTitle.includes(actualTitle));
+
+    const authorMatches =
+      actualAuthors.includes(expectedAuthor);
+
+    return titleMatches && authorMatches;
+  }
+
+  async function getJSON(url) {
+    const controller = new AbortController();
+
+    const timeout = setTimeout(() => {
+      controller.abort();
+    }, 8000);
+
+    try {
+      const response = await fetch(url, {
+        signal: controller.signal
+      });
+
+      if (!response.ok) return null;
+
+      return await response.json();
+
+    } catch (error) {
+      return null;
+
+    } finally {
+      clearTimeout(timeout);
+    }
+  }
+
+  function testImage(url) {
+    return new Promise(resolve => {
+      const image = new Image();
+
+      let finished = false;
+
+      const finish = result => {
+        if (finished) return;
+        finished = true;
+        clearTimeout(timeout);
+        image.onload = null;
+        image.onerror = null;
+        resolve(result);
+      };
+
+      const timeout = setTimeout(() => {
+        finish(false);
+      }, 8000);
+
+      image.onload = () => {
+        finish(
+          image.naturalWidth > 20 &&
+          image.naturalHeight > 30
+        );
+      };
+
+      image.onerror = () => finish(false);
+
+      image.src = url;
+    });
+  }
+
+  async function findBookCover(book) {
+
+    // First source: Open Library ISBN.
+
+    const isbnCover =
+      "https://covers.openlibrary.org/b/isbn/" +
+      book.isbn +
+      "-L.jpg?default=false";
+
+    if (await testImage(isbnCover)) {
+      return isbnCover;
+    }
+
+    // Second source: Google Books ISBN lookup.
+
+    const googleISBN = await getJSON(
+      "https://www.googleapis.com/books/v1/volumes?q=" +
+      encodeURIComponent("isbn:" + book.isbn)
+    );
+
+    if (googleISBN && googleISBN.items) {
+
+      for (const item of googleISBN.items) {
+
+        const info = item.volumeInfo || {};
+
+        if (!matchesBook(
+          book,
+          info.title,
+          info.authors || []
+        )) continue;
+
+        const images = info.imageLinks || {};
+
+        const thumbnail =
+          images.thumbnail || images.smallThumbnail;
+
+        if (thumbnail) {
+          const url = thumbnail.replace(
+            /^http:/,
+            "https:"
+          );
+
+          if (await testImage(url)) return url;
+        }
+      }
+    }
+
+    // Third source: Open Library title and author search.
+
+    const openQuery = new URLSearchParams({
+      title: book.title.split(":")[0],
+      author: book.author.split(",")[0].split(" and ")[0],
+      fields: "title,author_name,cover_i",
+      limit: "10"
+    });
+
+    const openResults = await getJSON(
+      "https://openlibrary.org/search.json?" +
+      openQuery.toString()
+    );
+
+    if (openResults && openResults.docs) {
+
+      for (const result of openResults.docs) {
+
+        if (!result.cover_i) continue;
+
+        if (!matchesBook(
+          book,
+          result.title,
+          result.author_name || []
+        )) continue;
+
+        const url =
+          "https://covers.openlibrary.org/b/id/" +
+          result.cover_i +
+          "-L.jpg?default=false";
+
+        if (await testImage(url)) return url;
+      }
+    }
+
+    // Fourth source: Google Books title and author search.
+
+    const googleQuery =
+      'intitle:"' +
+      book.title.split(":")[0] +
+      '" inauthor:"' +
+      book.author.split(",")[0].split(" and ")[0] +
+      '"';
+
+    const googleResults = await getJSON(
+      "https://www.googleapis.com/books/v1/volumes?q=" +
+      encodeURIComponent(googleQuery) +
+      "&maxResults=10"
+    );
+
+    if (googleResults && googleResults.items) {
+
+      for (const item of googleResults.items) {
+
+        const info = item.volumeInfo || {};
+
+        if (!matchesBook(
+          book,
+          info.title,
+          info.authors || []
+        )) continue;
+
+        const images = info.imageLinks || {};
+
+        const thumbnail =
+          images.thumbnail || images.smallThumbnail;
+
+        if (thumbnail) {
+          const url = thumbnail.replace(
+            /^http:/,
+            "https:"
+          );
+
+          if (await testImage(url)) return url;
+        }
+      }
+    }
+
+    return null;
+  }
+
+  function resolveCover(book) {
+
+    if (!coverCache.has(book.isbn)) {
+      coverCache.set(
+        book.isbn,
+        findBookCover(book).catch(() => null)
+      );
+    }
+
+    return coverCache.get(book.isbn);
+  }
 
   function makeCover(book) {
 
@@ -976,32 +1186,38 @@
       "cover-fallback"
     );
 
-    const image = document.createElement("img");
+    cover.append(fallback);
 
-    image.alt = "Cover of " + book.title;
-    image.loading = "lazy";
+    resolveCover(book).then(url => {
 
-    image.addEventListener("error", () => {
-      image.remove();
-    });
+      if (!url) return;
 
-    image.addEventListener("load", () => {
+      const image = document.createElement("img");
 
-      if (image.naturalWidth <= 2) {
+      image.alt = "Book cover: " + book.title;
+
+      image.addEventListener("load", () => {
+
+        if (image.naturalWidth > 20) {
+          fallback.hidden = true;
+        } else {
+          image.remove();
+        }
+
+      });
+
+      image.addEventListener("error", () => {
         image.remove();
-      }
+        fallback.hidden = false;
+      });
+
+      cover.append(image);
+
+      image.src = url;
 
     });
-
-    cover.append(fallback, image);
-
-    image.src =
-      "https://covers.openlibrary.org/b/isbn/" +
-      book.isbn +
-      "-L.jpg?default=false";
 
     return cover;
-
   }
 
   // ==========================================
@@ -1094,7 +1310,6 @@
     detailBody.append(layout);
 
     dialog.showModal();
-
   }
 
   closeButton.addEventListener("click", () => {
@@ -1113,9 +1328,7 @@
       event.clientY < bounds.top ||
       event.clientY > bounds.bottom;
 
-    if (outside) {
-      dialog.close();
-    }
+    if (outside) dialog.close();
 
   });
 
@@ -1143,14 +1356,13 @@
 
   function matchesResource(item, term, selected) {
 
-    const searchable = Object.values(item)
-      .join(" ")
-      .toLowerCase();
+    const searchable = normalize(
+      Object.values(item).join(" ")
+    );
 
     return searchable.includes(term) &&
       (selected === "All" ||
        item.category === selected);
-
   }
 
   function renderBooks(filteredBooks) {
@@ -1160,11 +1372,14 @@
     if (!filteredBooks.length) {
 
       bookGrid.append(
-        element("p", "No books match your search.", "muted")
+        element(
+          "p",
+          "No books match your search.",
+          "muted"
+        )
       );
 
       return;
-
     }
 
     filteredBooks.forEach(book => {
@@ -1203,7 +1418,6 @@
       bookGrid.append(article);
 
     });
-
   }
 
   function renderEntries(filteredEntries) {
@@ -1221,7 +1435,6 @@
       );
 
       return;
-
     }
 
     const colors = ["gold", "rust", "teal"];
@@ -1250,12 +1463,11 @@
       entryGrid.append(card);
 
     });
-
   }
 
   function renderLibrary() {
 
-    const term = search.value.toLowerCase().trim();
+    const term = normalize(search.value);
     const selected = category.value;
 
     const filteredBooks = books.filter(book =>
@@ -1274,7 +1486,6 @@
       " of " + books.length + " books and " +
       filteredEntries.length + " of " +
       entries.length + " additional resources.";
-
   }
 
   search.addEventListener("input", renderLibrary);
@@ -1306,13 +1517,13 @@
 
   function renderBookstores() {
 
-    const term = storeSearch.value.toLowerCase().trim();
+    const term = normalize(storeSearch.value);
     const state = storeState.value;
     const type = storeType.value;
 
     const filtered = bookstores.filter(store => {
 
-      const searchable = store.join(" ").toLowerCase();
+      const searchable = normalize(store.join(" "));
 
       return searchable.includes(term) &&
         (state === "All" || store[2] === state) &&
@@ -1343,7 +1554,6 @@
       );
 
       return;
-
     }
 
     const colors = ["gold", "rust", "teal"];
@@ -1380,7 +1590,6 @@
       storeGrid.append(card);
 
     });
-
   }
 
   storeSearch.addEventListener(
