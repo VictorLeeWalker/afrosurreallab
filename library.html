@@ -128,6 +128,65 @@
   outline-offset: 4px;
 }
 
+
+.library-book {
+  scroll-margin-top: 120px;
+}
+.library-book:target .book-cover {
+  outline: 3px solid #e4b96f;
+  outline-offset: 4px;
+}
+
+.lab-cover {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: .55rem;
+  width: min(100%, 11.5rem);
+  min-height: 12rem;
+  padding: 1.1rem;
+  box-sizing: border-box;
+  border: 1px solid #b99455;
+  border-left: 4px solid #e4b96f;
+  background: linear-gradient(145deg, #33291a, #191612 75%);
+  color: #fff5df;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.lab-cover strong {
+  font: 700 1rem/1.25 Georgia, serif;
+}
+
+.lab-cover small {
+  color: #f3ce8b;
+  font-size: .75rem;
+  line-height: 1.3;
+}
+
+.lab-cover[hidden] {
+  display: none;
+}
+
+.book-cover > .lab-cover {
+  width: 100%;
+  min-height: 100%;
+  padding: .75rem;
+  border: 0;
+}
+
+.resource-cover-link {
+  display: inline-block;
+  max-width: 100%;
+  margin-bottom: .85rem;
+  text-decoration: none;
+}
+
+.resource-cover-link:focus-visible {
+  outline: 3px solid #e4b96f;
+  outline-offset: 4px;
+}
+
 #details {
   width: min(750px,92%);
   max-height: 85vh;
@@ -785,6 +844,16 @@
   // ==========================================
 
   const entries = [
+    {"title":"Surrealism and Us","author":"Suzanne Césaire","year":"1943","category":"Essays","description":"Césaire on Surrealism and freedom in wartime Martinique. Princeton’s archive documents the essay and its context.","url":"https://dpul.princeton.edu/surrealism-at-one-hundred/feature/tropiques"},
+    {"title":"The Electrical Scent of Damas","author":"D. Scot Miller","year":"2017","category":"Essays","description":"Miller traces connections among Négritude, the Harlem Renaissance and the Afrosurreal.","url":"https://openspace.sfmoma.org/2017/05/the-electrical-scent-of-damas-negritude-the-harlem-renaissance-and-the-afrosurreal/"},
+    {"title":"Kindred: Origins of the Black Avant-Garde","author":"Lorenzo Thomas","year":"","category":"Essays","description":"An Umbra member remembers the writers’ workshop and the Black avant-garde.","url":"https://www.poetryproject.org/publications/the-recluse/issue-12/kindred-origins-of-the-black-avant-garde"},
+    {"title":"The Black Arts Movement","author":"Larry Neal","year":"1968","category":"Essays","description":"A contemporary account of the movement’s aims and its relationship to Black communities.","url":"https://www.jstor.org/stable/1144378"},
+    {"title":"Umbra Poets Workshop Collection","author":"Schomburg Center for Research in Black Culture","year":"","category":"Archives","description":"A finding aid for oral histories with writers associated with the Umbra workshop.","url":"https://archives.nypl.org/scm/21176"},
+    {"title":"Say It Loud: African American Spoken Word","author":"Smithsonian Folkways","year":"","category":"Archives","description":"An introduction to African American spoken-word traditions and archival recordings.","url":"https://folkways.si.edu/say-loud-african-american-spoken-word/struggle-protest/article/smithsonian"},
+    {"title":"The Harlem Renaissance and Transatlantic Modernism","author":"The Metropolitan Museum of Art","year":"2024","category":"Exhibition Archives","description":"The Met’s exhibition on Black artistic life and the movement’s international reach.","url":"https://www.metmuseum.org/exhibitions/the-harlem-renaissance-and-transatlantic-modernism"},
+    {"title":"Surrealism","author":"The Metropolitan Museum of Art","year":"","category":"Essays","description":"A museum overview of Surrealism, including Breton’s 1924 manifesto and the movement’s visual practices.","url":"https://www.metmuseum.org/essays/surrealism"},
+    {"title":"Tropiques","author":"The Metropolitan Museum of Art","year":"","category":"Archives","description":"A reference on the Martinican journal and its role in Caribbean Surrealism.","url":"https://www.metmuseum.org/research-centers/leonard-a-lauder-research-center/research-resources/modern-art-index-project/tropiques"},
+    {"title":"The Jungle","author":"Wifredo Lam","year":"1943","category":"Artworks","description":"MoMA’s guide to Lam’s painting and its Afro-Cuban, African and European influences.","url":"https://www.moma.org/momaorg/shared/flattened_pages/moma_learning/wifredo-lam-the-jungle-1943/"},
 
     {
       title: "Afrosurreal Manifesto",
@@ -1068,6 +1137,7 @@
   }
 
   const verifiedCoverURLs = {
+    "9780394489711": "https://capitolhillbooks-dc.cdn.bibliopolis.com/pictures/47653.jpg?auto=webp&fit=bounds&height=1000&v=1775241532&width=768",
     "9780143134442": "https://images.penguinrandomhouse.com/cover/9780143134442",
     "9781032082370": "https://images.routledge.com/common/jackets/crclarge/978103208/9781032082370.jpg",
     "9780292725812": "https://texas-press-us.imgix.net/covers/9780292725812.jpg?auto=format&w=298",
@@ -1224,15 +1294,21 @@
     return coverCache.get(book.isbn);
   }
 
+  function makeLabCover(item, kind) {
+    const tile = element("div", "", "lab-cover");
+    tile.setAttribute("aria-hidden", "true");
+    tile.append(
+      element("small", "The Afrosurreal Lab · " + kind),
+      element("strong", item.title),
+      element("small", item.author)
+    );
+    return tile;
+  }
+
   function makeCover(book) {
 
     const cover = element("div", "", "book-cover");
-
-    const fallback = element(
-      "div",
-      book.title + " — " + book.author,
-      "cover-fallback"
-    );
+    const fallback = makeLabCover(book, "Lab cover");
 
     cover.append(fallback);
 
@@ -1438,6 +1514,8 @@
         "library-book"
       );
 
+      article.id = "book-" + book.isbn;
+
       const button = element(
         "button",
         "",
@@ -1501,7 +1579,13 @@
         entry.category
       ].filter(Boolean).join(" · ");
 
+      const coverLink = externalLink("Open " + entry.title, entry.url);
+      coverLink.className = "resource-cover-link";
+      coverLink.setAttribute("aria-label", "Open " + entry.title);
+      coverLink.replaceChildren(makeLabCover(entry, "Lab cover · " + entry.category));
+
       card.append(
+        coverLink,
         element("p", metadata, "meta"),
         element("h3", entry.title),
         element("p", entry.description),
@@ -1669,8 +1753,23 @@
   // INITIALIZE THE LIBRARY
   // ==========================================
 
+  function showLinkedBook() {
+    const id = window.location.hash.slice(1);
+    if (!/^book-[0-9X]{10,13}$/i.test(id)) return;
+    let target = document.getElementById(id);
+    if (!target) {
+      search.value = "";
+      category.value = "All";
+      renderLibrary();
+      target = document.getElementById(id);
+    }
+    if (target) requestAnimationFrame(() => target.scrollIntoView({block: "start"}));
+  }
+
   renderLibrary();
   renderBookstores();
+  showLinkedBook();
+  window.addEventListener("hashchange", showLinkedBook);
 
 })();
 
