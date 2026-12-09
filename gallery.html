@@ -7,6 +7,19 @@
   <title>Gallery | The Afrosurreal Lab</title>
   <link rel="icon" href="monogram.png">
   <link rel="stylesheet" href="style.css">
+  <style>
+    #public-recordings, #afrosurreal-music { scroll-margin-top: 6rem; }
+    .gallery-player {
+      display: block;
+      width: 100%;
+      border: 0;
+      border-radius: .5rem;
+      background: #151515;
+    }
+    .gallery-video { aspect-ratio: 16 / 9; min-height: 200px; }
+    .gallery-spotify { height: 352px; }
+    .gallery-player-card { min-width: 0; }
+  </style>
 </head>
 
 <body>
@@ -43,7 +56,7 @@
 
       <p class="lead">
         Encounter artistic works through visual art, film,
-        poetry, literature and other forms of creative
+        poetry, literature, music and other forms of creative
         expression.
       </p>
 
@@ -52,6 +65,11 @@
         between Black lived experience, imagination,
         artistic expression and liberation.
       </p>
+
+      <div class="buttons">
+        <a class="btn secondary" href="#public-recordings">Listen to the Poets</a>
+        <a class="btn secondary" href="#afrosurreal-music">Afrosurreal Music</a>
+      </div>
 
     </div>
 
@@ -276,6 +294,107 @@
 
       </div>
 
+    </section>
+
+    <section class="section" id="public-recordings" aria-labelledby="recordings-heading">
+      <p class="eyebrow">From public archives</p>
+      <h2 id="recordings-heading">Listen to the Poets</h2>
+      <p>
+        A poem can change when you hear its pauses, repetitions, and shifts
+        in pitch. These recordings come from the institutions that make
+        them available.
+      </p>
+
+      <article class="card gold gallery-player-card">
+        <h3>Jayne Cortez on Improvising and Experimenting</h3>
+        <p>
+          In this Furious Flower interview with Joanne V. Gabbin, Cortez
+          talks about what improvisation makes possible in poetry.
+        </p>
+        <iframe class="gallery-player gallery-video"
+                  src="https://www.youtube-nocookie.com/embed/9Fd4CalceXg"
+                  title="Jayne Cortez on improvising and experimenting, Furious Flower"
+                  loading="lazy"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allow="encrypted-media; picture-in-picture; fullscreen"
+                  allowfullscreen></iframe>
+        <p>
+          <a href="https://www.youtube.com/watch?v=9Fd4CalceXg">Watch on YouTube</a>
+          · <a href="https://www.jmu.edu/news/fightandfiddle/2015/interview-jayne-cortez.shtml">Read about the interview at Furious Flower</a>
+        </p>
+      </article>
+
+      <div class="grid">
+        <article class="card rust">
+          <h3>Ted Joans, “Jazz Is My Religion”</h3>
+          <p>
+            In this 1964 Amsterdam performance, listen to how Joans turns
+            a statement of belief into something that moves like jazz.
+          </p>
+          <a href="https://media.sas.upenn.edu/app/public/watch.php?file_id=227394">Watch the performance at PennSound</a>
+        </article>
+
+        <article class="card teal">
+          <h3>Bob Kaufman at Malvinas Cafe</h3>
+          <p>
+            A December 1974 reading in San Francisco, filmed by Horace
+            Washington. Listen for how Kaufman moves from speech to music
+            without needing a band behind him.
+          </p>
+          <a href="https://media.sas.upenn.edu/app/public/watch.php?file_id=238260">Watch the reading at PennSound</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="afrosurreal-music" aria-labelledby="music-heading">
+      <p class="eyebrow">The Gallery’s listening room</p>
+      <h2 id="music-heading">Afrosurreal Music</h2>
+
+      <p>
+        I listen for Afrosurrealism across jazz, hip-hop, soul, and other
+        Black musical traditions. An unusual sound alone doesn't tell me
+        much. What interests me is what the music makes audible: a history
+        that won't stay in the past, a voice that refuses a fixed identity,
+        or the absurdity of something we’ve learned to call normal.
+      </p>
+
+      <p>
+        In his <a href="https://openspace.sfmoma.org/2016/11/the-afrosurreal-manifesto-a-living-document/"><em>Afrosurreal Manifesto</em></a>,
+        D. Scot Miller singles out Dr. Octagon’s “Blue Flowers” and points to
+        the sound of Roscoe Mitchell and the lyrics of MF DOOM. The playlist
+        brings some of Miller’s examples into conversation with my own
+        selections. Its inclusion of a track is an invitation to listen
+        through this lens, not a claim about how the artist identifies.
+      </p>
+
+      <article class="card teal gallery-player-card">
+        <h3>The Afrosurreal Lab Playlist</h3>
+        <iframe class="gallery-player gallery-spotify"
+                src="https://open.spotify.com/embed/playlist/4G5ny8C8CAjTUIGrVSoX9x"
+                title="The Afrosurreal Lab Playlist on Spotify"
+                loading="lazy"
+                allow="encrypted-media; fullscreen; picture-in-picture"
+                allowfullscreen></iframe>
+        <p><a href="https://open.spotify.com/playlist/4G5ny8C8CAjTUIGrVSoX9x">Open the playlist in Spotify</a></p>
+      </article>
+
+      <article class="card rust gallery-player-card">
+        <h3>A Place to Start: Dr. Octagon, “Blue Flowers”</h3>
+        <p>
+          Kool Keith takes on the role of a doctor whose invented world turns
+          clinical authority into a grotesque performance. Listen for what
+          happens when the calm voice and the disturbing images pull in
+          opposite directions.
+        </p>
+        <iframe class="gallery-player gallery-video"
+                  src="https://www.youtube-nocookie.com/embed/EJt6C97kAjk"
+                  title="Dr. Octagon, Blue Flowers, official Interscope music video"
+                  loading="lazy"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allow="encrypted-media; picture-in-picture; fullscreen"
+                  allowfullscreen></iframe>
+        <p><a href="https://www.youtube.com/watch?v=EJt6C97kAjk">Watch on YouTube · Interscope Records</a></p>
+      </article>
     </section>
 
     <section class="section">
