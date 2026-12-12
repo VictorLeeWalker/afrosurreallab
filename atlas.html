@@ -55,6 +55,23 @@
         .atlas-foundations-map li::marker,
         .atlas-foundations-map li strong { color: #e4b96f; }
         .atlas-foundations-map a { color: #e4b96f; text-decoration: underline; }
+        .atlas-map-pin { cursor: pointer; touch-action: manipulation; }
+        .atlas-map-pin text { pointer-events: none; }
+        .atlas-map-pin:focus-visible { outline: none; }
+        .atlas-map-pin:hover .atlas-pin-ring,
+        .atlas-map-pin:focus-visible .atlas-pin-ring,
+        .atlas-map-pin.is-active .atlas-pin-ring { stroke: #fff5db; stroke-width: 4; }
+        @media (pointer: coarse) { .atlas-map-pin .atlas-pin-hit { r: 30px; } }
+        .atlas-pin-popover {
+            position: fixed; z-index: 1000; box-sizing: border-box;
+            width: min(19rem, calc(100vw - 24px)); padding: .9rem 1rem;
+            color: #fff5e3; background: #201b13; border: 1px solid #e4b96f;
+            border-radius: .45rem; box-shadow: 0 .4rem 1.5rem #0009;
+            font-size: .95rem; line-height: 1.45;
+        }
+        .atlas-pin-popover[hidden] { display: none; }
+        .atlas-pin-popover strong { display: block; color: #f2c675; font-size: 1.14rem; }
+        .atlas-pin-popover p { margin: .35rem 0 0; }
     </style>
 </head>
 
@@ -119,7 +136,7 @@
 
     <section class="section atlas-section atlas-foundations-map" id="foundations-map" aria-labelledby="foundations-map-key">
         <figure>
-<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1336" viewBox="0 0 1440 1336" role="img" aria-labelledby="atlas-art-title atlas-art-desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1336" viewBox="0 0 1440 1336" role="group" aria-labelledby="atlas-art-title" aria-describedby="atlas-art-desc">
 <title id="atlas-art-title">Geographies of Afrosurrealism</title><desc id="atlas-art-desc">A map of selected local connections in the Afrosurreal Lab’s Foundations, across the United States, the Caribbean, French Guiana, France and Senegal. These are connected histories, not a line of descent. African and African diasporic traditions are not represented by a single pin.</desc>
 <rect x="0" y="0" width="1440" height="1336" rx="0" fill="#151310"/>
 <rect x="24" y="24" width="1392" height="1288" rx="10" fill="none" stroke="#60523a"/>
@@ -179,40 +196,67 @@
 <text x="1169.2" y="272.4" font-size="16" fill="#d1c6b0" font-family="Liberation Sans,Arial,sans-serif" font-weight="700" letter-spacing="2.5" text-anchor="middle">EUROPE</text>
 <line x1="469.6" y1="346.3" x2="493.6" y2="307.3" stroke="#f2c675"/>
 <circle cx="469.6" cy="346.3" r="4.2" fill="#f2c675" stroke="#151310" stroke-width="2"/>
-<circle cx="493.6" cy="307.3" r="17.5" fill="#151310" stroke="#f2c675" stroke-width="2"/>
+<a class="atlas-map-pin" href="#atlas-place-01" aria-label="01: New York City" aria-describedby="atlas-place-note-01">
+<circle class="atlas-pin-hit" cx="493.6" cy="307.3" r="24" fill="transparent" pointer-events="all"/>
+<circle class="atlas-pin-ring" cx="493.6" cy="307.3" r="17.5" fill="#151310" stroke="#f2c675" stroke-width="2"/>
 <text x="493.6" y="312.3" font-size="14" fill="#f2c675" font-family="Liberation Sans,Arial,sans-serif" font-weight="700" letter-spacing="0" text-anchor="middle">01</text>
+</a>
 <line x1="461.7" y1="350.2" x2="504.7" y2="394.2" stroke="#f2c675"/>
 <circle cx="461.7" cy="350.2" r="4.2" fill="#f2c675" stroke="#151310" stroke-width="2"/>
-<circle cx="504.7" cy="394.2" r="17.5" fill="#151310" stroke="#f2c675" stroke-width="2"/>
+<a class="atlas-map-pin" href="#atlas-place-02" aria-label="02: Philadelphia" aria-describedby="atlas-place-note-02">
+<circle class="atlas-pin-hit" cx="504.7" cy="394.2" r="24" fill="transparent" pointer-events="all"/>
+<circle class="atlas-pin-ring" cx="504.7" cy="394.2" r="17.5" fill="#151310" stroke="#f2c675" stroke-width="2"/>
 <text x="504.7" y="399.2" font-size="14" fill="#f2c675" font-family="Liberation Sans,Arial,sans-serif" font-weight="700" letter-spacing="0" text-anchor="middle">02</text>
+</a>
 <line x1="382.0" y1="369.8" x2="328.0" y2="429.8" stroke="#f2c675"/>
 <circle cx="382.0" cy="369.8" r="4.2" fill="#f2c675" stroke="#151310" stroke-width="2"/>
-<circle cx="328.0" cy="429.8" r="17.5" fill="#151310" stroke="#f2c675" stroke-width="2"/>
+<a class="atlas-map-pin" href="#atlas-place-03" aria-label="03: Nashville" aria-describedby="atlas-place-note-03">
+<circle class="atlas-pin-hit" cx="328.0" cy="429.8" r="24" fill="transparent" pointer-events="all"/>
+<circle class="atlas-pin-ring" cx="328.0" cy="429.8" r="17.5" fill="#151310" stroke="#f2c675" stroke-width="2"/>
 <text x="328.0" y="434.8" font-size="14" fill="#f2c675" font-family="Liberation Sans,Arial,sans-serif" font-weight="700" letter-spacing="0" text-anchor="middle">03</text>
+</a>
 <line x1="992.6" y1="304.3" x2="1016.6" y2="277.3" stroke="#b6ded1"/>
 <circle cx="992.6" cy="304.3" r="4.2" fill="#b6ded1" stroke="#151310" stroke-width="2"/>
-<circle cx="1016.6" cy="277.3" r="17.5" fill="#151310" stroke="#b6ded1" stroke-width="2"/>
+<a class="atlas-map-pin" href="#atlas-place-04" aria-label="04: Paris &amp; Clamart" aria-describedby="atlas-place-note-04">
+<circle class="atlas-pin-hit" cx="1016.6" cy="277.3" r="24" fill="transparent" pointer-events="all"/>
+<circle class="atlas-pin-ring" cx="1016.6" cy="277.3" r="17.5" fill="#151310" stroke="#b6ded1" stroke-width="2"/>
 <text x="1016.6" y="282.3" font-size="14" fill="#b6ded1" font-family="Liberation Sans,Arial,sans-serif" font-weight="700" letter-spacing="0" text-anchor="middle">04</text>
+</a>
 <line x1="412.3" y1="437.3" x2="374.3" y2="499.3" stroke="#b6ded1"/>
 <circle cx="412.3" cy="437.3" r="4.2" fill="#b6ded1" stroke="#151310" stroke-width="2"/>
-<circle cx="374.3" cy="499.3" r="17.5" fill="#151310" stroke="#b6ded1" stroke-width="2"/>
+<a class="atlas-map-pin" href="#atlas-place-05" aria-label="05: Havana" aria-describedby="atlas-place-note-05">
+<circle class="atlas-pin-hit" cx="374.3" cy="499.3" r="24" fill="transparent" pointer-events="all"/>
+<circle class="atlas-pin-ring" cx="374.3" cy="499.3" r="17.5" fill="#151310" stroke="#b6ded1" stroke-width="2"/>
 <text x="374.3" y="504.3" font-size="14" fill="#b6ded1" font-family="Liberation Sans,Arial,sans-serif" font-weight="700" letter-spacing="0" text-anchor="middle">05</text>
+</a>
 <line x1="558.3" y1="481.3" x2="592.3" y2="518.3" stroke="#b6ded1"/>
 <circle cx="558.3" cy="481.3" r="4.2" fill="#b6ded1" stroke="#151310" stroke-width="2"/>
-<circle cx="592.3" cy="518.3" r="17.5" fill="#151310" stroke="#b6ded1" stroke-width="2"/>
+<a class="atlas-map-pin" href="#atlas-place-06" aria-label="06: Fort-de-France" aria-describedby="atlas-place-note-06">
+<circle class="atlas-pin-hit" cx="592.3" cy="518.3" r="24" fill="transparent" pointer-events="all"/>
+<circle class="atlas-pin-ring" cx="592.3" cy="518.3" r="17.5" fill="#151310" stroke="#b6ded1" stroke-width="2"/>
 <text x="592.3" y="523.3" font-size="14" fill="#b6ded1" font-family="Liberation Sans,Arial,sans-serif" font-weight="700" letter-spacing="0" text-anchor="middle">06</text>
+</a>
 <line x1="137.6" y1="361.5" x2="122.6" y2="417.5" stroke="#f2c675"/>
 <circle cx="137.6" cy="361.5" r="4.2" fill="#f2c675" stroke="#151310" stroke-width="2"/>
-<circle cx="122.6" cy="417.5" r="17.5" fill="#151310" stroke="#f2c675" stroke-width="2"/>
+<a class="atlas-map-pin" href="#atlas-place-07" aria-label="07: San Francisco" aria-describedby="atlas-place-note-07">
+<circle class="atlas-pin-hit" cx="122.6" cy="417.5" r="24" fill="transparent" pointer-events="all"/>
+<circle class="atlas-pin-ring" cx="122.6" cy="417.5" r="17.5" fill="#151310" stroke="#f2c675" stroke-width="2"/>
 <text x="122.6" y="422.5" font-size="14" fill="#f2c675" font-family="Liberation Sans,Arial,sans-serif" font-weight="700" letter-spacing="0" text-anchor="middle">07</text>
+</a>
 <line x1="618.3" y1="531.3" x2="654.3" y2="569.3" stroke="#b6ded1"/>
 <circle cx="618.3" cy="531.3" r="4.2" fill="#b6ded1" stroke="#151310" stroke-width="2"/>
-<circle cx="654.3" cy="569.3" r="17.5" fill="#151310" stroke="#b6ded1" stroke-width="2"/>
+<a class="atlas-map-pin" href="#atlas-place-08" aria-label="08: Cayenne" aria-describedby="atlas-place-note-08">
+<circle class="atlas-pin-hit" cx="654.3" cy="569.3" r="24" fill="transparent" pointer-events="all"/>
+<circle class="atlas-pin-ring" cx="654.3" cy="569.3" r="17.5" fill="#151310" stroke="#b6ded1" stroke-width="2"/>
 <text x="654.3" y="574.3" font-size="14" fill="#b6ded1" font-family="Liberation Sans,Arial,sans-serif" font-weight="700" letter-spacing="0" text-anchor="middle">08</text>
+</a>
 <line x1="861.6" y1="483.6" x2="885.6" y2="456.6" stroke="#b6ded1"/>
 <circle cx="861.6" cy="483.6" r="4.2" fill="#b6ded1" stroke="#151310" stroke-width="2"/>
-<circle cx="885.6" cy="456.6" r="17.5" fill="#151310" stroke="#b6ded1" stroke-width="2"/>
+<a class="atlas-map-pin" href="#atlas-place-09" aria-label="09: Joal, Senegal" aria-describedby="atlas-place-note-09">
+<circle class="atlas-pin-hit" cx="885.6" cy="456.6" r="24" fill="transparent" pointer-events="all"/>
+<circle class="atlas-pin-ring" cx="885.6" cy="456.6" r="17.5" fill="#151310" stroke="#b6ded1" stroke-width="2"/>
 <text x="885.6" y="461.6" font-size="14" fill="#b6ded1" font-family="Liberation Sans,Arial,sans-serif" font-weight="700" letter-spacing="0" text-anchor="middle">09</text>
+</a>
 </g>
 <text x="65" y="779" font-size="18" fill="#f2c675" font-family="Liberation Sans,Arial,sans-serif" font-weight="700" letter-spacing="2.7" text-anchor="start">01–09  /  PLACES AND CONNECTIONS</text>
 <text x="1375" y="779" font-size="18" fill="#d1c6b0" font-family="Liberation Sans,Arial,sans-serif" letter-spacing="0" text-anchor="end">Pins mark places, not a route or a genealogy.</text>
@@ -277,17 +321,21 @@
 <text x="1375" y="1295" font-size="13" fill="#d1c6b0" font-family="Liberation Sans,Arial,sans-serif" letter-spacing="1.35" text-anchor="end">COASTLINES: NATURAL EARTH</text>
 </svg>
         </figure>
+        <div class="atlas-pin-popover" hidden>
+            <strong></strong>
+            <p></p>
+        </div>
         <h2 id="foundations-map-key">Geographies of Afrosurrealism: Map Key</h2>
         <ol>
-            <li><strong>New York City</strong><br>African Company, Freedom’s Journal and In Dahomey; Harlem Renaissance, Umbra and Black Arts; Ark of Bones edition with Baraka’s introduction.</li>
-            <li><strong>Philadelphia</strong><br>Sarah Mapps Douglass and the Female Literary Association made space for Black women writers.</li>
-            <li><strong>Nashville</strong><br>The Fisk Jubilee Singers began touring from Fisk University in 1871.</li>
-            <li><strong>Paris &amp; Clamart</strong><br>Breton’s 1924 manifesto provides European context; the Nardal salon and Négritude show a distinct Black transatlantic exchange in the Paris area.</li>
-            <li><strong>Havana</strong><br>Wifredo Lam painted The Jungle after returning to Cuba, drawing on Afro-Cuban traditions.</li>
-            <li><strong>Fort-de-France</strong><br>Martinique’s Tropiques journal and Suzanne Césaire’s “Surrealism and Us” (1943).</li>
-            <li><strong>San Francisco</strong><br>Bob Kaufman’s poetry scene; D. Scot Miller’s Afrosurreal Manifesto in the Bay Guardian (2009).</li>
-            <li><strong>Cayenne</strong><br>French Guiana, birthplace of Léon-Gontran Damas, a cofounder of Négritude.</li>
-            <li><strong>Joal, Senegal</strong><br>Birthplace of Léopold Sédar Senghor, a poet and cofounder of Négritude.</li>
+            <li id="atlas-place-01"><strong>New York City</strong><br><span id="atlas-place-note-01">African Company, Freedom’s Journal and In Dahomey; Harlem Renaissance, Umbra and Black Arts; Ark of Bones edition with Baraka’s introduction.</span></li>
+            <li id="atlas-place-02"><strong>Philadelphia</strong><br><span id="atlas-place-note-02">Sarah Mapps Douglass and the Female Literary Association made space for Black women writers.</span></li>
+            <li id="atlas-place-03"><strong>Nashville</strong><br><span id="atlas-place-note-03">The Fisk Jubilee Singers began touring from Fisk University in 1871.</span></li>
+            <li id="atlas-place-04"><strong>Paris &amp; Clamart</strong><br><span id="atlas-place-note-04">Breton’s 1924 manifesto provides European context; the Nardal salon and Négritude show a distinct Black transatlantic exchange in the Paris area.</span></li>
+            <li id="atlas-place-05"><strong>Havana</strong><br><span id="atlas-place-note-05">Wifredo Lam painted The Jungle after returning to Cuba, drawing on Afro-Cuban traditions.</span></li>
+            <li id="atlas-place-06"><strong>Fort-de-France</strong><br><span id="atlas-place-note-06">Martinique’s Tropiques journal and Suzanne Césaire’s “Surrealism and Us” (1943).</span></li>
+            <li id="atlas-place-07"><strong>San Francisco</strong><br><span id="atlas-place-note-07">Bob Kaufman’s poetry scene; D. Scot Miller’s Afrosurreal Manifesto in the Bay Guardian (2009).</span></li>
+            <li id="atlas-place-08"><strong>Cayenne</strong><br><span id="atlas-place-note-08">French Guiana, birthplace of Léon-Gontran Damas, a cofounder of Négritude.</span></li>
+            <li id="atlas-place-09"><strong>Joal, Senegal</strong><br><span id="atlas-place-note-09">Birthplace of Léopold Sédar Senghor, a poet and cofounder of Négritude.</span></li>
         </ol>
         <p>African and African diasporic traditions span many communities, places and centuries. No single point stands in for them. These are connected histories, not one line of descent.</p>
         <p>For the movements, writers and works behind the map, visit <a href="foundations.html">Foundations</a>.</p>
@@ -1029,5 +1077,91 @@
 
 <script src="script.js"></script>
 
+<script>
+(() => {
+    const map = document.getElementById("foundations-map");
+    const popup = map.querySelector(".atlas-pin-popover");
+    const pins = map.querySelectorAll(".atlas-map-pin");
+    let active = null;
+    let pinned = false;
+    let hideTimer;
+
+    function position() {
+        if (!active || popup.hidden) return;
+        const hit = active.querySelector(".atlas-pin-ring").getBoundingClientRect();
+        const w = popup.offsetWidth;
+        const h = popup.offsetHeight;
+        const vw = document.documentElement.clientWidth;
+        const vh = document.documentElement.clientHeight;
+        const x = Math.max(12, Math.min((hit.left + hit.right - w) / 2, vw - w - 12));
+        const below = hit.bottom + 9;
+        const y = below + h <= vh - 8 ? below : Math.max(8, hit.top - h - 9);
+        popup.style.left = x + "px";
+        popup.style.top = y + "px";
+    }
+
+    function close() {
+        clearTimeout(hideTimer);
+        if (active) active.classList.remove("is-active");
+        active = null;
+        pinned = false;
+        popup.hidden = true;
+    }
+
+    function show(pin, keepOpen = false) {
+        clearTimeout(hideTimer);
+        if (active && active !== pin) active.classList.remove("is-active");
+        const key = document.getElementById(pin.getAttribute("href").slice(1));
+        popup.querySelector("strong").textContent = key.querySelector("strong").textContent;
+        popup.querySelector("p").textContent = key.querySelector("span").textContent;
+        active = pin;
+        pinned = keepOpen;
+        pin.classList.add("is-active");
+        popup.hidden = false;
+        position();
+    }
+
+    function queueClose() {
+        clearTimeout(hideTimer);
+        hideTimer = setTimeout(() => {
+            if (!pinned && !popup.matches(":hover") &&
+                !(active && active.matches(":focus-visible"))) close();
+        }, 160);
+    }
+
+    for (const pin of pins) {
+        pin.addEventListener("pointerenter", event => {
+            if (event.pointerType !== "touch" && !pinned) show(pin);
+        });
+        pin.addEventListener("pointerleave", queueClose);
+        pin.addEventListener("focus", () => {
+            if (pin.matches(":focus-visible")) show(pin);
+        });
+        pin.addEventListener("blur", () => { if (active === pin) close(); });
+        pin.addEventListener("click", event => {
+            event.preventDefault();
+            if (active === pin && pinned) close();
+            else show(pin, true);
+        });
+    }
+
+    popup.addEventListener("pointerenter", () => clearTimeout(hideTimer));
+    popup.addEventListener("pointerleave", queueClose);
+    document.addEventListener("pointerdown", event => {
+        if (active && !popup.contains(event.target) && !event.target.closest(".atlas-map-pin")) close();
+    });
+    document.addEventListener("keydown", event => {
+        if (event.key === "Escape" && active) close();
+    });
+    window.addEventListener("resize", position);
+    window.addEventListener("scroll", () => {
+        if (active) {
+            const box = active.getBoundingClientRect();
+            if (box.bottom < 0 || box.top > window.innerHeight) close();
+            else position();
+        }
+    }, { passive: true });
+})();
+</script>
 </body>
 </html>
