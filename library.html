@@ -1064,8 +1064,6 @@
   // MULTIPLE-SOURCE BOOK COVER SYSTEM
   // ==========================================
 
-  const coverCache = new Map();
-
   function normalize(value) {
     return String(value || "")
       .normalize("NFD")
@@ -1075,240 +1073,27 @@
       .trim();
   }
 
-  function matchesBook(book, title, authors) {
-    const expectedTitle = normalize(book.title.split(":")[0]);
-    const actualTitle = normalize(title);
-    const expectedAuthor = normalize(
-      book.author.split(",")[0].split(" and ")[0]
-    );
-    const actualAuthors = normalize(
-      Array.isArray(authors) ? authors.join(" ") : authors
-    );
-
-    const titleMatches =
-      actualTitle.includes(expectedTitle) ||
-      (actualTitle.length > 5 &&
-       expectedTitle.includes(actualTitle));
-
-    const authorMatches =
-      actualAuthors.includes(expectedAuthor);
-
-    return titleMatches && authorMatches;
-  }
-
-  async function getJSON(url) {
-    const controller = new AbortController();
-
-    const timeout = setTimeout(() => {
-      controller.abort();
-    }, 8000);
-
-    try {
-      const response = await fetch(url, {
-        signal: controller.signal
-      });
-
-      if (!response.ok) return null;
-
-      return await response.json();
-
-    } catch (error) {
-      return null;
-
-    } finally {
-      clearTimeout(timeout);
-    }
-  }
-
-  function testImage(url) {
-    return new Promise(resolve => {
-      const image = new Image();
-
-      let finished = false;
-
-      const finish = result => {
-        if (finished) return;
-        finished = true;
-        clearTimeout(timeout);
-        image.onload = null;
-        image.onerror = null;
-        resolve(result);
-      };
-
-      const timeout = setTimeout(() => {
-        finish(false);
-      }, 8000);
-
-      image.onload = () => {
-        finish(
-          image.naturalWidth > 20 &&
-          image.naturalHeight > 30
-        );
-      };
-
-      image.onerror = () => finish(false);
-
-      image.src = url;
-    });
-  }
-
-  const verifiedCoverURLs = {
-    "9780394489711": "https://capitolhillbooks-dc.cdn.bibliopolis.com/pictures/47653.jpg?auto=webp&fit=bounds&height=1000&v=1775241532&width=768",
-    "9780143134442": "https://images.penguinrandomhouse.com/cover/9780143134442",
-    "9781032082370": "https://images.routledge.com/common/jackets/crclarge/978103208/9781032082370.jpg",
-    "9780292725812": "https://texas-press-us.imgix.net/covers/9780292725812.jpg?auto=format&w=298",
-    "9780819500663": "https://wesleyan-university-us.imgix.net/covers/9780819500663.jpg?auto=format&w=298",
-    "0872867692": "https://citylights.com/wp-content/uploads/2026/11/QHIg0Zih1H5sefKKpKnAFbmPGTfdzZcsize640.jpg",
-    "9781643622323": "https://ingramacademic.com/cdn/shop/files/CoreSourceHub_7bf895f4-0973-4b68-942e-057e92012b01.jpg?v=1788804046&width=416",
-    "9781636811284": "https://shop.themodern.org/cdn/shop/files/image-2023-12-28T134810.972_15.jpg?v=1705684627&width=416"
+  const bookCoverSources = {
+    "0867090030": ["https://covers.openlibrary.org/b/isbn/0867090030-L.jpg?default=false"],
+    "9780374180607": ["https://covers.openlibrary.org/b/isbn/9780374180607-L.jpg?default=false"],
+    "9781032082370": ["https://images.routledge.com/common/jackets/crclarge/978103208/9781032082370.jpg", "https://covers.openlibrary.org/b/isbn/9781032082370-L.jpg?default=false"],
+    "9780292725812": ["https://texas-press-us.imgix.net/covers/9780292725812.jpg?auto=format&w=298", "https://covers.openlibrary.org/b/isbn/9780292725812-L.jpg?default=false"],
+    "9780819572752": ["https://wesleyan-university-us.imgix.net/covers/9780819572752.jpg?auto=format&w=400", "https://covers.openlibrary.org/b/isbn/9780819572752-L.jpg?default=false"],
+    "9780819500663": ["https://wesleyan-university-us.imgix.net/covers/9780819500663.jpg?auto=format&w=298", "https://covers.openlibrary.org/b/isbn/9780819500663-L.jpg?default=false"],
+    "9781583670255": ["https://covers.openlibrary.org/b/isbn/9781583670255-L.jpg?default=false"],
+    "9780472061822": ["https://press.umich.edu/var/site/storage/images/university-of-michigan-press/books/m/manifestoes-of-surrealism/9780472061822_cover/5919058-1-eng-CA/9780472061822_cover1_rb_fullcover.jpg"],
+    "9780394489711": ["https://capitolhillbooks-dc.cdn.bibliopolis.com/pictures/47653.jpg?auto=webp&fit=bounds&height=1000&v=1775241532&width=768", "https://covers.openlibrary.org/b/isbn/9780394489711-L.jpg?default=false"],
+    "9781566891493": ["https://covers.openlibrary.org/b/isbn/9781566891493-L.jpg?default=false"],
+    "9780679732761": ["https://images.penguinrandomhouse.com/cover/9780679732761", "https://covers.openlibrary.org/b/isbn/9780679732761-L.jpg?default=false"],
+    "9780684824772": ["https://covers.openlibrary.org/b/isbn/9780684824772-L.jpg?default=false"],
+    "9780143134442": ["https://images.penguinrandomhouse.com/cover/9780143134442", "https://covers.openlibrary.org/b/isbn/9780143134442-L.jpg?default=false"],
+    "9781400033416": ["https://images.penguinrandomhouse.com/cover/9781400033416", "https://covers.openlibrary.org/b/isbn/9781400033416-L.jpg?default=false"],
+    "9780809000937": ["https://covers.openlibrary.org/b/isbn/9780809000937-L.jpg?default=false"],
+    "0872867692": ["https://citylights.com/wp-content/uploads/2026/11/QHIg0Zih1H5sefKKpKnAFbmPGTfdzZcsize640.jpg", "https://covers.openlibrary.org/b/isbn/0872867692-L.jpg?default=false"],
+    "9781643622323": ["https://ingramacademic.com/cdn/shop/files/CoreSourceHub_7bf895f4-0973-4b68-942e-057e92012b01.jpg?v=1788804046&width=416", "https://covers.openlibrary.org/b/isbn/9781643622323-L.jpg?default=false"],
+    "1642591300": ["https://covers.openlibrary.org/b/isbn/1642591300-L.jpg?default=false"],
+    "9781636811284": ["https://shop.themodern.org/cdn/shop/files/image-2023-12-28T134810.972_15.jpg?v=1705684627&width=416", "https://covers.openlibrary.org/b/isbn/9781636811284-L.jpg?default=false"]
   };
-
-  async function findBookCover(book) {
-
-    const verifiedCover = verifiedCoverURLs[book.isbn];
-
-    if (verifiedCover && await testImage(verifiedCover)) {
-      return verifiedCover;
-    }
-
-    // First source: Open Library ISBN.
-
-    const isbnCover =
-      "https://covers.openlibrary.org/b/isbn/" +
-      book.isbn +
-      "-L.jpg?default=false";
-
-    if (await testImage(isbnCover)) {
-      return isbnCover;
-    }
-
-    // Second source: Google Books ISBN lookup.
-
-    const googleISBN = await getJSON(
-      "https://www.googleapis.com/books/v1/volumes?q=" +
-      encodeURIComponent("isbn:" + book.isbn)
-    );
-
-    if (googleISBN && googleISBN.items) {
-
-      for (const item of googleISBN.items) {
-
-        const info = item.volumeInfo || {};
-
-        if (!matchesBook(
-          book,
-          info.title,
-          info.authors || []
-        )) continue;
-
-        const images = info.imageLinks || {};
-
-        const thumbnail =
-          images.thumbnail || images.smallThumbnail;
-
-        if (thumbnail) {
-          const url = thumbnail.replace(
-            /^http:/,
-            "https:"
-          );
-
-          if (await testImage(url)) return url;
-        }
-      }
-    }
-
-    // Third source: Open Library title and author search.
-
-    const openQuery = new URLSearchParams({
-      title: book.title.split(":")[0],
-      author: book.author.split(",")[0].split(" and ")[0],
-      fields: "title,author_name,cover_i",
-      limit: "10"
-    });
-
-    const openResults = await getJSON(
-      "https://openlibrary.org/search.json?" +
-      openQuery.toString()
-    );
-
-    if (openResults && openResults.docs) {
-
-      for (const result of openResults.docs) {
-
-        if (!result.cover_i) continue;
-
-        if (!matchesBook(
-          book,
-          result.title,
-          result.author_name || []
-        )) continue;
-
-        const url =
-          "https://covers.openlibrary.org/b/id/" +
-          result.cover_i +
-          "-L.jpg?default=false";
-
-        if (await testImage(url)) return url;
-      }
-    }
-
-    // Fourth source: Google Books title and author search.
-
-    const googleQuery =
-      'intitle:"' +
-      book.title.split(":")[0] +
-      '" inauthor:"' +
-      book.author.split(",")[0].split(" and ")[0] +
-      '"';
-
-    const googleResults = await getJSON(
-      "https://www.googleapis.com/books/v1/volumes?q=" +
-      encodeURIComponent(googleQuery) +
-      "&maxResults=10"
-    );
-
-    if (googleResults && googleResults.items) {
-
-      for (const item of googleResults.items) {
-
-        const info = item.volumeInfo || {};
-
-        if (!matchesBook(
-          book,
-          info.title,
-          info.authors || []
-        )) continue;
-
-        const images = info.imageLinks || {};
-
-        const thumbnail =
-          images.thumbnail || images.smallThumbnail;
-
-        if (thumbnail) {
-          const url = thumbnail.replace(
-            /^http:/,
-            "https:"
-          );
-
-          if (await testImage(url)) return url;
-        }
-      }
-    }
-
-    return null;
-  }
-
-  function resolveCover(book) {
-
-    if (!coverCache.has(book.isbn)) {
-      coverCache.set(
-        book.isbn,
-        findBookCover(book).catch(() => null)
-      );
-    }
-
-    return coverCache.get(book.isbn);
-  }
 
   function makeLabCover(item, kind) {
     const tile = element("div", "", "lab-cover");
@@ -1322,41 +1107,50 @@
   }
 
   function makeCover(book) {
-
     const cover = element("div", "", "book-cover");
-    const fallback = makeLabCover(book, "Lab cover");
+    const sources = bookCoverSources[book.isbn] || [
+      "https://covers.openlibrary.org/b/isbn/" +
+      encodeURIComponent(book.isbn) + "-L.jpg?default=false"
+    ];
+    const image = document.createElement("img");
+    image.alt = "Book cover: " + book.title;
+    image.decoding = "async";
+    image.style.visibility = "hidden";
+    cover.append(image);
 
-    cover.append(fallback);
+    let sourceIndex = 0;
+    let timeout;
+    let generation = 0;
 
-    resolveCover(book).then(url => {
-
-      if (!url) return;
-
-      const image = document.createElement("img");
-
-      image.alt = "Book cover: " + book.title;
-
-      image.addEventListener("load", () => {
-
-        if (image.naturalWidth > 20) {
-          fallback.hidden = true;
-        } else {
-          image.remove();
-        }
-
-      });
-
-      image.addEventListener("error", () => {
+    function loadNext() {
+      clearTimeout(timeout);
+      if (sourceIndex >= sources.length) {
+        generation++;
         image.remove();
-        fallback.hidden = false;
-      });
+        cover.append(makeLabCover(book, "Lab cover"));
+        return;
+      }
 
-      cover.append(image);
+      const attempt = ++generation;
+      image.onload = () => {
+        if (attempt !== generation) return;
+        if (image.naturalWidth <= 20 || image.naturalHeight <= 30) {
+          loadNext();
+          return;
+        }
+        clearTimeout(timeout);
+        image.style.visibility = "visible";
+      };
+      image.onerror = () => {
+        if (attempt === generation) loadNext();
+      };
+      timeout = setTimeout(() => {
+        if (attempt === generation) loadNext();
+      }, 15000);
+      image.src = sources[sourceIndex++];
+    }
 
-      image.src = url;
-
-    });
-
+    loadNext();
     return cover;
   }
 
