@@ -15,35 +15,29 @@
   gap: 12px;
   margin: 28px 0;
 }
-
 .library-navigation a {
   padding: 12px 16px;
   border: 1px solid #e4b96f;
   color: inherit;
   text-decoration: none;
 }
-
 .library-navigation a:hover {
   background: #e4b96f;
   color: #111;
 }
-
 .library-section {
   scroll-margin-top: 120px;
 }
-
 .library-controls {
   display: grid;
   grid-template-columns: repeat(2,minmax(0,1fr));
   gap: 16px;
   margin: 20px 0;
 }
-
 .library-controls label {
   display: block;
   margin-bottom: 8px;
 }
-
 .library-controls select {
   width: 100%;
   padding: 12px;
@@ -52,19 +46,16 @@
   border: 1px solid #e4b96f;
   font: inherit;
 }
-
 #books {
   display: grid;
   grid-template-columns: repeat(auto-fill,minmax(150px,1fr));
   gap: 28px;
   margin: 25px 0;
 }
-
 .library-book {
   min-width: 0;
   scroll-margin-top: 120px;
 }
-
 .book-button {
   display: block;
   width: 100%;
@@ -76,7 +67,6 @@
   text-align: left;
   cursor: pointer;
 }
-
 .book-cover {
   position: relative;
   display: flex;
@@ -89,7 +79,6 @@
   border: 1px solid #e4b96f;
   box-sizing: border-box;
 }
-
 .book-cover img {
   position: absolute;
   inset: 0;
@@ -98,7 +87,6 @@
   object-fit: contain;
   background: #25211b;
 }
-
 .cover-fallback {
   color: #e4b96f;
   padding: 15px;
@@ -106,34 +94,28 @@
   font-family: Georgia, serif;
   font-size: 1rem;
 }
-
 .book-button:hover .book-cover {
   box-shadow: 0 0 12px rgba(228,185,111,.35);
 }
-
 .library-book h3 {
   font-size: 1rem;
   line-height: 1.4;
   margin: 12px 0 5px;
 }
-
 .library-book p {
   font-size: .9rem;
   margin: 5px 0;
 }
-
 .book-button:focus-visible,
 .library-navigation a:focus-visible,
 .library-controls select:focus-visible {
   outline: 3px solid #e4b96f;
   outline-offset: 4px;
 }
-
 .library-book:target .book-cover {
   outline: 3px solid #e4b96f;
   outline-offset: 4px;
 }
-
 .lab-cover {
   display: flex;
   flex-direction: column;
@@ -150,40 +132,33 @@
   text-align: left;
   overflow-wrap: anywhere;
 }
-
 .lab-cover strong {
   font: 700 1rem/1.25 Georgia, serif;
 }
-
 .lab-cover small {
   color: #f3ce8b;
   font-size: .75rem;
   line-height: 1.3;
 }
-
 .lab-cover[hidden] {
   display: none;
 }
-
 .book-cover > .lab-cover {
   width: 100%;
   min-height: 100%;
   padding: .75rem;
   border: 0;
 }
-
 .resource-cover-link {
   display: inline-block;
   max-width: 100%;
   margin-bottom: .85rem;
   text-decoration: none;
 }
-
 .resource-cover-link:focus-visible {
   outline: 3px solid #e4b96f;
   outline-offset: 4px;
 }
-
 #details {
   width: min(750px,92%);
   max-height: 85vh;
@@ -194,53 +169,42 @@
   border: 1px solid #e4b96f;
   box-sizing: border-box;
 }
-
 #details::backdrop {
   background: rgba(0,0,0,.85);
 }
-
 #details a {
   color: #e4b96f;
 }
-
 .detail-layout {
   display: grid;
   grid-template-columns: 160px 1fr;
   gap: 24px;
   margin-top: 24px;
 }
-
 .detail-layout h2 {
   margin-top: 0;
 }
-
 #bookstore-grid,
 #entries {
   margin-top: 24px;
 }
-
 #close {
   cursor: pointer;
 }
-
 [hidden] {
   display: none !important;
 }
-
 @media(max-width:600px) {
   .library-controls {
     grid-template-columns: 1fr;
   }
-
   #books {
     grid-template-columns: repeat(2,minmax(0,1fr));
     gap: 18px;
   }
-
   .detail-layout {
     grid-template-columns: 1fr;
   }
-
   .detail-layout .book-cover {
     max-width: 180px;
   }
@@ -254,12 +218,10 @@
 
 <header>
   <nav aria-label="Main navigation">
-
     <a class="brand" href="index.html">
       <img src="monogram.png" alt="">
       <span>The Afrosurreal Lab</span>
     </a>
-
     <div class="navlinks">
       <a href="index.html">Home</a>
       <a href="about.html">About</a>
@@ -269,25 +231,20 @@
       <a href="library.html" aria-current="page">Library</a>
       <a href="atlas.html">Atlas</a>
     </div>
-
   </nav>
 </header>
 
 <main id="main">
 
   <div class="intro">
-
     <p class="eyebrow">Explore</p>
-
     <h1>The Library</h1>
-
     <p class="lead">
       An evolving collection of resources for readers,
       artists, scholars, students and curious minds
       seeking to deepen their understanding of
       Afrosurrealism.
     </p>
-
     <p>
       The Library brings together books, articles,
       essays, interviews, films, videos and other
@@ -295,25 +252,20 @@
       intellectual and creative traditions surrounding
       Afrosurrealism.
     </p>
-
     <p>
       This collection is not intended to be exhaustive.
       It will grow alongside the Lab's ongoing process
       of reading, research and discovery.
     </p>
-
   </div>
 
   <div class="callout">
-
     <h3>A Living Collection</h3>
-
     <p>
       Resources are selected in relation to Black lived
       experience, imagination, artistic expression
       and liberation.
     </p>
-
     <p>
       Their inclusion does not necessarily indicate that
       their creators identify as Afrosurrealists.
@@ -321,206 +273,133 @@
       while others offer theoretical perspectives,
       creative examples or opportunities for further inquiry.
     </p>
-
   </div>
 
-  <nav class="library-navigation"
-       aria-label="Library sections">
-
+  <nav class="library-navigation" aria-label="Library sections">
     <a href="#booksection">The Bookshelf</a>
-
-    <a href="#entrysection">
-      Reading, Viewing &amp; Listening
-    </a>
-
-    <a href="#bookstoresection">
-      Black-Owned Bookstore Directory
-    </a>
-
+    <a href="#entrysection">Reading, Viewing &amp; Listening</a>
+    <a href="#bookstoresection">Black-Owned Bookstore Directory</a>
     <a href="#works-cited">Works Cited</a>
-
   </nav>
 
   <section class="section">
-
     <h2>Explore the Collection</h2>
-
     <label for="search" class="label">
       Search titles, authors, creators and topics
     </label>
-
     <input class="search"
            id="search"
            type="search"
            placeholder="Search the Library..."
            autocomplete="off">
-
     <div class="library-controls">
-
       <div>
         <label for="category">Resource category</label>
-
         <select id="category">
           <option value="All">All categories</option>
         </select>
       </div>
-
     </div>
-
-    <p id="count"
-       class="muted"
-       aria-live="polite">
-    </p>
-
+    <p id="count" class="muted" aria-live="polite"></p>
   </section>
 
-  <section id="booksection"
-           class="section library-section">
-
+  <section id="booksection" class="section library-section">
     <p class="eyebrow">Literary resources</p>
-
     <h2>The Bookshelf</h2>
-
     <p class="muted">
       Select a book cover or title to read its synopsis,
       discover its relevance to the Lab's inquiry
       and explore where to obtain a copy.
     </p>
-
     <div class="books" id="books"></div>
-
     <p class="muted">
       Book covers represent available editions and may
       differ from the original publication.
       Cover images come from publishers, book distributors,
       Open Library and Google Books when available.
     </p>
-
   </section>
 
-  <section id="entrysection"
-           class="section library-section">
-
+  <section id="entrysection" class="section library-section">
     <p class="eyebrow">Beyond the bookshelf</p>
-
     <h2>Reading, Viewing &amp; Listening</h2>
-
     <p class="muted">
       Explore essays, articles, interviews, websites,
       videos and other educational resources.
     </p>
-
     <div class="grid" id="entries"></div>
-
   </section>
 
-  <section id="bookstoresection"
-           class="section library-section">
-
-    <p class="eyebrow">
-      Supporting Black literary communities
-    </p>
-
+  <section id="bookstoresection" class="section library-section">
+    <p class="eyebrow">Supporting Black literary communities</p>
     <h2>Black-Owned Bookstore Directory</h2>
-
     <h3>Support Black-Owned Booksellers</h3>
-
     <p>
       The Afrosurreal Lab prioritizes Black-owned
       independent booksellers when providing
       book purchasing information.
     </p>
-
     <p>
       Supporting these businesses contributes to the
       preservation and circulation of Black literature,
       intellectual traditions and creative expression.
     </p>
-
     <p>
       Black-owned bookstores are more than places to
       purchase books. They are spaces for intellectual
       discovery, cultural preservation, community
       building and collective imagination.
     </p>
-
     <div class="callout">
-
       <h3>A Growing Directory</h3>
-
       <p>
         This directory brings together physical
         bookstores, mobile booksellers and online
         businesses throughout the United States.
       </p>
-
       <p>
         Please consult each bookstore directly for
         current locations, operating status, business
         hours and purchasing information.
       </p>
-
     </div>
-
-    <label for="store-search" class="label">
-      Search bookstores
-    </label>
-
+    <label for="store-search" class="label">Search bookstores</label>
     <input class="search"
            id="store-search"
            type="search"
            placeholder="Search by bookstore, city or state..."
            autocomplete="off">
-
     <div class="library-controls">
-
       <div>
         <label for="store-state">State</label>
-
         <select id="store-state">
           <option value="All">All states</option>
         </select>
       </div>
-
       <div>
         <label for="store-type">Bookstore type</label>
-
         <select id="store-type">
           <option value="All">All bookstores</option>
           <option value="Physical">Physical bookstores</option>
           <option value="Mobile">Online and mobile</option>
         </select>
       </div>
-
     </div>
-
-    <button type="button"
-            class="btn secondary"
-            id="store-reset">
+    <button type="button" class="btn secondary" id="store-reset">
       Clear filters
     </button>
-
-    <p id="store-count"
-       class="muted"
-       aria-live="polite">
-    </p>
-
+    <p id="store-count" class="muted" aria-live="polite"></p>
     <div class="grid" id="bookstore-grid"></div>
-
     <p class="muted">
       Book availability may change. Readers are
       encouraged to contact an independent bookseller
       or consult their local library.
     </p>
-
   </section>
 
   <section class="section">
-
     <h2>Discover More Black-Owned Bookstores</h2>
-
     <div class="grid">
-
       <article class="card gold">
         <h3>National Association of Black Bookstores</h3>
         <p>
@@ -528,12 +407,10 @@
           and the communities they serve.
         </p>
         <a href="https://www.nab2.org/"
-           target="_blank"
-           rel="noopener noreferrer">
+           target="_blank" rel="noopener noreferrer">
           Explore the organization
         </a>
       </article>
-
       <article class="card rust">
         <h3>African American Literature Book Club</h3>
         <p>
@@ -541,12 +418,10 @@
           literature and independent booksellers.
         </p>
         <a href="https://aalbc.com/bookstores/"
-           target="_blank"
-           rel="noopener noreferrer">
+           target="_blank" rel="noopener noreferrer">
           Explore the bookstore directory
         </a>
       </article>
-
       <article class="card teal">
         <h3>Black Bookstore Coalition</h3>
         <p>
@@ -554,26 +429,15 @@
           and independent literary communities.
         </p>
         <a href="https://www.blackbookstorecoalition.com/"
-           target="_blank"
-           rel="noopener noreferrer">
+           target="_blank" rel="noopener noreferrer">
           Explore the coalition
         </a>
       </article>
-
     </div>
-
     <div class="buttons">
-
-      <a class="btn" href="atlas.html">
-        Explore the Atlas
-      </a>
-
-      <a class="btn secondary" href="#main">
-        Return to the Top
-      </a>
-
+      <a class="btn" href="atlas.html">Explore the Atlas</a>
+      <a class="btn secondary" href="#main">Return to the Top</a>
     </div>
-
   </section>
 
   <section id="works-cited" class="section library-section">
@@ -581,50 +445,76 @@
     <p>Sources for the historical and critical discussions on Home, Foundations, and Essays. The Bookshelf above also includes books for further reading.</p>
     <ul>
       <li>Achebe, Chinua. <a href="#book-9780385474542"><cite>Things Fall Apart</cite></a>. Anchor Books, 1994. Originally published in 1958.</li>
+
       <li>Akan artist. <a href="https://www.metmuseum.org/art/collection/search/317688"><cite>Sankofa Bird Gold Weight</cite></a>. 18th–19th century. Metropolitan Museum of Art.</li>
+
       <li>Akan artist. <a href="https://africa.si.edu/collection/object/nmafa_75-3-159"><cite>Weight</cite></a>. National Museum of African Art, Smithsonian Institution. Object no. 75-3-159.</li>
+
       <li>Baldwin, James. <a href="https://www.theparisreview.org/interviews/2994/the-art-of-fiction-no-78-james-baldwin">“The Art of Fiction No. 78.”</a> <cite>The Paris Review</cite>, no. 91, spring 1984.</li>
+
       <li>Baraka, Amiri. <a href="https://www.jstor.org/stable/2904491">“Henry Dumas: Afro-Surreal Expressionist.”</a> <cite>Black American Literature Forum</cite>, vol. 22, no. 2, 1988, pp. 164–166.</li>
+
       <li>Barker, W. H., and Cecilia Sinclair, collectors. <a href="https://www.gutenberg.org/files/66923/66923-h/66923-h.htm#ch2">“How Wisdom Became the Property of the Human Race.”</a> <a href="#book-west-african-folk-tales-1917"><cite>West African Folk-Tales</cite></a>, George G. Harrap &amp; Company, 1917, pp. 33–34.</li>
+
       <li>Berthoff, Ann E. “Learning the Uses of Chaos.” <a href="#book-0867090030"><cite>The Making of Meaning: Metaphors, Models, and Maxims for Writing Teachers</cite></a>, Boynton/Cook Publishers, 1981, pp. 68–72. <a href="https://openlibrary.org/books/OL4264078M/The_making_of_meaning">Catalog and borrowing options</a>.</li>
+
       <li><a href="https://nmaahc.si.edu/explore/stories/black-foodways-and-cuisine">“Black Foodways and Cuisine.”</a> National Museum of African American History and Culture, Smithsonian Institution.</li>
+
       <li>Breton, André. <a href="#book-9780472061822"><cite>Manifestoes of Surrealism</cite></a>. Translated by Richard Seaver and Helen R. Lane, University of Michigan Press, 1969.</li>
+
       <li>Césaire, Aimé. <a href="https://www.weslpress.org/9780819500663/the-original-1939-notebook-of-a-return-to-the-native-land/"><cite>The Original 1939 Notebook of a Return to the Native Land</cite>.</a> Wesleyan University Press.</li>
+
       <li>Césaire, Aimé. <a href="https://politicaleducation.org/wp-content/uploads/2018/07/Interview-with-Aime-Cesaire.pdf">“An Interview with Aimé Césaire.”</a> Interview by René Depestre. <cite>Discourse on Colonialism</cite>, translated by Joan Pinkham, Monthly Review Press, 2000, pp. 79–94.</li>
+
       <li>Césaire, Suzanne. “Surrealism and Us.” <cite>Tropiques</cite>, 1943. See <a href="https://dpul.princeton.edu/surrealism-at-one-hundred/feature/tropiques">Princeton’s <cite>Tropiques</cite> archive</a> and <a href="https://www.weslpress.org/9780819572752/the-great-camouflage/"><cite>The Great Camouflage</cite>, Wesleyan University Press</a>.</li>
+
       <li>Chesnutt, Charles W. <a href="https://chesnuttarchive.org/item/ccda.works00117#ccda.works00117.story2">“Po’ Sandy.”</a> <a href="https://chesnuttarchive.org/item/ccda.works00117"><cite>The Conjure Woman</cite></a>, Houghton Mifflin, 1899. Charles W. Chesnutt Archive.</li>
+
       <li>Dumas, Henry. <a href="https://openlibrary.org/books/OL5044256M"><cite>Ark of Bones and Other Stories</cite>.</a> Edited by Eugene B. Redmond, Random House, 1974.</li>
+
       <li>Joans, Ted. “Black Flower.” 1968. <a href="#book-ted-joans-jazz-is-my-religion-2024"><cite>Ted Joans: Jazz Is My Religion</cite></a>, Zürcher Gallery, 2024, p. 7. <a href="https://static1.squarespace.com/static/5db4974f6420426c488ba9ff/t/66abfde821bb0f5217af585e/1722547690836/Ted%2BJoans%2BJazz%2BIs%2BMy%2BReligion%2BDigital%2BVersion.pdf">Exhibition catalogue</a>.</li>
+
       <li>ǂkasin. <a href="https://digitalbleeklloyd.uct.ac.za/metadata/stories/Lucy_Lloyd__xam_notebooks/story_332/index.html">“Story of the Moon and the Hare and How the Moon Punished the Hare.”</a> Recorded by Lucy Lloyd, 4 Nov. 1873. <cite>The Digital Bleek &amp; Lloyd</cite>.</li>
+
       <li>Lam, Wifredo. <a href="https://www.moma.org/momaorg/shared/flattened_pages/moma_learning/wifredo-lam-the-jungle-1943/"><cite>The Jungle</cite>.</a> 1943. The Museum of Modern Art.</li>
+
       <li>Lorde, Audre. <a href="https://orsl.stanford.edu/sites/g/files/sbiybj15891/files/media/file/poetry-is-not-a-luxury-audre-lorde.pdf">“Poetry Is Not a Luxury.”</a> <a href="https://www.penguinrandomhouse.com/books/608235/sister-outsider-by-audre-lorde/"><cite>Sister Outsider</cite>.</a></li>
+
       <li>Maloney, Wendi. <a href="https://blogs.loc.gov/loc/2021/01/citizen-dj-noah-webster-and-the-value-of-copyright/">“Citizen DJ, Noah Webster and the Value of Copyright.”</a> Library of Congress, 4 Jan. 2021.</li>
+
       <li>The Metropolitan Museum of Art. <a href="https://www.metmuseum.org/exhibitions/the-harlem-renaissance-and-transatlantic-modernism">“The Harlem Renaissance and Transatlantic Modernism.”</a></li>
+
       <li>The Metropolitan Museum of Art. <a href="https://www.metmuseum.org/exhibitions/surrealism-beyond-borders">“Surrealism Beyond Borders.”</a></li>
+
       <li>The Metropolitan Museum of Art. <a href="https://www.metmuseum.org/essays/surrealism">“Surrealism.”</a> <cite>Heilbrunn Timeline of Art History</cite>.</li>
+
       <li>The Metropolitan Museum of Art. <a href="https://www.metmuseum.org/research-centers/leonard-a-lauder-research-center/research-resources/modern-art-index-project/tropiques">“Tropiques.”</a> <cite>Modern Art Index Project</cite>.</li>
+
       <li>Miller, D. Scot. <a href="https://www.foundsf.org/Afrosurreal_Manifesto">“Afrosurreal Manifesto.”</a> <cite>San Francisco Bay Guardian</cite>, 2009. <a href="https://openspace.sfmoma.org/2016/11/the-afrosurreal-manifesto-a-living-document/">Open Space reprint (“The Afrosurreal Manifesto: A Living Document”)</a>, 2016. <a href="https://www.jstor.org/stable/10.2979/blackcamera.5.1.113"><cite>Black Camera</cite> reprint</a>, vol. 5, no. 1, fall 2013, pp. 113–117 (institutional access may be required).</li>
+
       <li>Miller, D. Scot. <a href="https://brooklynrail.org/2024/10/criticspage/afrosurrealism-is-dead-and-it-s-about-damn-time/">“Afrosurrealism Is Dead (And it’s about damn time).”</a> <cite>The Brooklyn Rail</cite>, 2024.</li>
+
       <li>Miller, D. Scot. <a href="https://openspace.sfmoma.org/2017/05/the-electrical-scent-of-damas-negritude-the-harlem-renaissance-and-the-afrosurreal/">“The Electrical Scent of Damas: Negritude, The Harlem Renaissance, and The Afrosurreal.”</a> <cite>Open Space</cite>, 2017.</li>
+
       <li>Miller, D. Scot. <a href="https://dscotmiller.substack.com/p/silent-interview-with-a-scholar-in">“Silent Interview with a Scholar in France.”</a> 2024.</li>
+
       <li>Neal, Larry. <a href="https://www.jstor.org/stable/1144378">“The Black Arts Movement.”</a> <cite>The Drama Review</cite>, vol. 12, no. 4, 1968.</li>
+
       <li>Paley, Grace. “The Value of Not Understanding Everything.” <a href="#book-9780374180607"><cite>Just As I Thought</cite></a>, Farrar, Straus and Giroux, 1998, pp. 185–89. <a href="https://us.macmillan.com/books/9780374525859/justasithought/">Publisher’s book page</a>.</li>
+
       <li>Schomburg Center for Research in Black Culture. <a href="https://archives.nypl.org/scm/21176">“Umbra Poets Workshop Collection.”</a> <cite>The New York Public Library Archives</cite>.</li>
+
       <li>Smithsonian Folkways. <a href="https://folkways.si.edu/say-loud-african-american-spoken-word/struggle-protest/article/smithsonian">“Say It Loud: African American Spoken Word.”</a></li>
+
       <li>Thomas, Lorenzo. <a href="https://www.poetryproject.org/publications/the-recluse/issue-12/kindred-origins-of-the-black-avant-garde">“Kindred: Origins of the Black Avant-Garde.”</a> <cite>The Recluse</cite>, no. 12.</li>
     </ul>
   </section>
 
   <dialog id="details" aria-labelledby="detailtitle">
-
-    <button class="btn secondary"
-            type="button"
-            id="close">
+    <button class="btn secondary" type="button" id="close">
       Close
     </button>
-
     <div id="detailbody"></div>
-
   </dialog>
 
   <noscript>
@@ -637,1307 +527,1197 @@
 </main>
 
 <footer>
-
   <div class="inner">
-
     <p>
       <img src="monogram.png" alt="">
       Founded and curated by Victor Lee Walker
     </p>
-
-    <p>
-      © 2026 The Afrosurreal Lab · Independent project
-    </p>
-
+    <p>© 2026 The Afrosurreal Lab · Independent project</p>
   </div>
-
 </footer>
 
 <script>
-
 (() => {
 
-  const books = [
+const books = [
 
-    {
-      title: "The Conjure Woman",
-      author: "Charles W. Chesnutt",
-      year: "1899",
-      category: "Fiction",
-      relationship: "Cited in Lab Essays",
-      isbn: "chesnutt-conjure-woman",
-      synopsis: "A collection of conjure tales, including “Po’ Sandy,” in which African American folklore illuminates the realities of enslavement and its aftermath.",
-      relevance: "Cited in “Caribbean Surrealism and the Power of Black Imagination.” The tales reveal how imaginative transformations can communicate historical and social realities.",
-      readUrl: "https://www.gutenberg.org/ebooks/11666"
-    },
+  {
+    title: "Things Fall Apart",
+    author: "Chinua Achebe",
+    sortAuthor: "Achebe, Chinua",
+    year: "1958 · 1994 Anchor edition",
+    category: "Fiction",
+    relationship: "Cited in Lab Essays",
+    isbn: "9780385474542",
+    synopsis: "A novel about Okonkwo and an Igbo community confronting social change and colonial intrusion. It incorporates proverbs, oral histories and folktales.",
+    relevance: "Cited in “The Liberated Imagination” for Ekwefi’s folktale about the tortoise and the birds (pp. 96–99 in the Anchor edition).",
+    readUrl: "https://www.penguinrandomhouse.com/books/565351/things-fall-apart-by-chinua-achebe/9780385474542/",
+    readLabel: "Publisher’s edition"
+  },
 
-    {
-      title: "West African Folk-Tales",
-      author: "W. H. Barker and Cecilia Sinclair, collectors",
-      year: "1917",
-      category: "Fiction",
-      relationship: "Cited in Lab Essays",
-      isbn: "west-african-folk-tales-1917",
-      synopsis: "A historical collection of West African oral narratives, including Anansi tales and “How Wisdom Became the Property of the Human Race.”",
-      relevance: "Cited in “The Liberated Imagination: The Appeal of European Surrealism to Black Writers” as evidence of African imaginative traditions preceding the formal European Surrealist movement.",
-      readUrl: "https://www.gutenberg.org/ebooks/66923"
-    },
+  {
+    title: "West African Folk-Tales",
+    author: "W. H. Barker and Cecilia Sinclair, collectors",
+    sortAuthor: "Barker, W. H.",
+    year: "1917",
+    category: "Fiction",
+    relationship: "Cited in Lab Essays",
+    isbn: "west-african-folk-tales-1917",
+    synopsis: "A historical collection of West African oral narratives, including Anansi tales and “How Wisdom Became the Property of the Human Race.”",
+    relevance: "Cited in “The Liberated Imagination: The Appeal of European Surrealism to Black Writers” as evidence of African imaginative traditions preceding the formal European Surrealist movement.",
+    readUrl: "https://www.gutenberg.org/ebooks/66923"
+  },
 
-    {
-      title: "Things Fall Apart",
-      author: "Chinua Achebe",
-      year: "1958 · 1994 Anchor edition",
-      category: "Fiction",
-      relationship: "Cited in Lab Essays",
-      isbn: "9780385474542",
-      synopsis: "A novel about Okonkwo and an Igbo community confronting social change and colonial intrusion. It incorporates proverbs, oral histories and folktales.",
-      relevance: "Cited in “The Liberated Imagination” for Ekwefi’s folktale about the tortoise and the birds (pp. 96–99 in the Anchor edition).",
-      readUrl: "https://www.penguinrandomhouse.com/books/565351/things-fall-apart-by-chinua-achebe/9780385474542/",
-      readLabel: "Publisher’s edition"
-    },
+  {
+    title: "The Making of Meaning: Metaphors, Models, and Maxims for Writing Teachers",
+    author: "Ann E. Berthoff",
+    sortAuthor: "Berthoff, Ann E.",
+    year: "1981",
+    category: "Theory & Criticism",
+    relationship: "Cited in Lab Essays",
+    isbn: "0867090030",
+    synopsis: "A collection on writing and the making of meaning. Includes “Learning the Uses of Chaos.”",
+    relevance: "Cited in “Reshaping the Future-Past Through Collective Imagination” (pp. 68–72)."
+  },
 
-    {
-      title: "Ted Joans: Jazz Is My Religion",
-      author: "Zürcher Gallery, exhibition catalogue",
-      year: "2024",
-      category: "Visual Art",
-      relationship: "Cited in Lab Essays",
-      isbn: "ted-joans-jazz-is-my-religion-2024",
-      synopsis: "An exhibition catalogue bringing together work by the poet and artist Ted Joans, including his visual art, poetry and statements about Surrealism.",
-      relevance: "Cited in “The Liberated Imagination” for Joans’s 1968 text “Black Flower” (p. 7), in which he relates Surrealism to his experience of jazz.",
-      readUrl: "https://static1.squarespace.com/static/5db4974f6420426c488ba9ff/t/66abfde821bb0f5217af585e/1722547690836/Ted%2BJoans%2BJazz%2BIs%2BMy%2BReligion%2BDigital%2BVersion.pdf"
-    },
+  {
+    title: "Manifestoes of Surrealism",
+    author: "André Breton",
+    sortAuthor: "Breton, André",
+    year: "1969 English edition",
+    category: "Theory & Criticism",
+    relationship: "Comparative historical context",
+    isbn: "9780472061822",
+    synopsis: "A collection of Breton's foundational writings on Surrealism, including his manifestos of 1924 and 1930.",
+    relevance: "Provides a comparative framework for distinguishing European Surrealism from Black and Caribbean surrealist traditions and the later Afrosurreal Arts Movement."
+  },
 
-    {
-      title: "The Making of Meaning: Metaphors, Models, and Maxims for Writing Teachers",
-      author: "Ann E. Berthoff",
-      year: "1981",
-      category: "Theory & Criticism",
-      relationship: "Cited in Lab Essays",
-      isbn: "0867090030",
-      synopsis: "A collection on writing and the making of meaning. Includes “Learning the Uses of Chaos.”",
-      relevance: "Cited in “Reshaping the Future-Past Through Collective Imagination” (pp. 68–72)."
-    },
+  {
+    title: "Discourse on Colonialism",
+    author: "Aimé Césaire",
+    sortAuthor: "Césaire, Aimé",
+    year: "1950",
+    category: "Theory & Criticism",
+    relationship: "Intellectual and political context",
+    isbn: "9781583670255",
+    synopsis: "A critique of European colonialism and the relationship between imperial violence, racial domination and claims of civilization.",
+    relevance: "Provides political and philosophical context for understanding liberation, colonial power and Black artistic traditions."
+  },
 
-    {
-      title: "Just As I Thought",
-      author: "Grace Paley",
-      year: "1998",
-      category: "Essays",
-      relationship: "Cited in Lab Essays",
-      isbn: "9780374180607",
-      synopsis: "Collected nonfiction, including “The Value of Not Understanding Everything.”",
-      relevance: "Cited in “Reshaping the Future-Past Through Collective Imagination” (pp. 185–89)."
-    },
+  {
+    title: "Notebook of a Return to the Native Land",
+    author: "Aimé Césaire",
+    sortAuthor: "Césaire, Aimé",
+    year: "1939",
+    category: "Poetry",
+    relationship: "Historical antecedent",
+    isbn: "9780819500663",
+    synopsis: "An extended poem confronting colonial violence, racial identity, displacement and the reclamation of Black consciousness.",
+    relevance: "Demonstrates how unexpected images, linguistic experimentation and poetic imagination can expose and challenge imposed realities."
+  },
 
-    {
-      title: "AfroSurrealism: The African Diaspora's Surrealist Fiction",
-      author: "Rochelle Spencer",
-      year: "2020",
-      category: "Theory & Criticism",
-      relationship: "Direct scholarly study",
-      isbn: "9781032082370",
-      synopsis: "A scholarly examination of surrealist fiction by writers of the African diaspora, exploring myth, history, science, technology and imagination.",
-      relevance: "Provides a book-length critical framework for studying AfroSurreal fiction alongside D. Scot Miller's artistic manifesto."
-    },
+  {
+    title: "The Great Camouflage: Writings of Dissent",
+    author: "Suzanne Césaire",
+    sortAuthor: "Césaire, Suzanne",
+    year: "2012 collection",
+    category: "Theory & Criticism",
+    relationship: "Caribbean surrealist antecedent",
+    isbn: "9780819572752",
+    synopsis: "Essays originally published in the Martinican journal Tropiques between 1941 and 1945, examining colonialism, cultural identity, imagination and Surrealism.",
+    relevance: "Offers an essential Caribbean perspective on surrealist thought as a means of confronting colonial realities and pursuing freedom."
+  },
 
-    {
-      title: "Black, Brown, & Beige: Surrealist Writings from Africa and the Diaspora",
-      author: "Franklin Rosemont and Robin D. G. Kelley, editors",
-      year: "2009",
-      category: "Theory & Criticism",
-      relationship: "Historical and intellectual context",
-      isbn: "9780292725812",
-      synopsis: "An anthology of surrealist poetry, essays, manifestos and other writings by artists and intellectuals from Africa and the African diaspora.",
-      relevance: "Challenges Eurocentric accounts of Surrealism and provides historical context for Black imagination, artistic experimentation and liberation."
-    },
+  {
+    title: "The Conjure Woman",
+    author: "Charles W. Chesnutt",
+    sortAuthor: "Chesnutt, Charles W.",
+    year: "1899",
+    category: "Fiction",
+    relationship: "Cited in Lab Essays",
+    isbn: "chesnutt-conjure-woman",
+    synopsis: "A collection of conjure tales, including “Po’ Sandy,” in which African American folklore illuminates the realities of enslavement and its aftermath.",
+    relevance: "Cited in “Caribbean Surrealism and the Power of Black Imagination.” The tales reveal how imaginative transformations can communicate historical and social realities.",
+    readUrl: "https://www.gutenberg.org/ebooks/11666"
+  },
 
-    {
-      title: "The Great Camouflage: Writings of Dissent",
-      author: "Suzanne Césaire",
-      year: "2012 collection",
-      category: "Theory & Criticism",
-      relationship: "Caribbean surrealist antecedent",
-      isbn: "9780819572752",
-      synopsis: "Essays originally published in the Martinican journal Tropiques between 1941 and 1945, examining colonialism, cultural identity, imagination and Surrealism.",
-      relevance: "Offers an essential Caribbean perspective on surrealist thought as a means of confronting colonial realities and pursuing freedom."
-    },
+  {
+    title: "Firespitter: The Collected Poems of Jayne Cortez",
+    author: "Jayne Cortez",
+    sortAuthor: "Cortez, Jayne",
+    year: "2025 collection",
+    category: "Poetry",
+    relationship: "Surrealism and Black poetic traditions",
+    isbn: "9781643622323",
+    synopsis: "Poetry connecting jazz, performance, political resistance, feminism and experimental imagery.",
+    relevance: "Cortez's interdisciplinary artistic practice demonstrates the creative possibilities of bringing poetic imagination, music and liberation into conversation."
+  },
 
-    {
-      title: "Notebook of a Return to the Native Land",
-      author: "Aimé Césaire",
-      year: "1939",
-      category: "Poetry",
-      relationship: "Historical antecedent",
-      isbn: "9780819500663",
-      synopsis: "An extended poem confronting colonial violence, racial identity, displacement and the reclamation of Black consciousness.",
-      relevance: "Demonstrates how unexpected images, linguistic experimentation and poetic imagination can expose and challenge imposed realities."
-    },
+  {
+    title: "Ark of Bones and Other Stories",
+    author: "Henry Dumas",
+    sortAuthor: "Dumas, Henry",
+    year: "1974 edition",
+    category: "Fiction",
+    relationship: "Historical antecedent",
+    isbn: "9780394489711",
+    synopsis: "Short fiction selected and edited by Eugene B. Redmond. Everyday Black life meets myth, ritual and the supernatural.",
+    relevance: "Amiri Baraka’s introduction to this collection is a source for his formulation of Afro-Surreal Expressionism."
+  },
 
-    {
-      title: "Discourse on Colonialism",
-      author: "Aimé Césaire",
-      year: "1950",
-      category: "Theory & Criticism",
-      relationship: "Intellectual and political context",
-      isbn: "9781583670255",
-      synopsis: "A critique of European colonialism and the relationship between imperial violence, racial domination and claims of civilization.",
-      relevance: "Provides political and philosophical context for understanding liberation, colonial power and Black artistic traditions."
-    },
+  {
+    title: "Echo Tree: The Collected Short Fiction of Henry Dumas",
+    author: "Henry Dumas",
+    sortAuthor: "Dumas, Henry",
+    year: "2003 collection",
+    category: "Fiction",
+    relationship: "Historical antecedent",
+    isbn: "9781566891493",
+    synopsis: "Short fiction bringing together African diasporic spirituality, ancestral memory, myth, racial violence and extraordinary experiences within everyday life.",
+    relevance: "Dumas's writing is central to Amiri Baraka's formulation of Afro-Surreal Expressionism and an important historical reference for Afrosurrealism."
+  },
 
-    {
-      title: "Manifestoes of Surrealism",
-      author: "André Breton",
-      year: "1969 English edition",
-      category: "Theory & Criticism",
-      relationship: "Comparative historical context",
-      isbn: "9780472061822",
-      synopsis: "A collection of Breton's foundational writings on Surrealism, including his manifestos of 1924 and 1930.",
-      relevance: "Provides a comparative framework for distinguishing European Surrealism from Black and Caribbean surrealist traditions and the later Afrosurreal Arts Movement."
-    },
+  {
+    title: "Invisible Man",
+    author: "Ralph Ellison",
+    sortAuthor: "Ellison, Ralph",
+    year: "1952",
+    category: "Fiction",
+    isbn: "9780679732761",
+    synopsis: "A novel following an unnamed Black narrator whose experiences expose contradictions of racial identity, ideology and American society.",
+    relevance: "Miller engages Ellison's reflections on the surreal dimensions of literary creation and the unstable relationship between social identity and lived reality."
+  },
 
-    {
-      title: "Ark of Bones and Other Stories",
-      author: "Henry Dumas",
-      year: "1974 edition",
-      category: "Fiction",
-      relationship: "Historical antecedent",
-      isbn: "9780394489711",
-      synopsis: "Short fiction selected and edited by Eugene B. Redmond. Everyday Black life meets myth, ritual and the supernatural.",
-      relevance: "Amiri Baraka’s introduction to this collection is a source for his formulation of Afro-Surreal Expressionism."
-    },
+  {
+    title: "Too Much Midnight",
+    author: "Krista Franklin",
+    sortAuthor: "Franklin, Krista",
+    year: "2020",
+    category: "Poetry",
+    relationship: "Contemporary creative connection",
+    isbn: "1642591300",
+    synopsis: "Poetry engaging Black cultural memory, popular culture and the histories of the African diaspora.",
+    relevance: "Offers a contemporary example of poetic experimentation, visual imagination and the creative reconfiguration of cultural materials."
+  },
 
-    {
-      title: "Echo Tree: The Collected Short Fiction of Henry Dumas",
-      author: "Henry Dumas",
-      year: "2003 collection",
-      category: "Fiction",
-      relationship: "Historical antecedent",
-      isbn: "9781566891493",
-      synopsis: "Short fiction bringing together African diasporic spirituality, ancestral memory, myth, racial violence and extraordinary experiences within everyday life.",
-      relevance: "Dumas's writing is central to Amiri Baraka's formulation of Afro-Surreal Expressionism and an important historical reference for Afrosurrealism."
-    },
+  {
+    title: "Black Pow-Wow",
+    author: "Ted Joans",
+    sortAuthor: "Joans, Ted",
+    year: "1969",
+    category: "Poetry",
+    relationship: "Black surrealist poetry",
+    isbn: "9780809000937",
+    synopsis: "Poetry bringing together improvisation, Black identity, jazz and surrealist experimentation.",
+    relevance: "Provides a significant example of the intersections between jazz, Black poetic expression, political consciousness and Surrealism."
+  },
 
-    {
-      title: "Invisible Man",
-      author: "Ralph Ellison",
-      year: "1952",
-      category: "Fiction",
-      isbn: "9780679732761",
-      synopsis: "A novel following an unnamed Black narrator whose experiences expose contradictions of racial identity, ideology and American society.",
-      relevance: "Miller engages Ellison's reflections on the surreal dimensions of literary creation and the unstable relationship between social identity and lived reality."
-    },
+  {
+    title: "Ted Joans: Jazz Is My Religion",
+    author: "Zürcher Gallery, exhibition catalogue",
+    sortAuthor: "Joans, Ted",
+    year: "2024",
+    category: "Visual Art",
+    relationship: "Cited in Lab Essays",
+    isbn: "ted-joans-jazz-is-my-religion-2024",
+    synopsis: "An exhibition catalogue bringing together work by the poet and artist Ted Joans, including his visual art, poetry and statements about Surrealism.",
+    relevance: "Cited in “The Liberated Imagination” for Joans’s 1968 text “Black Flower” (p. 7), in which he relates Surrealism to his experience of jazz.",
+    readUrl: "https://static1.squarespace.com/static/5db4974f6420426c488ba9ff/t/66abfde821bb0f5217af585e/1722547690836/Ted%2BJoans%2BJazz%2BIs%2BMy%2BReligion%2BDigital%2BVersion.pdf"
+  },
 
-    {
-      title: "Mumbo Jumbo",
-      author: "Ishmael Reed",
-      year: "1972",
-      category: "Fiction",
-      relationship: "Interpretive connection",
-      isbn: "9780684824772",
-      synopsis: "An experimental satirical novel combining mythology, African diasporic spirituality, conspiracy, history and the cultural energies of the Harlem Renaissance.",
-      relevance: "Offers opportunities to examine nonlinear time, mythmaking, fragmented narrative and resistance to dominant historical accounts."
-    },
+  {
+    title: "Collected Poems of Bob Kaufman",
+    author: "Bob Kaufman",
+    sortAuthor: "Kaufman, Bob",
+    year: "2019 collection",
+    category: "Poetry",
+    relationship: "Black surrealist poetry",
+    isbn: "0872867692",
+    synopsis: "Poetry exploring jazz, dreams, perception, racial injustice and experimental language.",
+    relevance: "Kaufman's improvisational poetics and extraordinary associations offer important material for studying Black poetic imagination and Surrealism."
+  },
 
-    {
-      title: "Sister Outsider: Essays and Speeches",
-      author: "Audre Lorde",
-      year: "1984",
-      category: "Theory & Criticism",
-      relationship: "Intellectual context",
-      isbn: "9780143134442",
-      synopsis: "Essays and speeches on poetry, power, silence and difference, including “Poetry Is Not a Luxury.”",
-      relevance: "Lorde’s account of poetry as a means of discovering what we know and feel helps frame the Lab’s inquiry into imagination and liberation."
-    },
+  {
+    title: "Sister Outsider: Essays and Speeches",
+    author: "Audre Lorde",
+    sortAuthor: "Lorde, Audre",
+    year: "1984",
+    category: "Theory & Criticism",
+    relationship: "Intellectual context",
+    isbn: "9780143134442",
+    synopsis: "Essays and speeches on poetry, power, silence and difference, including “Poetry Is Not a Luxury.”",
+    relevance: "Lorde’s account of poetry as a means of discovering what we know and feel helps frame the Lab’s inquiry into imagination and liberation."
+  },
 
-    {
-      title: "Beloved",
-      author: "Toni Morrison",
-      year: "1987",
-      category: "Fiction",
-      relationship: "Interpretive connection",
-      isbn: "9781400033416",
-      synopsis: "A novel exploring enslavement, motherhood, trauma and historical memory through the haunting experiences of a formerly enslaved woman.",
-      relevance: "Invites inquiry into ancestral memory, historical violence and the ways the past continues to inhabit the present."
-    },
+  {
+    title: "Beloved",
+    author: "Toni Morrison",
+    sortAuthor: "Morrison, Toni",
+    year: "1987",
+    category: "Fiction",
+    relationship: "Interpretive connection",
+    isbn: "9781400033416",
+    synopsis: "A novel exploring enslavement, motherhood, trauma and historical memory through the haunting experiences of a formerly enslaved woman.",
+    relevance: "Invites inquiry into ancestral memory, historical violence and the ways the past continues to inhabit the present."
+  },
 
-    {
-      title: "Black Pow-Wow",
-      author: "Ted Joans",
-      year: "1969",
-      category: "Poetry",
-      relationship: "Black surrealist poetry",
-      isbn: "9780809000937",
-      synopsis: "Poetry bringing together improvisation, Black identity, jazz and surrealist experimentation.",
-      relevance: "Provides a significant example of the intersections between jazz, Black poetic expression, political consciousness and Surrealism."
-    },
+  {
+    title: "Surrealism and Us: Caribbean and African Diasporic Artists since 1940",
+    author: "María Elena Ortiz, editor",
+    sortAuthor: "Ortiz, María Elena",
+    year: "2024",
+    category: "Visual Art",
+    relationship: "Art historical context",
+    isbn: "9781636811284",
+    synopsis: "An exhibition catalogue examining how Caribbean and African diasporic artists have transformed Surrealism through their cultural and historical experiences.",
+    relevance: "Expands the Lab's inquiry beyond literature and poetry into visual art, curatorial practices and international histories of Black imaginative expression."
+  },
 
-    {
-      title: "Collected Poems of Bob Kaufman",
-      author: "Bob Kaufman",
-      year: "2019 collection",
-      category: "Poetry",
-      relationship: "Black surrealist poetry",
-      isbn: "0872867692",
-      synopsis: "Poetry exploring jazz, dreams, perception, racial injustice and experimental language.",
-      relevance: "Kaufman's improvisational poetics and extraordinary associations offer important material for studying Black poetic imagination and Surrealism."
-    },
+  {
+    title: "Just As I Thought",
+    author: "Grace Paley",
+    sortAuthor: "Paley, Grace",
+    year: "1998",
+    category: "Essays",
+    relationship: "Cited in Lab Essays",
+    isbn: "9780374180607",
+    synopsis: "Collected nonfiction, including “The Value of Not Understanding Everything.”",
+    relevance: "Cited in “Reshaping the Future-Past Through Collective Imagination” (pp. 185–89)."
+  },
 
-    {
-      title: "Firespitter: The Collected Poems of Jayne Cortez",
-      author: "Jayne Cortez",
-      year: "2025 collection",
-      category: "Poetry",
-      relationship: "Surrealism and Black poetic traditions",
-      isbn: "9781643622323",
-      synopsis: "Poetry connecting jazz, performance, political resistance, feminism and experimental imagery.",
-      relevance: "Cortez's interdisciplinary artistic practice demonstrates the creative possibilities of bringing poetic imagination, music and liberation into conversation."
-    },
+  {
+    title: "Mumbo Jumbo",
+    author: "Ishmael Reed",
+    sortAuthor: "Reed, Ishmael",
+    year: "1972",
+    category: "Fiction",
+    relationship: "Interpretive connection",
+    isbn: "9780684824772",
+    synopsis: "An experimental satirical novel combining mythology, African diasporic spirituality, conspiracy, history and the cultural energies of the Harlem Renaissance.",
+    relevance: "Offers opportunities to examine nonlinear time, mythmaking, fragmented narrative and resistance to dominant historical accounts."
+  },
 
-    {
-      title: "Too Much Midnight",
-      author: "Krista Franklin",
-      year: "2020",
-      category: "Poetry",
-      relationship: "Contemporary creative connection",
-      isbn: "1642591300",
-      synopsis: "Poetry engaging Black cultural memory, popular culture and the histories of the African diaspora.",
-      relevance: "Offers a contemporary example of poetic experimentation, visual imagination and the creative reconfiguration of cultural materials."
-    },
+  {
+    title: "Black, Brown, & Beige: Surrealist Writings from Africa and the Diaspora",
+    author: "Franklin Rosemont and Robin D. G. Kelley, editors",
+    sortAuthor: "Rosemont, Franklin",
+    year: "2009",
+    category: "Theory & Criticism",
+    relationship: "Historical and intellectual context",
+    isbn: "9780292725812",
+    synopsis: "An anthology of surrealist poetry, essays, manifestos and other writings by artists and intellectuals from Africa and the African diaspora.",
+    relevance: "Challenges Eurocentric accounts of Surrealism and provides historical context for Black imagination, artistic experimentation and liberation."
+  },
 
-    {
-      title: "Surrealism and Us: Caribbean and African Diasporic Artists since 1940",
-      author: "María Elena Ortiz, editor",
-      year: "2024",
-      category: "Visual Art",
-      relationship: "Art historical context",
-      isbn: "9781636811284",
-      synopsis: "An exhibition catalogue examining how Caribbean and African diasporic artists have transformed Surrealism through their cultural and historical experiences.",
-      relevance: "Expands the Lab's inquiry beyond literature and poetry into visual art, curatorial practices and international histories of Black imaginative expression."
+  {
+    title: "AfroSurrealism: The African Diaspora's Surrealist Fiction",
+    author: "Rochelle Spencer",
+    sortAuthor: "Spencer, Rochelle",
+    year: "2020",
+    category: "Theory & Criticism",
+    relationship: "Direct scholarly study",
+    isbn: "9781032082370",
+    synopsis: "A scholarly examination of surrealist fiction by writers of the African diaspora, exploring myth, history, science, technology and imagination.",
+    relevance: "Provides a book-length critical framework for studying AfroSurreal fiction alongside D. Scot Miller's artistic manifesto."
+  }
+
+];
+
+const entries = [
+
+  {
+    title: "Sankofa Bird Gold Weight",
+    author: "Akan artist · Metropolitan Museum of Art",
+    year: "18th–19th century",
+    category: "Artworks",
+    description: "An Akan gold weight depicting the Sankofa bird. Cited in “The Liberated Imagination.”",
+    url: "https://www.metmuseum.org/art/collection/search/317688"
+  },
+
+  {
+    title: "Weight (Crossed Crocodiles)",
+    author: "Akan artist · National Museum of African Art",
+    year: "",
+    category: "Artworks",
+    description: "A gold weight depicting the Akan proverb of two crocodiles sharing one stomach; object 75-3-159.",
+    url: "https://africa.si.edu/collection/object/nmafa_75-3-159"
+  },
+
+  {
+    title: "Story of the Moon and the Hare and How the Moon Punished the Hare",
+    author: "ǂkasin, narrator · Lucy Lloyd, recorder",
+    year: "1873",
+    category: "Archives",
+    description: "An oral narrative on mortality recorded in the Bleek and Lloyd collection.",
+    url: "https://digitalbleeklloyd.uct.ac.za/metadata/stories/Lucy_Lloyd__xam_notebooks/story_332/index.html"
+  },
+
+  {
+    title: "How Wisdom Became the Property of the Human Race",
+    author: "Traditional West African folktale · Barker and Sinclair, collectors",
+    year: "1917",
+    category: "Fiction",
+    description: "The original published version of the Anansi folktale that opens “The Liberated Imagination.”",
+    url: "https://www.gutenberg.org/files/66923/66923-h/66923-h.htm#ch2"
+  },
+
+  {
+    title: "An Interview with Aimé Césaire",
+    author: "Aimé Césaire · René Depestre",
+    year: "2000 English edition",
+    category: "Interviews",
+    description: "Césaire explains his relationship to Surrealism, French and African heritage.",
+    url: "https://politicaleducation.org/wp-content/uploads/2018/07/Interview-with-Aime-Cesaire.pdf"
+  },
+
+  {
+    title: "Black Flower",
+    author: "Ted Joans",
+    year: "1968",
+    category: "Essays",
+    description: "Joans’s reflections on Surrealism and jazz, reproduced on page 7 of the gallery catalogue.",
+    url: "https://static1.squarespace.com/static/5db4974f6420426c488ba9ff/t/66abfde821bb0f5217af585e/1722547690836/Ted%2BJoans%2BJazz%2BIs%2BMy%2BReligion%2BDigital%2BVersion.pdf#page=7"
+  },
+
+  {
+    title: "Black Foodways and Cuisine",
+    author: "National Museum of African American History and Culture",
+    year: "",
+    category: "Essays",
+    description: "A Smithsonian resource on Black food traditions and their histories.",
+    url: "https://nmaahc.si.edu/explore/stories/black-foodways-and-cuisine"
+  },
+
+  {
+    title: "Po’ Sandy",
+    author: "Charles W. Chesnutt",
+    year: "1899 collection",
+    category: "Fiction",
+    description: "The story in the 1899 edition of The Conjure Woman, from the Charles W. Chesnutt Archive.",
+    url: "https://chesnuttarchive.org/item/ccda.works00117#ccda.works00117.story2"
+  },
+
+  {
+    title: "Citizen DJ, Noah Webster and the Value of Copyright",
+    author: "Wendi Maloney",
+    year: "2021",
+    category: "Essays",
+    description: "A Library of Congress article about Citizen DJ, sampling and copyright.",
+    url: "https://blogs.loc.gov/loc/2021/01/citizen-dj-noah-webster-and-the-value-of-copyright/"
+  },
+
+  {
+    title: "Surrealism Beyond Borders",
+    author: "The Metropolitan Museum of Art",
+    year: "2021–22",
+    category: "Exhibition Archives",
+    description: "An exhibition resource on Surrealism across geographies and artistic traditions.",
+    url: "https://www.metmuseum.org/exhibitions/surrealism-beyond-borders"
+  },
+
+  {
+    title: "Surrealism and Us",
+    author: "Suzanne Césaire",
+    year: "1943",
+    category: "Essays",
+    description: "Césaire on Surrealism and freedom in wartime Martinique. Princeton’s archive documents the essay and its context.",
+    url: "https://dpul.princeton.edu/surrealism-at-one-hundred/feature/tropiques"
+  },
+
+  {
+    title: "The Electrical Scent of Damas",
+    author: "D. Scot Miller",
+    year: "2017",
+    category: "Essays",
+    description: "Miller traces connections among Négritude, the Harlem Renaissance and the Afrosurreal.",
+    url: "https://openspace.sfmoma.org/2017/05/the-electrical-scent-of-damas-negritude-the-harlem-renaissance-and-the-afrosurreal/"
+  },
+
+  {
+    title: "Kindred: Origins of the Black Avant-Garde",
+    author: "Lorenzo Thomas",
+    year: "",
+    category: "Essays",
+    description: "An Umbra member remembers the writers’ workshop and the Black avant-garde.",
+    url: "https://www.poetryproject.org/publications/the-recluse/issue-12/kindred-origins-of-the-black-avant-garde"
+  },
+
+  {
+    title: "The Black Arts Movement",
+    author: "Larry Neal",
+    year: "1968",
+    category: "Essays",
+    description: "A contemporary account of the movement’s aims and its relationship to Black communities.",
+    url: "https://www.jstor.org/stable/1144378"
+  },
+
+  {
+    title: "Umbra Poets Workshop Collection",
+    author: "Schomburg Center for Research in Black Culture",
+    year: "",
+    category: "Archives",
+    description: "A finding aid for oral histories with writers associated with the Umbra workshop.",
+    url: "https://archives.nypl.org/scm/21176"
+  },
+
+  {
+    title: "Say It Loud: African American Spoken Word",
+    author: "Smithsonian Folkways",
+    year: "",
+    category: "Archives",
+    description: "An introduction to African American spoken-word traditions and archival recordings.",
+    url: "https://folkways.si.edu/say-loud-african-american-spoken-word/struggle-protest/article/smithsonian"
+  },
+
+  {
+    title: "The Harlem Renaissance and Transatlantic Modernism",
+    author: "The Metropolitan Museum of Art",
+    year: "2024",
+    category: "Exhibition Archives",
+    description: "The Met’s exhibition on Black artistic life and the movement’s international reach.",
+    url: "https://www.metmuseum.org/exhibitions/the-harlem-renaissance-and-transatlantic-modernism"
+  },
+
+  {
+    title: "Surrealism",
+    author: "The Metropolitan Museum of Art",
+    year: "",
+    category: "Essays",
+    description: "A museum overview of Surrealism, including Breton’s 1924 manifesto and the movement’s visual practices.",
+    url: "https://www.metmuseum.org/essays/surrealism"
+  },
+
+  {
+    title: "Tropiques",
+    author: "The Metropolitan Museum of Art",
+    year: "",
+    category: "Archives",
+    description: "A reference on the Martinican journal and its role in Caribbean Surrealism.",
+    url: "https://www.metmuseum.org/research-centers/leonard-a-lauder-research-center/research-resources/modern-art-index-project/tropiques"
+  },
+
+  {
+    title: "The Jungle",
+    author: "Wifredo Lam",
+    year: "1943",
+    category: "Artworks",
+    description: "MoMA’s guide to Lam’s painting and its Afro-Cuban, African and European influences.",
+    url: "https://www.moma.org/momaorg/shared/flattened_pages/moma_learning/wifredo-lam-the-jungle-1943/"
+  },
+
+  {
+    title: "Afrosurreal Manifesto",
+    author: "D. Scot Miller",
+    year: "2009",
+    category: "Manifestos",
+    description: "The foundational manifesto of the Afrosurreal Arts Movement and a central intellectual reference for the Lab's inquiry.",
+    url: "https://www.foundsf.org/Afrosurreal_Manifesto"
+  },
+
+  {
+    title: "The Afrosurreal Manifesto: A Living Document",
+    author: "D. Scot Miller",
+    year: "2016",
+    category: "Essays",
+    description: "A later engagement with the manifesto and its evolving artistic and intellectual significance.",
+    url: "https://openspace.sfmoma.org/2016/11/the-afrosurreal-manifesto-a-living-document/"
+  },
+
+  {
+    title: "Afrosurrealism Is Dead (And it's about damn time)",
+    author: "D. Scot Miller",
+    year: "2024",
+    category: "Essays",
+    description: "Miller's critical reflections on appropriation, commercialization and the political intentions of the movement.",
+    url: "https://brooklynrail.org/2024/10/criticspage/afrosurrealism-is-dead-and-it-s-about-damn-time/"
+  },
+
+  {
+    title: "Silent Interview with a Scholar in France",
+    author: "D. Scot Miller",
+    year: "2024",
+    category: "Interviews",
+    description: "An exploration of the movement's historical roots, intellectual commitments and relationship to activism.",
+    url: "https://dscotmiller.substack.com/p/silent-interview-with-a-scholar-in"
+  },
+
+  {
+    title: "Henry Dumas: Afro-Surreal Expressionist",
+    author: "Amiri Baraka",
+    year: "",
+    category: "Essays",
+    description: "Baraka's examination of Henry Dumas and the concept of Afro-Surreal Expressionism.",
+    url: "https://www.jstor.org/stable/2904491"
+  },
+
+  {
+    title: "Poetry Is Not a Luxury",
+    author: "Audre Lorde",
+    year: "1977",
+    category: "Essays",
+    description: "A foundational reflection on poetry, feeling, imagination, knowledge and liberation.",
+    url: "https://orsl.stanford.edu/sites/g/files/sbiybj15891/files/media/file/poetry-is-not-a-luxury-audre-lorde.pdf"
+  },
+
+  {
+    title: "The Art of Fiction No. 78",
+    author: "James Baldwin",
+    year: "1984",
+    category: "Interviews",
+    description: "Baldwin's reflections on writing, artistic practice and intellectual discovery.",
+    url: "https://www.theparisreview.org/interviews/2994/the-art-of-fiction-no-78-james-baldwin"
+  },
+
+  {
+    title: "Surrealism and Us",
+    author: "Modern Art Museum of Fort Worth",
+    year: "2024",
+    category: "Exhibition Archives",
+    description: "An archived exhibition investigating Caribbean and African diasporic surrealist artistic practices.",
+    url: "https://www.themodern.org/exhibition/surrealism-and-us-caribbean-and-african-diasporic-artists-1940"
+  }
+
+];
+
+const bookstores = [
+
+  ["Marcus Books","Oakland","California","Physical","https://marcusbooks.com/","Black literature, history and culture."],
+  ["Malik Books","Los Angeles","California","Physical","https://malikbooks.com/","African American literature and educational books."],
+  ["Reparations Club","Los Angeles","California","Physical","https://rep.club/","Black literature, queer voices and creative culture."],
+  ["Shop at MATTER","Denver","Colorado","Physical","https://www.shopatmatter.com/","Design, critical thought and social justice."],
+  ["Sankofa Video, Books & Café","Washington","District of Columbia","Physical","https://www.sankofa.com/","African diasporic literature, cinema and history."],
+  ["44th & 3rd Bookseller","Atlanta","Georgia","Physical","https://bookshop.org/shop/44thand3rdbookseller","Black literature, culture and history."],
+  ["For Keeps Books","Atlanta","Georgia","Physical","https://www.forkeepsbooks.com/","Rare and classic Black literature."],
+  ["Darkly Rooted Books","Atlanta","Georgia","Physical","https://www.darklyrooted.com/","Speculative fiction by global majority authors."],
+  ["Brave + Kind Bookshop","Decatur","Georgia","Physical","https://www.braveandkindbooks.com/","Inclusive children's literature."],
+  ["AfriWare Books","Oak Park","Illinois","Mobile","https://www.afriwarebooks.com/","African history, literature and cultural education."],
+  ["Loudmouth Books","Indianapolis","Indiana","Physical","https://loudmouthindy.com/","Marginalized authors and challenged literature."],
+  ["Baldwin & Co.","New Orleans","Louisiana","Physical","https://baldwinandcobooks.com/","Literature and community events."],
+  ["Community Book Center","New Orleans","Louisiana","Physical","https://www.cbcreads.com/","African-centered books and cultural resources."],
+  ["Urban Reads Bookstore","Baltimore","Maryland","Physical","https://www.urbanreadsbookstore.com/","Black authors, social justice and prison literacy."],
+  ["MahoganyBooks","Oxon Hill and Glenarden","Maryland","Physical","https://www.mahoganybooks.com/","Literature by and about people of African descent."],
+  ["Frugal Bookstore","Boston (Roxbury)","Massachusetts","Physical","https://frugalbookstore.net/","Multicultural literature and community literacy."],
+  ["Source Booksellers","Detroit","Michigan","Physical","https://www.sourcebooksellers.com/","Nonfiction, history, spirituality, culture and books by and about women."],
+  ["Detroit Book City","Metro Detroit","Michigan","Mobile","https://detroitbookcity.store/","African American literature, independent authors and family literacy."],
+  ["Black Stone Bookstore & Cultural Center","Ypsilanti","Michigan","Physical","https://blackstonebookstore.com/","Black literature, poetry and cultural education."],
+  ["Black Garnet Books","Saint Paul","Minnesota","Physical","https://www.blackgarnetbooks.com/","Literature by authors of color and community engagement."],
+  ["Source of Knowledge","Newark","New Jersey","Physical","https://sourceofknowledgebookstore.com/","African and Caribbean literature, art and history."],
+  ["The Lit. Bar","Bronx","New York","Physical","https://www.thelitbar.com/","Diverse literature and Bronx literary culture."],
+  ["Sister's Uptown Bookstore","Manhattan (Washington Heights)","New York","Physical","https://www.sistersuptownbookstore.com/","African-centered literature, poetry and cultural education."],
+  ["Adanne Bookshop","Brooklyn","New York","Physical","https://adanne.co/","African diasporic literature and cultural expression."],
+  ["Café con Libros","Brooklyn","New York","Physical","https://www.cafeconlibrosbk.com/","Intersectional feminist literature."],
+  ["BEM | books & more","Brooklyn","New York","Physical","https://bookshop.org/shop/bembrooklyn","Black foodways, culinary literature and storytelling."],
+  ["Loc'd & Lit","Brooklyn","New York","Physical","https://locdandlit.com/","Diverse literature and community reading."],
+  ["Red Rice Books","Charlotte","North Carolina","Mobile","https://redricebooks.com/","African diasporic foodways and Southern culture."],
+  ["Liberation Station","Raleigh","North Carolina","Physical","https://liberationstationbookstore.com/","Black children's literature."],
+  ["ThirdSpace Reading Room","Cleveland","Ohio","Physical","https://bookshop.org/shop/thirdspacereadingroom","Black literature, education and racial equity."],
+  ["Third Eye Books","Portland","Oregon","Physical","https://thirdeyebag.com/","African-centered literature and cultural resources."],
+  ["Black and Nobel","Philadelphia","Pennsylvania","Physical","https://www.blackandnobel.com/","Black literature and cultural education."],
+  ["Hakim's Bookstore","Philadelphia","Pennsylvania","Physical","https://www.hakimsbookstore.com/","African American history and literature."],
+  ["Harriett's Bookshop","Philadelphia","Pennsylvania","Physical","https://www.oursisterbookshops.com/","Women authors, artists and activists."],
+  ["Uncle Bobbie's Coffee & Books","Philadelphia","Pennsylvania","Physical","https://www.unclebobbies.com/","Black literature and critical thought."],
+  ["The Tiny Bookstore","Pittsburgh","Pennsylvania","Physical","https://tinybookspgh.com/","General literature and local authors."],
+  ["Alkebu-Lan Images","Nashville","Tennessee","Physical","https://alkebulanimages.com/","African-centered literature, history and culture."],
+  ["Pan-African Connection","Dallas","Texas","Physical","https://panafricanconnection.com/","African literature, history, art and liberation."],
+  ["The Dock Bookshop","Fort Worth","Texas","Physical","https://bookshop.org/shop/the_dock_bookshop","Black literature, poetry and cultural programming."],
+  ["Kindred Stories","Houston","Texas","Physical","https://kindredstorieshtx.com/","Black authors and marginalized voices."],
+  ["CLASS Bookstore","Houston","Texas","Physical","https://www.classbookstore.com/","Black literature and cultural expression."],
+  ["Resist Booksellers","Petersburg","Virginia","Physical","https://resistbooksellers.com/","Diverse literature, activism and community."]
+
+];
+
+const bookCoverSources = {
+
+  "9780385474542": [
+    "https://images.penguinrandomhouse.com/cover/9780385474542",
+    "https://covers.openlibrary.org/b/isbn/9780385474542-L.jpg?default=false"
+  ],
+
+  "west-african-folk-tales-1917": [
+    "https://www.gutenberg.org/files/66923/66923-h/images/cover.jpg"
+  ],
+
+  "0867090030": [
+    "https://covers.openlibrary.org/b/isbn/0867090030-L.jpg?default=false"
+  ],
+
+  "9780472061822": [
+    "https://press.umich.edu/var/site/storage/images/university-of-michigan-press/books/m/manifestoes-of-surrealism/9780472061822_cover/5919058-1-eng-CA/9780472061822_cover1_rb_fullcover.jpg",
+    "https://covers.openlibrary.org/b/isbn/9780472061822-L.jpg?default=false"
+  ],
+
+  "9781583670255": [
+    "https://covers.openlibrary.org/b/isbn/9781583670255-L.jpg?default=false"
+  ],
+
+  "9780819500663": [
+    "https://wesleyan-university-us.imgix.net/covers/9780819500663.jpg?auto=format&w=298",
+    "https://covers.openlibrary.org/b/isbn/9780819500663-L.jpg?default=false"
+  ],
+
+  "9780819572752": [
+    "https://wesleyan-university-us.imgix.net/covers/9780819572752.jpg?auto=format&w=400",
+    "https://covers.openlibrary.org/b/isbn/9780819572752-L.jpg?default=false"
+  ],
+
+  "chesnutt-conjure-woman": [
+    "https://upload.wikimedia.org/wikipedia/commons/2/2f/Conjure_Woman_book_cover.JPG",
+    "https://www.gutenberg.org/cache/epub/11666/pg11666.cover.medium.jpg"
+  ],
+
+  "9781643622323": [
+    "https://ingramacademic.com/cdn/shop/files/CoreSourceHub_7bf895f4-0973-4b68-942e-057e92012b01.jpg?v=1788804046&width=416",
+    "https://covers.openlibrary.org/b/isbn/9781643622323-L.jpg?default=false"
+  ],
+
+  "9780394489711": [
+    "https://capitolhillbooks-dc.cdn.bibliopolis.com/pictures/47653.jpg?auto=webp&fit=bounds&height=1000&v=1775241532&width=768",
+    "https://covers.openlibrary.org/b/isbn/9780394489711-L.jpg?default=false"
+  ],
+
+  "9781566891493": [
+    "https://covers.openlibrary.org/b/isbn/9781566891493-L.jpg?default=false"
+  ],
+
+  "9780679732761": [
+    "https://images.penguinrandomhouse.com/cover/9780679732761",
+    "https://covers.openlibrary.org/b/isbn/9780679732761-L.jpg?default=false"
+  ],
+
+  "1642591300": [
+    "https://covers.openlibrary.org/b/isbn/1642591300-L.jpg?default=false"
+  ],
+
+  "9780809000937": [
+    "https://covers.openlibrary.org/b/isbn/9780809000937-L.jpg?default=false"
+  ],
+
+  "ted-joans-jazz-is-my-religion-2024": [
+    "https://images.squarespace-cdn.com/content/v1/5db4974f6420426c488ba9ff/64a96864-2e8e-4136-87f5-f15adddb50de/Screen+Shot+2024-09-12+at+6.38.56+PM.png?format=500w"
+  ],
+
+  "0872867692": [
+    "https://citylights.com/wp-content/uploads/2026/12/2FQPcll4KstDBD42pL2C8FXtGGHqYO34PEvIsize640.jpg",
+    "https://covers.openlibrary.org/b/isbn/9780872867697-L.jpg?default=false"
+  ],
+
+  "9780143134442": [
+    "https://images.penguinrandomhouse.com/cover/9780143134442",
+    "https://covers.openlibrary.org/b/isbn/9780143134442-L.jpg?default=false"
+  ],
+
+  "9781400033416": [
+    "https://images.penguinrandomhouse.com/cover/9781400033416",
+    "https://covers.openlibrary.org/b/isbn/9781400033416-L.jpg?default=false"
+  ],
+
+  "9781636811284": [
+    "https://shop.themodern.org/cdn/shop/files/image-2023-12-28T134810.972_15.jpg?v=1705684627&width=416",
+    "https://covers.openlibrary.org/b/isbn/9781636811284-L.jpg?default=false"
+  ],
+
+  "9780374180607": [
+    "https://covers.openlibrary.org/b/isbn/9780374180607-L.jpg?default=false"
+  ],
+
+  "9780684824772": [
+    "https://covers.openlibrary.org/b/isbn/9780684824772-L.jpg?default=false"
+  ],
+
+  "9780292725812": [
+    "https://texas-press-us.imgix.net/covers/9780292725812.jpg?auto=format&w=298",
+    "https://covers.openlibrary.org/b/isbn/9780292725812-L.jpg?default=false"
+  ],
+
+  "9781032082370": [
+    "https://images.routledge.com/common/jackets/crclarge/978103208/9781032082370.jpg",
+    "https://covers.openlibrary.org/b/isbn/9781032082370-L.jpg?default=false"
+  ]
+
+};
+
+function element(tag, content, className) {
+  const node = document.createElement(tag);
+  if (content) node.textContent = content;
+  if (className) node.className = className;
+  return node;
+}
+
+function externalLink(label, url) {
+  const link = element("a", label);
+  link.href = url;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  return link;
+}
+
+function normalize(value) {
+  return String(value || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+}
+
+function makeLabCover(item, kind) {
+  const tile = element("div", "", "lab-cover");
+  tile.setAttribute("aria-hidden", "true");
+
+  tile.append(
+    element("small", "The Afrosurreal Lab · " + kind),
+    element("strong", item.title),
+    element("small", item.author)
+  );
+
+  return tile;
+}
+
+function makeCover(book) {
+  const cover = element("div", "", "book-cover");
+
+  const sources = bookCoverSources[book.isbn] || [
+    "https://covers.openlibrary.org/b/isbn/" +
+    encodeURIComponent(book.isbn) + "-L.jpg?default=false"
+  ];
+
+  const image = document.createElement("img");
+
+  image.alt = "Book cover: " + book.title;
+  image.decoding = "async";
+  image.style.visibility = "hidden";
+
+  cover.append(image);
+
+  let sourceIndex = 0;
+  let timeout;
+  let generation = 0;
+
+  function loadNext() {
+    clearTimeout(timeout);
+
+    if (sourceIndex >= sources.length) {
+      generation++;
+      image.remove();
+      cover.append(makeLabCover(book, "Lab cover"));
+      return;
     }
 
-  ];
+    const attempt = ++generation;
 
-  const entries = [
+    image.onload = () => {
+      if (attempt !== generation) return;
 
-    {
-      title: "Sankofa Bird Gold Weight",
-      author: "Akan artist · Metropolitan Museum of Art",
-      year: "18th–19th century",
-      category: "Artworks",
-      description: "An Akan gold weight depicting the Sankofa bird. Cited in “The Liberated Imagination.”",
-      url: "https://www.metmuseum.org/art/collection/search/317688"
-    },
-
-    {
-      title: "Weight (Crossed Crocodiles)",
-      author: "Akan artist · National Museum of African Art",
-      year: "",
-      category: "Artworks",
-      description: "A gold weight depicting the Akan proverb of two crocodiles sharing one stomach; object 75-3-159.",
-      url: "https://africa.si.edu/collection/object/nmafa_75-3-159"
-    },
-
-    {
-      title: "Story of the Moon and the Hare and How the Moon Punished the Hare",
-      author: "ǂkasin, narrator · Lucy Lloyd, recorder",
-      year: "1873",
-      category: "Archives",
-      description: "An oral narrative on mortality recorded in the Bleek and Lloyd collection.",
-      url: "https://digitalbleeklloyd.uct.ac.za/metadata/stories/Lucy_Lloyd__xam_notebooks/story_332/index.html"
-    },
-
-    {
-      title: "How Wisdom Became the Property of the Human Race",
-      author: "Traditional West African folktale · Barker and Sinclair, collectors",
-      year: "1917",
-      category: "Fiction",
-      description: "The original published version of the Anansi folktale that opens “The Liberated Imagination.”",
-      url: "https://www.gutenberg.org/files/66923/66923-h/66923-h.htm#ch2"
-    },
-
-    {
-      title: "An Interview with Aimé Césaire",
-      author: "Aimé Césaire · René Depestre",
-      year: "2000 English edition",
-      category: "Interviews",
-      description: "Césaire explains his relationship to Surrealism, French and African heritage.",
-      url: "https://politicaleducation.org/wp-content/uploads/2018/07/Interview-with-Aime-Cesaire.pdf"
-    },
-
-    {
-      title: "Black Flower",
-      author: "Ted Joans",
-      year: "1968",
-      category: "Essays",
-      description: "Joans’s reflections on Surrealism and jazz, reproduced on page 7 of the gallery catalogue.",
-      url: "https://static1.squarespace.com/static/5db4974f6420426c488ba9ff/t/66abfde821bb0f5217af585e/1722547690836/Ted%2BJoans%2BJazz%2BIs%2BMy%2BReligion%2BDigital%2BVersion.pdf#page=7"
-    },
-
-    {
-      title: "Black Foodways and Cuisine",
-      author: "National Museum of African American History and Culture",
-      year: "",
-      category: "Essays",
-      description: "A Smithsonian resource on Black food traditions and their histories.",
-      url: "https://nmaahc.si.edu/explore/stories/black-foodways-and-cuisine"
-    },
-
-    {
-      title: "Po’ Sandy",
-      author: "Charles W. Chesnutt",
-      year: "1899 collection",
-      category: "Fiction",
-      description: "The story in the 1899 edition of The Conjure Woman, from the Charles W. Chesnutt Archive.",
-      url: "https://chesnuttarchive.org/item/ccda.works00117#ccda.works00117.story2"
-    },
-
-    {
-      title: "Citizen DJ, Noah Webster and the Value of Copyright",
-      author: "Wendi Maloney",
-      year: "2021",
-      category: "Essays",
-      description: "A Library of Congress article about Citizen DJ, sampling and copyright.",
-      url: "https://blogs.loc.gov/loc/2021/01/citizen-dj-noah-webster-and-the-value-of-copyright/"
-    },
-
-    {
-      title: "Surrealism Beyond Borders",
-      author: "The Metropolitan Museum of Art",
-      year: "2021–22",
-      category: "Exhibition Archives",
-      description: "An exhibition resource on Surrealism across geographies and artistic traditions.",
-      url: "https://www.metmuseum.org/exhibitions/surrealism-beyond-borders"
-    },
-
-    {
-      title: "Surrealism and Us",
-      author: "Suzanne Césaire",
-      year: "1943",
-      category: "Essays",
-      description: "Césaire on Surrealism and freedom in wartime Martinique. Princeton’s archive documents the essay and its context.",
-      url: "https://dpul.princeton.edu/surrealism-at-one-hundred/feature/tropiques"
-    },
-
-    {
-      title: "The Electrical Scent of Damas",
-      author: "D. Scot Miller",
-      year: "2017",
-      category: "Essays",
-      description: "Miller traces connections among Négritude, the Harlem Renaissance and the Afrosurreal.",
-      url: "https://openspace.sfmoma.org/2017/05/the-electrical-scent-of-damas-negritude-the-harlem-renaissance-and-the-afrosurreal/"
-    },
-
-    {
-      title: "Kindred: Origins of the Black Avant-Garde",
-      author: "Lorenzo Thomas",
-      year: "",
-      category: "Essays",
-      description: "An Umbra member remembers the writers’ workshop and the Black avant-garde.",
-      url: "https://www.poetryproject.org/publications/the-recluse/issue-12/kindred-origins-of-the-black-avant-garde"
-    },
-
-    {
-      title: "The Black Arts Movement",
-      author: "Larry Neal",
-      year: "1968",
-      category: "Essays",
-      description: "A contemporary account of the movement’s aims and its relationship to Black communities.",
-      url: "https://www.jstor.org/stable/1144378"
-    },
-
-    {
-      title: "Umbra Poets Workshop Collection",
-      author: "Schomburg Center for Research in Black Culture",
-      year: "",
-      category: "Archives",
-      description: "A finding aid for oral histories with writers associated with the Umbra workshop.",
-      url: "https://archives.nypl.org/scm/21176"
-    },
-
-    {
-      title: "Say It Loud: African American Spoken Word",
-      author: "Smithsonian Folkways",
-      year: "",
-      category: "Archives",
-      description: "An introduction to African American spoken-word traditions and archival recordings.",
-      url: "https://folkways.si.edu/say-loud-african-american-spoken-word/struggle-protest/article/smithsonian"
-    },
-
-    {
-      title: "The Harlem Renaissance and Transatlantic Modernism",
-      author: "The Metropolitan Museum of Art",
-      year: "2024",
-      category: "Exhibition Archives",
-      description: "The Met’s exhibition on Black artistic life and the movement’s international reach.",
-      url: "https://www.metmuseum.org/exhibitions/the-harlem-renaissance-and-transatlantic-modernism"
-    },
-
-    {
-      title: "Surrealism",
-      author: "The Metropolitan Museum of Art",
-      year: "",
-      category: "Essays",
-      description: "A museum overview of Surrealism, including Breton’s 1924 manifesto and the movement’s visual practices.",
-      url: "https://www.metmuseum.org/essays/surrealism"
-    },
-
-    {
-      title: "Tropiques",
-      author: "The Metropolitan Museum of Art",
-      year: "",
-      category: "Archives",
-      description: "A reference on the Martinican journal and its role in Caribbean Surrealism.",
-      url: "https://www.metmuseum.org/research-centers/leonard-a-lauder-research-center/research-resources/modern-art-index-project/tropiques"
-    },
-
-    {
-      title: "The Jungle",
-      author: "Wifredo Lam",
-      year: "1943",
-      category: "Artworks",
-      description: "MoMA’s guide to Lam’s painting and its Afro-Cuban, African and European influences.",
-      url: "https://www.moma.org/momaorg/shared/flattened_pages/moma_learning/wifredo-lam-the-jungle-1943/"
-    },
-
-    {
-      title: "Afrosurreal Manifesto",
-      author: "D. Scot Miller",
-      year: "2009",
-      category: "Manifestos",
-      description: "The foundational manifesto of the Afrosurreal Arts Movement and a central intellectual reference for the Lab's inquiry.",
-      url: "https://www.foundsf.org/Afrosurreal_Manifesto"
-    },
-
-    {
-      title: "The Afrosurreal Manifesto: A Living Document",
-      author: "D. Scot Miller",
-      year: "2016",
-      category: "Essays",
-      description: "A later engagement with the manifesto and its evolving artistic and intellectual significance.",
-      url: "https://openspace.sfmoma.org/2016/11/the-afrosurreal-manifesto-a-living-document/"
-    },
-
-    {
-      title: "Afrosurrealism Is Dead (And it's about damn time)",
-      author: "D. Scot Miller",
-      year: "2024",
-      category: "Essays",
-      description: "Miller's critical reflections on appropriation, commercialization and the political intentions of the movement.",
-      url: "https://brooklynrail.org/2024/10/criticspage/afrosurrealism-is-dead-and-it-s-about-damn-time/"
-    },
-
-    {
-      title: "Silent Interview with a Scholar in France",
-      author: "D. Scot Miller",
-      year: "2024",
-      category: "Interviews",
-      description: "An exploration of the movement's historical roots, intellectual commitments and relationship to activism.",
-      url: "https://dscotmiller.substack.com/p/silent-interview-with-a-scholar-in"
-    },
-
-    {
-      title: "Henry Dumas: Afro-Surreal Expressionist",
-      author: "Amiri Baraka",
-      year: "",
-      category: "Essays",
-      description: "Baraka's examination of Henry Dumas and the concept of Afro-Surreal Expressionism.",
-      url: "https://www.jstor.org/stable/2904491"
-    },
-
-    {
-      title: "Poetry Is Not a Luxury",
-      author: "Audre Lorde",
-      year: "1977",
-      category: "Essays",
-      description: "A foundational reflection on poetry, feeling, imagination, knowledge and liberation.",
-      url: "https://orsl.stanford.edu/sites/g/files/sbiybj15891/files/media/file/poetry-is-not-a-luxury-audre-lorde.pdf"
-    },
-
-    {
-      title: "The Art of Fiction No. 78",
-      author: "James Baldwin",
-      year: "1984",
-      category: "Interviews",
-      description: "Baldwin's reflections on writing, artistic practice and intellectual discovery.",
-      url: "https://www.theparisreview.org/interviews/2994/the-art-of-fiction-no-78-james-baldwin"
-    },
-
-    {
-      title: "Surrealism and Us",
-      author: "Modern Art Museum of Fort Worth",
-      year: "2024",
-      category: "Exhibition Archives",
-      description: "An archived exhibition investigating Caribbean and African diasporic surrealist artistic practices.",
-      url: "https://www.themodern.org/exhibition/surrealism-and-us-caribbean-and-african-diasporic-artists-1940"
-    }
-
-  ];
-
-  const bookstores = [
-
-    ["Marcus Books","Oakland","California","Physical","https://marcusbooks.com/","Black literature, history and culture."],
-
-    ["Malik Books","Los Angeles","California","Physical","https://malikbooks.com/","African American literature and educational books."],
-
-    ["Reparations Club","Los Angeles","California","Physical","https://rep.club/","Black literature, queer voices and creative culture."],
-
-    ["Shop at MATTER","Denver","Colorado","Physical","https://www.shopatmatter.com/","Design, critical thought and social justice."],
-
-    ["Sankofa Video, Books & Café","Washington","District of Columbia","Physical","https://www.sankofa.com/","African diasporic literature, cinema and history."],
-
-    ["44th & 3rd Bookseller","Atlanta","Georgia","Physical","https://bookshop.org/shop/44thand3rdbookseller","Black literature, culture and history."],
-
-    ["For Keeps Books","Atlanta","Georgia","Physical","https://www.forkeepsbooks.com/","Rare and classic Black literature."],
-
-    ["Darkly Rooted Books","Atlanta","Georgia","Physical","https://www.darklyrooted.com/","Speculative fiction by global majority authors."],
-
-    ["Brave + Kind Bookshop","Decatur","Georgia","Physical","https://www.braveandkindbooks.com/","Inclusive children's literature."],
-
-    ["AfriWare Books","Oak Park","Illinois","Mobile","https://www.afriwarebooks.com/","African history, literature and cultural education."],
-
-    ["Loudmouth Books","Indianapolis","Indiana","Physical","https://loudmouthindy.com/","Marginalized authors and challenged literature."],
-
-    ["Baldwin & Co.","New Orleans","Louisiana","Physical","https://baldwinandcobooks.com/","Literature and community events."],
-
-    ["Community Book Center","New Orleans","Louisiana","Physical","https://www.cbcreads.com/","African-centered books and cultural resources."],
-
-    ["Urban Reads Bookstore","Baltimore","Maryland","Physical","https://www.urbanreadsbookstore.com/","Black authors, social justice and prison literacy."],
-
-    ["MahoganyBooks","Oxon Hill and Glenarden","Maryland","Physical","https://www.mahoganybooks.com/","Literature by and about people of African descent."],
-
-    ["Frugal Bookstore","Boston (Roxbury)","Massachusetts","Physical","https://frugalbookstore.net/","Multicultural literature and community literacy."],
-
-    ["Source Booksellers","Detroit","Michigan","Physical","https://www.sourcebooksellers.com/","Nonfiction, history, spirituality, culture and books by and about women."],
-
-    ["Detroit Book City","Metro Detroit","Michigan","Mobile","https://detroitbookcity.store/","African American literature, independent authors and family literacy."],
-
-    ["Black Stone Bookstore & Cultural Center","Ypsilanti","Michigan","Physical","https://blackstonebookstore.com/","Black literature, poetry and cultural education."],
-
-    ["Black Garnet Books","Saint Paul","Minnesota","Physical","https://www.blackgarnetbooks.com/","Literature by authors of color and community engagement."],
-
-    ["Source of Knowledge","Newark","New Jersey","Physical","https://sourceofknowledgebookstore.com/","African and Caribbean literature, art and history."],
-
-    ["The Lit. Bar","Bronx","New York","Physical","https://www.thelitbar.com/","Diverse literature and Bronx literary culture."],
-
-    ["Sister's Uptown Bookstore","Manhattan (Washington Heights)","New York","Physical","https://www.sistersuptownbookstore.com/","African-centered literature, poetry and cultural education."],
-
-    ["Adanne Bookshop","Brooklyn","New York","Physical","https://adanne.co/","African diasporic literature and cultural expression."],
-
-    ["Café con Libros","Brooklyn","New York","Physical","https://www.cafeconlibrosbk.com/","Intersectional feminist literature."],
-
-    ["BEM | books & more","Brooklyn","New York","Physical","https://bookshop.org/shop/bembrooklyn","Black foodways, culinary literature and storytelling."],
-
-    ["Loc'd & Lit","Brooklyn","New York","Physical","https://locdandlit.com/","Diverse literature and community reading."],
-
-    ["Red Rice Books","Charlotte","North Carolina","Mobile","https://redricebooks.com/","African diasporic foodways and Southern culture."],
-
-    ["Liberation Station","Raleigh","North Carolina","Physical","https://liberationstationbookstore.com/","Black children's literature."],
-
-    ["ThirdSpace Reading Room","Cleveland","Ohio","Physical","https://bookshop.org/shop/thirdspacereadingroom","Black literature, education and racial equity."],
-
-    ["Third Eye Books","Portland","Oregon","Physical","https://thirdeyebag.com/","African-centered literature and cultural resources."],
-
-    ["Black and Nobel","Philadelphia","Pennsylvania","Physical","https://www.blackandnobel.com/","Black literature and cultural education."],
-
-    ["Hakim's Bookstore","Philadelphia","Pennsylvania","Physical","https://www.hakimsbookstore.com/","African American history and literature."],
-
-    ["Harriett's Bookshop","Philadelphia","Pennsylvania","Physical","https://www.oursisterbookshops.com/","Women authors, artists and activists."],
-
-    ["Uncle Bobbie's Coffee & Books","Philadelphia","Pennsylvania","Physical","https://www.unclebobbies.com/","Black literature and critical thought."],
-
-    ["The Tiny Bookstore","Pittsburgh","Pennsylvania","Physical","https://tinybookspgh.com/","General literature and local authors."],
-
-    ["Alkebu-Lan Images","Nashville","Tennessee","Physical","https://alkebulanimages.com/","African-centered literature, history and culture."],
-
-    ["Pan-African Connection","Dallas","Texas","Physical","https://panafricanconnection.com/","African literature, history, art and liberation."],
-
-    ["The Dock Bookshop","Fort Worth","Texas","Physical","https://bookshop.org/shop/the_dock_bookshop","Black literature, poetry and cultural programming."],
-
-    ["Kindred Stories","Houston","Texas","Physical","https://kindredstorieshtx.com/","Black authors and marginalized voices."],
-
-    ["CLASS Bookstore","Houston","Texas","Physical","https://www.classbookstore.com/","Black literature and cultural expression."],
-
-    ["Resist Booksellers","Petersburg","Virginia","Physical","https://resistbooksellers.com/","Diverse literature, activism and community."]
-
-  ];
-
-  function element(tag, content, className) {
-    const node = document.createElement(tag);
-
-    if (content) node.textContent = content;
-    if (className) node.className = className;
-
-    return node;
-  }
-
-  function externalLink(label, url) {
-    const link = element("a", label);
-
-    link.href = url;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-
-    return link;
-  }
-
-  function normalize(value) {
-    return String(value || "")
-      .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "")
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, " ")
-      .trim();
-  }
-
-  const bookCoverSources = {
-
-    "chesnutt-conjure-woman": [
-      "https://www.gutenberg.org/cache/epub/11666/pg11666.cover.medium.jpg"
-    ],
-
-    "west-african-folk-tales-1917": [
-      "https://www.gutenberg.org/files/66923/66923-h/images/cover.jpg"
-    ],
-
-    "9780385474542": [
-      "https://images.penguinrandomhouse.com/cover/9780385474542",
-      "https://covers.openlibrary.org/b/isbn/9780385474542-L.jpg?default=false"
-    ],
-
-    "ted-joans-jazz-is-my-religion-2024": [
-      "https://images.squarespace-cdn.com/content/v1/5db4974f6420426c488ba9ff/64a96864-2e8e-4136-87f5-f15adddb50de/Screen+Shot+2024-09-12+at+6.38.56+PM.png?format=500w"
-    ],
-
-    "0867090030": [
-      "https://covers.openlibrary.org/b/isbn/0867090030-L.jpg?default=false"
-    ],
-
-    "9780374180607": [
-      "https://covers.openlibrary.org/b/isbn/9780374180607-L.jpg?default=false"
-    ],
-
-    "9781032082370": [
-      "https://images.routledge.com/common/jackets/crclarge/978103208/9781032082370.jpg",
-      "https://covers.openlibrary.org/b/isbn/9781032082370-L.jpg?default=false"
-    ],
-
-    "9780292725812": [
-      "https://texas-press-us.imgix.net/covers/9780292725812.jpg?auto=format&w=298",
-      "https://covers.openlibrary.org/b/isbn/9780292725812-L.jpg?default=false"
-    ],
-
-    "9780819572752": [
-      "https://wesleyan-university-us.imgix.net/covers/9780819572752.jpg?auto=format&w=400",
-      "https://covers.openlibrary.org/b/isbn/9780819572752-L.jpg?default=false"
-    ],
-
-    "9780819500663": [
-      "https://wesleyan-university-us.imgix.net/covers/9780819500663.jpg?auto=format&w=298",
-      "https://covers.openlibrary.org/b/isbn/9780819500663-L.jpg?default=false"
-    ],
-
-    "9781583670255": [
-      "https://covers.openlibrary.org/b/isbn/9781583670255-L.jpg?default=false"
-    ],
-
-    "9780472061822": [
-      "https://press.umich.edu/var/site/storage/images/university-of-michigan-press/books/m/manifestoes-of-surrealism/9780472061822_cover/5919058-1-eng-CA/9780472061822_cover1_rb_fullcover.jpg",
-      "https://covers.openlibrary.org/b/isbn/9780472061822-L.jpg?default=false"
-    ],
-
-    "9780394489711": [
-      "https://capitolhillbooks-dc.cdn.bibliopolis.com/pictures/47653.jpg?auto=webp&fit=bounds&height=1000&v=1775241532&width=768",
-      "https://covers.openlibrary.org/b/isbn/9780394489711-L.jpg?default=false"
-    ],
-
-    "9781566891493": [
-      "https://covers.openlibrary.org/b/isbn/9781566891493-L.jpg?default=false"
-    ],
-
-    "9780679732761": [
-      "https://images.penguinrandomhouse.com/cover/9780679732761",
-      "https://covers.openlibrary.org/b/isbn/9780679732761-L.jpg?default=false"
-    ],
-
-    "9780684824772": [
-      "https://covers.openlibrary.org/b/isbn/9780684824772-L.jpg?default=false"
-    ],
-
-    "9780143134442": [
-      "https://images.penguinrandomhouse.com/cover/9780143134442",
-      "https://covers.openlibrary.org/b/isbn/9780143134442-L.jpg?default=false"
-    ],
-
-    "9781400033416": [
-      "https://images.penguinrandomhouse.com/cover/9781400033416",
-      "https://covers.openlibrary.org/b/isbn/9781400033416-L.jpg?default=false"
-    ],
-
-    "9780809000937": [
-      "https://covers.openlibrary.org/b/isbn/9780809000937-L.jpg?default=false"
-    ],
-
-    "0872867692": [
-      "https://citylights.com/wp-content/uploads/2026/11/QHIg0Zih1H5sefKKpKnAFbmPGTfdzZcsize640.jpg",
-      "https://covers.openlibrary.org/b/isbn/0872867692-L.jpg?default=false"
-    ],
-
-    "9781643622323": [
-      "https://ingramacademic.com/cdn/shop/files/CoreSourceHub_7bf895f4-0973-4b68-942e-057e92012b01.jpg?v=1788804046&width=416",
-      "https://covers.openlibrary.org/b/isbn/9781643622323-L.jpg?default=false"
-    ],
-
-    "1642591300": [
-      "https://covers.openlibrary.org/b/isbn/1642591300-L.jpg?default=false"
-    ],
-
-    "9781636811284": [
-      "https://shop.themodern.org/cdn/shop/files/image-2023-12-28T134810.972_15.jpg?v=1705684627&width=416",
-      "https://covers.openlibrary.org/b/isbn/9781636811284-L.jpg?default=false"
-    ]
-
-  };
-
-  function makeLabCover(item, kind) {
-    const tile = element("div", "", "lab-cover");
-    tile.setAttribute("aria-hidden", "true");
-
-    tile.append(
-      element("small", "The Afrosurreal Lab · " + kind),
-      element("strong", item.title),
-      element("small", item.author)
-    );
-
-    return tile;
-  }
-
-  function makeCover(book) {
-    const cover = element("div", "", "book-cover");
-
-    const sources = bookCoverSources[book.isbn] || [
-      "https://covers.openlibrary.org/b/isbn/" +
-      encodeURIComponent(book.isbn) + "-L.jpg?default=false"
-    ];
-
-    const image = document.createElement("img");
-
-    image.alt = "Book cover: " + book.title;
-    image.decoding = "async";
-    image.style.visibility = "hidden";
-
-    cover.append(image);
-
-    let sourceIndex = 0;
-    let timeout;
-    let generation = 0;
-
-    function loadNext() {
-      clearTimeout(timeout);
-
-      if (sourceIndex >= sources.length) {
-        generation++;
-        image.remove();
-        cover.append(makeLabCover(book, "Lab cover"));
+      if (image.naturalWidth <= 20 || image.naturalHeight <= 30) {
+        loadNext();
         return;
       }
 
-      const attempt = ++generation;
+      clearTimeout(timeout);
+      image.style.visibility = "visible";
+    };
 
-      image.onload = () => {
-        if (attempt !== generation) return;
+    image.onerror = () => {
+      if (attempt === generation) loadNext();
+    };
 
-        if (
-          image.naturalWidth <= 20 ||
-          image.naturalHeight <= 30
-        ) {
-          loadNext();
-          return;
-        }
+    timeout = setTimeout(() => {
+      if (attempt === generation) loadNext();
+    }, 15000);
 
-        clearTimeout(timeout);
-        image.style.visibility = "visible";
-      };
-
-      image.onerror = () => {
-        if (attempt === generation) loadNext();
-      };
-
-      timeout = setTimeout(() => {
-        if (attempt === generation) loadNext();
-      }, 15000);
-
-      image.src = sources[sourceIndex++];
-    }
-
-    loadNext();
-
-    return cover;
+    image.src = sources[sourceIndex++];
   }
 
-  const dialog = document.getElementById("details");
-  const detailBody = document.getElementById("detailbody");
-  const closeButton = document.getElementById("close");
+  loadNext();
 
-  function showBook(book) {
+  return cover;
+}
 
-    detailBody.replaceChildren();
+const dialog = document.getElementById("details");
+const detailBody = document.getElementById("detailbody");
+const closeButton = document.getElementById("close");
 
-    const layout = element("div", "", "detail-layout");
-    const content = element("div");
+function showBook(book) {
+  detailBody.replaceChildren();
 
-    const heading = element("h2", book.title);
-    heading.id = "detailtitle";
+  const layout = element("div", "", "detail-layout");
+  const content = element("div");
 
-    content.append(
-      heading,
-      element("p", book.author + " · " + book.year),
-      element("p", book.category, "muted"),
-      ...(book.relationship
-        ? [element("p", book.relationship, "meta")]
-        : []),
-      element("h3", "Synopsis"),
-      element("p", book.synopsis),
-      element("h3", "Relevance to Afrosurrealism"),
-      element("p", book.relevance),
-      element("h3", "Find this book")
-    );
+  const heading = element("h2", book.title);
+  heading.id = "detailtitle";
 
-    const query = encodeURIComponent(
-      book.title + " " + book.author
-    );
+  content.append(
+    heading,
+    element("p", book.author + " · " + book.year),
+    element("p", book.category, "muted"),
+    ...(book.relationship
+      ? [element("p", book.relationship, "meta")]
+      : []),
+    element("h3", "Synopsis"),
+    element("p", book.synopsis),
+    element("h3", "Relevance to Afrosurrealism"),
+    element("p", book.relevance),
+    element("h3", "Find this book")
+  );
 
-    const purchase = element("p");
+  const query = encodeURIComponent(book.title + " " + book.author);
 
-    purchase.append(
-      externalLink(
-        "Search independent booksellers",
-        "https://bookshop.org/search?keywords=" + query
-      )
-    );
+  const purchase = element("p");
+  purchase.append(
+    externalLink(
+      "Search independent booksellers",
+      "https://bookshop.org/search?keywords=" + query
+    )
+  );
 
-    const library = element("p");
+  const library = element("p");
+  library.append(
+    externalLink(
+      "Find in a library through WorldCat",
+      "https://search.worldcat.org/search?q=" + query
+    )
+  );
 
-    library.append(
-      externalLink(
-        "Find in a library through WorldCat",
-        "https://search.worldcat.org/search?q=" + query
-      )
-    );
+  const openLibrary = element("p");
+  openLibrary.append(
+    externalLink(
+      "Explore available editions",
+      "https://openlibrary.org/search?q=" + query
+    )
+  );
 
-    const openLibrary = element("p");
+  const directory = element(
+    "a",
+    "Explore our Black-owned bookstore directory"
+  );
 
-    openLibrary.append(
-      externalLink(
-        "Explore available editions",
-        "https://openlibrary.org/search?q=" + query
-      )
-    );
+  directory.href = "#bookstoresection";
 
-    const directory = element(
-      "a",
-      "Explore our Black-owned bookstore directory"
-    );
-
-    directory.href = "#bookstoresection";
-
-    directory.addEventListener("click", () => {
-      dialog.close();
-    });
-
-    const directoryParagraph = element("p");
-    directoryParagraph.append(directory);
-
-    if (book.readUrl) {
-
-      const reading = element("p");
-
-      reading.append(
-        externalLink(
-          book.readLabel || "Read online",
-          book.readUrl
-        )
-      );
-
-      content.append(reading);
-    }
-
-    content.append(
-      purchase,
-      library,
-      openLibrary,
-      directoryParagraph
-    );
-
-    layout.append(
-      makeCover(book),
-      content
-    );
-
-    detailBody.append(layout);
-
-    dialog.showModal();
-  }
-
-  closeButton.addEventListener("click", () => {
+  directory.addEventListener("click", () => {
     dialog.close();
   });
 
-  dialog.addEventListener("click", event => {
+  const directoryParagraph = element("p");
+  directoryParagraph.append(directory);
 
-    if (event.target !== dialog) return;
+  if (book.readUrl) {
+    const reading = element("p");
 
-    const bounds = dialog.getBoundingClientRect();
-
-    const outside =
-      event.clientX < bounds.left ||
-      event.clientX > bounds.right ||
-      event.clientY < bounds.top ||
-      event.clientY > bounds.bottom;
-
-    if (outside) dialog.close();
-
-  });
-
-  const search = document.getElementById("search");
-  const category = document.getElementById("category");
-  const bookGrid = document.getElementById("books");
-  const entryGrid = document.getElementById("entries");
-  const count = document.getElementById("count");
-
-  const categories = [...new Set(
-    [...books, ...entries].map(item => item.category)
-  )].sort();
-
-  categories.forEach(name => {
-
-    const option = element("option", name);
-    option.value = name;
-    category.append(option);
-
-  });
-
-  function matchesResource(item, term, selected) {
-
-    const searchable = normalize(
-      Object.values(item).join(" ")
+    reading.append(
+      externalLink(
+        book.readLabel || "Read online",
+        book.readUrl
+      )
     );
+
+    content.append(reading);
+  }
+
+  content.append(
+    purchase,
+    library,
+    openLibrary,
+    directoryParagraph
+  );
+
+  layout.append(makeCover(book), content);
+
+  detailBody.append(layout);
+  dialog.showModal();
+}
+
+closeButton.addEventListener("click", () => {
+  dialog.close();
+});
+
+dialog.addEventListener("click", event => {
+  if (event.target !== dialog) return;
+
+  const bounds = dialog.getBoundingClientRect();
+
+  const outside =
+    event.clientX < bounds.left ||
+    event.clientX > bounds.right ||
+    event.clientY < bounds.top ||
+    event.clientY > bounds.bottom;
+
+  if (outside) dialog.close();
+});
+
+const search = document.getElementById("search");
+const category = document.getElementById("category");
+const bookGrid = document.getElementById("books");
+const entryGrid = document.getElementById("entries");
+const count = document.getElementById("count");
+
+const categories = [...new Set(
+  [...books, ...entries].map(item => item.category)
+)].sort();
+
+categories.forEach(name => {
+  const option = element("option", name);
+  option.value = name;
+  category.append(option);
+});
+
+function matchesResource(item, term, selected) {
+  const searchable = normalize(Object.values(item).join(" "));
+
+  return searchable.includes(term) &&
+    (selected === "All" || item.category === selected);
+}
+
+function renderBooks(filteredBooks) {
+  bookGrid.replaceChildren();
+
+  if (!filteredBooks.length) {
+    bookGrid.append(
+      element("p", "No books match your search.", "muted")
+    );
+    return;
+  }
+
+  filteredBooks.forEach(book => {
+    const article = element("article", "", "library-book");
+    article.id = "book-" + book.isbn;
+
+    const button = element("button", "", "book-button");
+    button.type = "button";
+    button.setAttribute("aria-label", "Read about " + book.title);
+
+    button.append(
+      makeCover(book),
+      element("h3", book.title),
+      element("p", book.author),
+      element("p", book.year, "muted")
+    );
+
+    button.addEventListener("click", () => {
+      showBook(book);
+    });
+
+    article.append(button);
+    bookGrid.append(article);
+  });
+}
+
+function renderEntries(filteredEntries) {
+  entryGrid.replaceChildren();
+
+  if (!filteredEntries.length) {
+    entryGrid.append(
+      element(
+        "p",
+        "No additional resources match your search.",
+        "muted"
+      )
+    );
+    return;
+  }
+
+  const colors = ["gold", "rust", "teal"];
+
+  filteredEntries.forEach((entry, index) => {
+    const card = element(
+      "article",
+      "",
+      "card " + colors[index % colors.length]
+    );
+
+    const metadata = [
+      entry.author,
+      entry.year,
+      entry.category
+    ].filter(Boolean).join(" · ");
+
+    const coverLink = externalLink(
+      "Open " + entry.title,
+      entry.url
+    );
+
+    coverLink.className = "resource-cover-link";
+    coverLink.setAttribute("aria-label", "Open " + entry.title);
+
+    coverLink.replaceChildren(
+      makeLabCover(entry, "Lab cover · " + entry.category)
+    );
+
+    card.append(
+      coverLink,
+      element("p", metadata, "meta"),
+      element("h3", entry.title),
+      element("p", entry.description),
+      externalLink("Explore resource", entry.url)
+    );
+
+    entryGrid.append(card);
+  });
+}
+
+function renderLibrary() {
+  const term = normalize(search.value);
+  const selected = category.value;
+
+  const filteredBooks = books.filter(book =>
+    matchesResource(book, term, selected)
+  ).sort((a, b) => {
+    const authorA = a.sortAuthor || a.author;
+    const authorB = b.sortAuthor || b.author;
+
+    return authorA.localeCompare(
+      authorB, "en", {sensitivity: "base"}
+    ) || a.title.localeCompare(
+      b.title, "en", {sensitivity: "base"}
+    );
+  });
+
+  const filteredEntries = entries.filter(entry =>
+    matchesResource(entry, term, selected)
+  );
+
+  renderBooks(filteredBooks);
+  renderEntries(filteredEntries);
+
+  count.textContent =
+    "Showing " + filteredBooks.length +
+    " of " + books.length + " books and " +
+    filteredEntries.length + " of " +
+    entries.length + " additional resources.";
+}
+
+search.addEventListener("input", renderLibrary);
+category.addEventListener("change", renderLibrary);
+
+const storeSearch = document.getElementById("store-search");
+const storeState = document.getElementById("store-state");
+const storeType = document.getElementById("store-type");
+const storeReset = document.getElementById("store-reset");
+const storeGrid = document.getElementById("bookstore-grid");
+const storeCount = document.getElementById("store-count");
+
+const states = [...new Set(
+  bookstores.map(store => store[2])
+)].sort();
+
+states.forEach(state => {
+  const option = element("option", state);
+  option.value = state;
+  storeState.append(option);
+});
+
+function renderBookstores() {
+  const term = normalize(storeSearch.value);
+  const state = storeState.value;
+  const type = storeType.value;
+
+  const filtered = bookstores.filter(store => {
+    const searchable = normalize(store.join(" "));
 
     return searchable.includes(term) &&
-      (
-        selected === "All" ||
-        item.category === selected
-      );
-  }
+      (state === "All" || store[2] === state) &&
+      (type === "All" || store[3] === type);
 
-  function renderBooks(filteredBooks) {
-
-    bookGrid.replaceChildren();
-
-    if (!filteredBooks.length) {
-
-      bookGrid.append(
-        element(
-          "p",
-          "No books match your search.",
-          "muted"
-        )
-      );
-
-      return;
-    }
-
-    filteredBooks.forEach(book => {
-
-      const article = element(
-        "article",
-        "",
-        "library-book"
-      );
-
-      article.id = "book-" + book.isbn;
-
-      const button = element(
-        "button",
-        "",
-        "book-button"
-      );
-
-      button.type = "button";
-
-      button.setAttribute(
-        "aria-label",
-        "Read about " + book.title
-      );
-
-      button.append(
-        makeCover(book),
-        element("h3", book.title),
-        element("p", book.author),
-        element("p", book.year, "muted")
-      );
-
-      button.addEventListener("click", () => {
-        showBook(book);
-      });
-
-      article.append(button);
-      bookGrid.append(article);
-
-    });
-  }
-
-  function renderEntries(filteredEntries) {
-
-    entryGrid.replaceChildren();
-
-    if (!filteredEntries.length) {
-
-      entryGrid.append(
-        element(
-          "p",
-          "No additional resources match your search.",
-          "muted"
-        )
-      );
-
-      return;
-    }
-
-    const colors = ["gold", "rust", "teal"];
-
-    filteredEntries.forEach((entry, index) => {
-
-      const card = element(
-        "article",
-        "",
-        "card " + colors[index % colors.length]
-      );
-
-      const metadata = [
-        entry.author,
-        entry.year,
-        entry.category
-      ].filter(Boolean).join(" · ");
-
-      const coverLink = externalLink(
-        "Open " + entry.title,
-        entry.url
-      );
-
-      coverLink.className = "resource-cover-link";
-
-      coverLink.setAttribute(
-        "aria-label",
-        "Open " + entry.title
-      );
-
-      coverLink.replaceChildren(
-        makeLabCover(
-          entry,
-          "Lab cover · " + entry.category
-        )
-      );
-
-      card.append(
-        coverLink,
-        element("p", metadata, "meta"),
-        element("h3", entry.title),
-        element("p", entry.description),
-        externalLink("Explore resource", entry.url)
-      );
-
-      entryGrid.append(card);
-
-    });
-  }
-
-  function renderLibrary() {
-
-    const term = normalize(search.value);
-    const selected = category.value;
-
-    const filteredBooks = books.filter(book =>
-      matchesResource(book, term, selected)
-    );
-
-    const filteredEntries = entries.filter(entry =>
-      matchesResource(entry, term, selected)
-    );
-
-    renderBooks(filteredBooks);
-    renderEntries(filteredEntries);
-
-    count.textContent =
-      "Showing " + filteredBooks.length +
-      " of " + books.length + " books and " +
-      filteredEntries.length + " of " +
-      entries.length + " additional resources.";
-  }
-
-  search.addEventListener("input", renderLibrary);
-  category.addEventListener("change", renderLibrary);
-
-  const storeSearch = document.getElementById("store-search");
-  const storeState = document.getElementById("store-state");
-  const storeType = document.getElementById("store-type");
-  const storeReset = document.getElementById("store-reset");
-  const storeGrid = document.getElementById("bookstore-grid");
-  const storeCount = document.getElementById("store-count");
-
-  const states = [...new Set(
-    bookstores.map(store => store[2])
-  )].sort();
-
-  states.forEach(state => {
-
-    const option = element("option", state);
-
-    option.value = state;
-    storeState.append(option);
-
+  }).sort((a, b) => {
+    return a[2].localeCompare(b[2]) ||
+           a[1].localeCompare(b[1]) ||
+           a[0].localeCompare(b[0]);
   });
 
-  function renderBookstores() {
+  storeGrid.replaceChildren();
 
-    const term = normalize(storeSearch.value);
-    const state = storeState.value;
-    const type = storeType.value;
+  storeCount.textContent =
+    "Showing " + filtered.length +
+    " of " + bookstores.length + " bookstores.";
 
-    const filtered = bookstores.filter(store => {
-
-      const searchable = normalize(store.join(" "));
-
-      return searchable.includes(term) &&
-        (state === "All" || store[2] === state) &&
-        (type === "All" || store[3] === type);
-
-    }).sort((a, b) => {
-
-      return a[2].localeCompare(b[2]) ||
-             a[1].localeCompare(b[1]) ||
-             a[0].localeCompare(b[0]);
-
-    });
-
-    storeGrid.replaceChildren();
-
-    storeCount.textContent =
-      "Showing " + filtered.length +
-      " of " + bookstores.length + " bookstores.";
-
-    if (!filtered.length) {
-
-      storeGrid.append(
-        element(
-          "p",
-          "No bookstores match your search. Try another name, city or state.",
-          "muted"
-        )
-      );
-
-      return;
-    }
-
-    const colors = ["gold", "rust", "teal"];
-
-    filtered.forEach((store, index) => {
-
-      const [
-        name,
-        city,
-        state,
-        type,
-        website,
-        description
-      ] = store;
-
-      const card = element(
-        "article",
-        "",
-        "card " + colors[index % colors.length]
-      );
-
-      const typeLabel = type === "Physical"
-        ? "Physical bookstore"
-        : "Online or mobile bookseller";
-
-      card.append(
-        element("p", city + ", " + state, "meta"),
-        element("h3", name),
-        element("p", description),
-        element("p", typeLabel, "muted"),
-        externalLink("Visit bookstore", website)
-      );
-
-      storeGrid.append(card);
-
-    });
+  if (!filtered.length) {
+    storeGrid.append(
+      element(
+        "p",
+        "No bookstores match your search. Try another name, city or state.",
+        "muted"
+      )
+    );
+    return;
   }
 
-  storeSearch.addEventListener(
-    "input",
-    renderBookstores
-  );
+  const colors = ["gold", "rust", "teal"];
 
-  storeState.addEventListener(
-    "change",
-    renderBookstores
-  );
+  filtered.forEach((store, index) => {
+    const [
+      name,
+      city,
+      state,
+      type,
+      website,
+      description
+    ] = store;
 
-  storeType.addEventListener(
-    "change",
-    renderBookstores
-  );
+    const card = element(
+      "article",
+      "",
+      "card " + colors[index % colors.length]
+    );
 
-  storeReset.addEventListener("click", () => {
+    const typeLabel = type === "Physical"
+      ? "Physical bookstore"
+      : "Online or mobile bookseller";
 
-    storeSearch.value = "";
-    storeState.value = "All";
-    storeType.value = "All";
+    card.append(
+      element("p", city + ", " + state, "meta"),
+      element("h3", name),
+      element("p", description),
+      element("p", typeLabel, "muted"),
+      externalLink("Visit bookstore", website)
+    );
 
-    renderBookstores();
-
+    storeGrid.append(card);
   });
+}
 
-  function showLinkedBook() {
+storeSearch.addEventListener("input", renderBookstores);
+storeState.addEventListener("change", renderBookstores);
+storeType.addEventListener("change", renderBookstores);
 
-    const id = window.location.hash.slice(1);
+storeReset.addEventListener("click", () => {
+  storeSearch.value = "";
+  storeState.value = "All";
+  storeType.value = "All";
 
-    if (!books.some(book => "book-" + book.isbn === id)) {
-      return;
-    }
-
-    let target = document.getElementById(id);
-
-    if (!target) {
-
-      search.value = "";
-      category.value = "All";
-
-      renderLibrary();
-
-      target = document.getElementById(id);
-    }
-
-    if (target) {
-      requestAnimationFrame(() => {
-        target.scrollIntoView({block: "start"});
-      });
-    }
-  }
-
-  renderLibrary();
   renderBookstores();
-  showLinkedBook();
+});
 
-  window.addEventListener(
-    "hashchange",
-    showLinkedBook
-  );
+function showLinkedBook() {
+  const id = window.location.hash.slice(1);
+
+  if (!books.some(book => "book-" + book.isbn === id)) {
+    return;
+  }
+
+  let target = document.getElementById(id);
+
+  if (!target) {
+    search.value = "";
+    category.value = "All";
+
+    renderLibrary();
+
+    target = document.getElementById(id);
+  }
+
+  if (target) {
+    requestAnimationFrame(() => {
+      target.scrollIntoView({block: "start"});
+    });
+  }
+}
+
+renderLibrary();
+renderBookstores();
+showLinkedBook();
+
+window.addEventListener("hashchange", showLinkedBook);
 
 })();
-
 </script>
 
 </body>
